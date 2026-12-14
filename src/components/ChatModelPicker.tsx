@@ -85,37 +85,37 @@ export function ChatModelPicker() {
           if (localAgents().length === 0) void scanLocalAgents(true);
         }}
         role="button"
-        class="flex-row items-center gap-1.5 rounded-lg border border-[#E2DFD7] dark:border-[#2E2C28] bg-[#FAF9F7] dark:bg-[#1A1917] px-2.5 py-1 active:bg-[#EFECE5] dark:active:bg-[#25231F]"
+        class="flex-row items-center gap-1.5 rounded-lg border border-[#E5E5EA] dark:border-[#38383A] bg-[#F5F5F7] dark:bg-[#1A1917] px-2.5 py-1 active:bg-[#E8E8ED] dark:active:bg-[#2C2C2E]"
       >
         <Ico
           icon={isLocalAgent() ? Terminal : Cpu}
           size={12}
           class={SIP_ACCENT.text}
         />
-        <Text class="line-clamp-1 text-[11px] font-medium text-[#4A4741] dark:text-[#C5C0B6] max-w-[168px]">
+        <Text class="line-clamp-1 text-[11px] font-medium text-[#3A3A3C] dark:text-[#D1D1D6] max-w-[168px]">
           {currentLabel()}
         </Text>
-        <Ico icon={ChevronsUpDown} size={11} class="text-[#8A867E]" />
+        <Ico icon={ChevronsUpDown} size={11} class="text-[#8E8E93]" />
       </View>
 
       {/* Upward Floating Picker Popover */}
       <If when={open()}>
         <Popup anchor={openAnchor} close={()=>open.set(false)} above>
           <View
-            class="rounded-xl border border-[#E2DFD7] dark:border-[#2E2C28] bg-white dark:bg-[#1C1B18] overflow-hidden flex-col"
+            class="rounded-xl border border-[#E5E5EA] dark:border-[#38383A] bg-white dark:bg-[#1C1C1E] overflow-hidden flex-col"
             style={{ width: 288, maxHeight: 340 }}
           >
-            <View class="flex-row items-center justify-between px-3 py-2 border-b border-[#ECEAE3] dark:border-[#262420] bg-[#FAF9F7] dark:bg-[#151412]">
-              <Text class="text-[11px] font-semibold text-[#5C5952] dark:text-[#B5B0A6]">
+            <View class="flex-row items-center justify-between px-3 py-2 border-b border-[#E5E5EA] dark:border-[#2C2C2E] bg-[#F5F5F7] dark:bg-[#141416]">
+              <Text class="text-[11px] font-semibold text-[#6E6E73] dark:text-[#AEAEB2]">
                 随时切换模型 / 本地 Agent
               </Text>
               <View
                 onPress={() => void scanLocalAgents(false)}
                 role="button"
-                class="flex-row items-center gap-1 px-1.5 py-0.5 rounded hover:bg-[#EFECE5] dark:hover:bg-[#25231F]"
+                class="flex-row items-center gap-1 px-1.5 py-0.5 rounded hover:bg-[#E8E8ED] dark:hover:bg-[#2C2C2E]"
               >
-                <Ico icon={RefreshCw} size={10} class="text-[#8A867E]" />
-                <Text class="text-[10px] text-[#8A867E]">
+                <Ico icon={RefreshCw} size={10} class="text-[#8E8E93]" />
+                <Text class="text-[10px] text-[#8E8E93]">
                   {agentsScanning() ? "扫描中…" : "扫描本机"}
                 </Text>
               </View>
@@ -124,13 +124,13 @@ export function ChatModelPicker() {
             <Scroll class="flex-1" contentClass="p-2 gap-2.5">
               {/* Section 1: Local CLI Coding Agents (Zero API Key!) */}
               <View class="gap-1">
-                <Text class="px-2 text-[10px] font-semibold text-[#8A867E]">
+                <Text class="px-2 text-[10px] font-semibold text-[#8E8E93]">
                   本机 AI Agent（复用订阅，免 API Key）
                 </Text>
                 <If
                   when={localAgents().length > 0}
                   else={
-                    <Text class="px-2 py-1 text-[11px] text-[#A8A39A]">
+                    <Text class="px-2 py-1 text-[11px] text-[#AEAEB2]">
                       {agentsScanning()
                         ? "正在检测 Claude Code / Codex / Gemini…"
                         : "暂未检测到本机 CLI Agent"}
@@ -146,21 +146,21 @@ export function ChatModelPicker() {
                           role="button"
                           class={
                             selected()
-                              ? "flex-row items-center justify-between rounded-lg bg-[#F5F4F2] dark:bg-[#2A221A] px-2.5 py-1.5"
-                              : "flex-row items-center justify-between rounded-lg px-2.5 py-1.5 active:bg-[#F2EFE8] dark:active:bg-[#25231F]"
+                              ? "flex-row items-center justify-between rounded-lg bg-[#F2F2F7] dark:bg-[#1C2A3A] px-2.5 py-1.5"
+                              : "flex-row items-center justify-between rounded-lg px-2.5 py-1.5 active:bg-[#EFEFF4] dark:active:bg-[#2C2C2E]"
                           }
                         >
                           <View class="flex-row items-center gap-2 flex-1 overflow-hidden">
                             <Ico
                               icon={Terminal}
                               size={12}
-                              class={selected() ? SIP_ACCENT.text : "text-[#6E6B65]"}
+                              class={selected() ? SIP_ACCENT.text : "text-[#6E6E73]"}
                             />
                             <View class="flex-1 overflow-hidden">
-                              <Text class="line-clamp-1 text-[12px] font-medium text-[#1C1B18] dark:text-[#F5F2EB]">
+                              <Text class="line-clamp-1 text-[12px] font-medium text-[#1C1C1E] dark:text-[#F5F5F7]">
                                 {ag().name}
                               </Text>
-                              <Text class="line-clamp-1 text-[10px] text-[#8A867E]">
+                              <Text class="line-clamp-1 text-[10px] text-[#8E8E93]">
                                 {ag().login === "needsLogin" ? "需先在终端登录" : ag().version || "已就绪"}
                               </Text>
                             </View>
@@ -177,7 +177,7 @@ export function ChatModelPicker() {
 
               {/* Section 2: Cloud & Local API Models */}
               <View class="gap-1">
-                <Text class="px-2 text-[10px] font-semibold text-[#8A867E]">
+                <Text class="px-2 text-[10px] font-semibold text-[#8E8E93]">
                   云端与本机 API 模型
                 </Text>
                 <Each of={readyProviders()}>
@@ -208,12 +208,12 @@ export function ChatModelPicker() {
                                 role="button"
                                 class={
                                   selected()
-                                    ? "flex-row items-center justify-between rounded-lg bg-[#F5F4F2] dark:bg-[#2A221A] px-2.5 py-1.5"
-                                    : "flex-row items-center justify-between rounded-lg px-2.5 py-1.5 active:bg-[#F2EFE8] dark:active:bg-[#25231F]"
+                                    ? "flex-row items-center justify-between rounded-lg bg-[#F2F2F7] dark:bg-[#1C2A3A] px-2.5 py-1.5"
+                                    : "flex-row items-center justify-between rounded-lg px-2.5 py-1.5 active:bg-[#EFEFF4] dark:active:bg-[#2C2C2E]"
                                 }
                               >
                                 <View class="flex-1 overflow-hidden">
-                                  <Text class="line-clamp-1 text-[12px] text-[#1C1B18] dark:text-[#F5F2EB]">
+                                  <Text class="line-clamp-1 text-[12px] text-[#1C1C1E] dark:text-[#F5F5F7]">
                                     {p().name}
                                     {m() ? ` · ${shortModelName(m())}` : ""}
                                   </Text>
@@ -239,15 +239,15 @@ export function ChatModelPicker() {
                 openSettingsPage("ai");
               }}
               role="button"
-              class="flex-row items-center justify-between px-3 py-2 border-t border-[#ECEAE3] dark:border-[#262420] bg-[#FAF9F7] dark:bg-[#151412] active:bg-[#EFECE5]"
+              class="flex-row items-center justify-between px-3 py-2 border-t border-[#E5E5EA] dark:border-[#2C2C2E] bg-[#F5F5F7] dark:bg-[#141416] active:bg-[#E8E8ED]"
             >
               <View class="flex-row items-center gap-1.5">
-                <Ico icon={Settings} size={12} class="text-[#6E6B65]" />
-                <Text class="text-[11px] font-medium text-[#4A4741] dark:text-[#C5C0B6]">
+                <Ico icon={Settings} size={12} class="text-[#6E6E73]" />
+                <Text class="text-[11px] font-medium text-[#3A3A3C] dark:text-[#D1D1D6]">
                   配置更多模型、API Key 与 Agent…
                 </Text>
               </View>
-              <Text class="text-[11px] text-[#AF490C] dark:text-[#FFA45C]">前往</Text>
+              <Text class="text-[11px] text-[#0066CC] dark:text-[#409CFF]">前往</Text>
             </View>
           </View>
         </Popup>

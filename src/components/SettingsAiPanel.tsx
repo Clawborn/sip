@@ -263,12 +263,12 @@ export function SettingsAiPanel() {
   return (
     <View class="gap-5">
       {/* Section 1: Local CLI Coding Agents (compact macOS grouped list) */}
-      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#262420] bg-white dark:bg-[#1A1917] p-5 gap-3.5">
+      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1917] p-5 gap-3.5">
         <View class="flex-row items-center justify-between gap-3">
           <View class="gap-0.5 flex-1">
             <View class="flex-row items-center gap-2">
               <Ico icon={Terminal} size={14} class={SIP_ACCENT.icon} />
-              <Text class="text-[14px] font-semibold text-[#181715] dark:text-[#F5F2EB]">
+              <Text class="text-[14px] font-semibold text-[#161618] dark:text-[#F5F5F7]">
                 本机 AI Agent
               </Text>
               <Text class="text-[12px] text-[#8E8A84]">
@@ -290,7 +290,7 @@ export function SettingsAiPanel() {
         <If
           when={localAgents().length > 0}
           else={
-            <View class="rounded-xl bg-[#FAF9F7] dark:bg-[#141311] border border-dashed border-[#DDD9D0] dark:border-[#2E2C28] px-4 py-4">
+            <View class="rounded-xl bg-[#F5F5F7] dark:bg-[#141311] border border-dashed border-[#DDD9D0] dark:border-[#38383A] px-4 py-4">
               <Text class="text-[12px] text-[#8E8A84]">
                 {agentsScanning()
                   ? "正在查找本机工具…"
@@ -299,7 +299,7 @@ export function SettingsAiPanel() {
             </View>
           }
         >
-          <View class="rounded-xl border border-[#ECEAE3] dark:border-[#262420] bg-[#FAF9F7] dark:bg-[#141311] overflow-hidden">
+          <View class="rounded-xl border border-[#E5E5EA] dark:border-[#2C2C2E] bg-[#F5F5F7] dark:bg-[#141311] overflow-hidden">
             <Each of={localAgents()}>
               {(ag, idx) => {
                 const isDef = () => defaultProviderId() === ag().id;
@@ -313,7 +313,7 @@ export function SettingsAiPanel() {
                   <View
                     class={
                       idx() > 0
-                        ? "border-t border-[#ECEAE3] dark:border-[#262420] px-3.5 py-2.5 gap-2"
+                        ? "border-t border-[#E5E5EA] dark:border-[#2C2C2E] px-3.5 py-2.5 gap-2"
                         : "px-3.5 py-2.5 gap-2"
                     }
                   >
@@ -327,7 +327,7 @@ export function SettingsAiPanel() {
                           }
                           style={{ flexShrink: 0 }}
                         />
-                        <Text class="text-[13px] font-medium text-[#181715] dark:text-[#F5F2EB]">
+                        <Text class="text-[13px] font-medium text-[#161618] dark:text-[#F5F5F7]">
                           {ag().name}
                         </Text>
                         <If when={cleanVer().length > 0}>
@@ -397,7 +397,7 @@ export function SettingsAiPanel() {
         <View class="flex-1 gap-0.5">
           <View class="flex-row items-center gap-1.5">
             <Ico icon={Feather} size={14} class={SIP_ACCENT.icon} />
-            <Text class="text-[13.5px] font-semibold text-[#181715] dark:text-[#F5F2EB]">
+            <Text class="text-[13.5px] font-semibold text-[#161618] dark:text-[#F5F5F7]">
               一键全部改用 DeepSeek
             </Text>
           </View>
@@ -418,10 +418,10 @@ export function SettingsAiPanel() {
       </View>
 
       {/* Section 3: Cloud & Local API Providers */}
-      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#262420] bg-white dark:bg-[#1A1917] p-5 gap-4">
+      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1917] p-5 gap-4">
         <View class="flex-row items-center gap-2">
           <Ico icon={Cpu} size={14} class={SIP_ACCENT.icon} />
-          <Text class="text-[14px] font-semibold text-[#181715] dark:text-[#F5F2EB]">
+          <Text class="text-[14px] font-semibold text-[#161618] dark:text-[#F5F5F7]">
             云端与本机模型
           </Text>
           <Text class="text-[12px] text-[#8E8A84]">
@@ -441,15 +441,15 @@ export function SettingsAiPanel() {
                     style={{ cursor: "pointer" }}
                     class={
                       active()
-                        ? "flex-row items-center gap-1.5 rounded-lg border border-transparent bg-[#181715] dark:bg-[#F5F4F2] px-3 py-1.5 active:opacity-75"
-                        : "flex-row items-center gap-1.5 rounded-lg border border-[#E7E5DF] dark:border-[#2E2C28] bg-[#FAF9F7] dark:bg-[#141311] hover:bg-[#F0EEE8] dark:hover:bg-[#1F1E1B] px-3 py-1.5 active:opacity-75"
+                        ? "flex-row items-center gap-1.5 rounded-lg border border-transparent bg-[#161618] dark:bg-[#F2F2F7] px-3 py-1.5 active:opacity-75"
+                        : "flex-row items-center gap-1.5 rounded-lg border border-[#E7E5DF] dark:border-[#38383A] bg-[#F5F5F7] dark:bg-[#141311] hover:bg-[#F0EEE8] dark:hover:bg-[#1F1E1B] px-3 py-1.5 active:opacity-75"
                     }
                   >
                   <Text
                     class={
                       active()
-                        ? "text-[12px] font-medium text-[#FFFFFF] dark:text-[#1C1B18]"
-                        : "text-[12px] text-[#4A4741] dark:text-[#C5C0B6]"
+                        ? "text-[12px] font-medium text-[#FFFFFF] dark:text-[#1C1C1E]"
+                        : "text-[12px] text-[#3A3A3C] dark:text-[#D1D1D6]"
                     }
                   >
                     {p().name}
@@ -468,12 +468,12 @@ export function SettingsAiPanel() {
         </View>
 
         {/* Active Provider Editor */}
-        <View class="rounded-xl border border-[#ECEAE3] dark:border-[#262420] bg-[#FAF9F7] dark:bg-[#141311] p-4 gap-3">
+        <View class="rounded-xl border border-[#E5E5EA] dark:border-[#2C2C2E] bg-[#F5F5F7] dark:bg-[#141311] p-4 gap-3">
           <View class="flex-row items-center justify-between">
-            <Text class="text-[13px] font-semibold text-[#1C1B18] dark:text-[#F5F2EB]">
+            <Text class="text-[13px] font-semibold text-[#1C1C1E] dark:text-[#F5F5F7]">
               {activeProv()?.name ?? selectedProvider()} 配置
             </Text>
-            <Text class="text-[11px] text-[#8A867E]">
+            <Text class="text-[11px] text-[#8E8E93]">
               {activeProv()?.hasKey
                 ? "已保存密钥"
                 : activeProv()?.needsKey
@@ -484,16 +484,16 @@ export function SettingsAiPanel() {
 
           <If when={activeProv()?.needsKey !== false}>
             <View class="gap-1">
-              <Text class="text-[11px] font-medium text-[#6E6B65] dark:text-[#9C978E]">
+              <Text class="text-[11px] font-medium text-[#6E6E73] dark:text-[#9C978E]">
                 API Key（留空则保留现有密钥）
               </Text>
-              <View class="rounded-lg border border-[#DDD9D0] dark:border-[#33312C] bg-white dark:bg-[#1A1917] px-3 py-2">
+              <View class="rounded-lg border border-[#DDD9D0] dark:border-[#3A3A3C] bg-white dark:bg-[#1A1917] px-3 py-2">
                 <Input
                   value={apiKeyInput()}
                   masked
                   placeholder="sk-..."
                   onChange={(e) => apiKeyInput.set(e.value)}
-                  class="text-[13px] text-[#1C1B18] dark:text-[#F5F2EB]"
+                  class="text-[13px] text-[#1C1C1E] dark:text-[#F5F5F7]"
                 />
               </View>
             </View>
@@ -501,28 +501,28 @@ export function SettingsAiPanel() {
 
           <View class="flex-row gap-3">
             <View class="flex-1 gap-1">
-              <Text class="text-[11px] font-medium text-[#6E6B65] dark:text-[#9C978E]">
+              <Text class="text-[11px] font-medium text-[#6E6E73] dark:text-[#9C978E]">
                 接口地址 (Base URL)
               </Text>
-              <View class="rounded-lg border border-[#DDD9D0] dark:border-[#33312C] bg-white dark:bg-[#1A1917] px-3 py-1.5">
+              <View class="rounded-lg border border-[#DDD9D0] dark:border-[#3A3A3C] bg-white dark:bg-[#1A1917] px-3 py-1.5">
                 <Input
                   value={customBaseUrl()}
                   placeholder={activeProv()?.baseUrl || "https://.../v1"}
                   onChange={(e) => customBaseUrl.set(e.value)}
-                  class="text-[12px] text-[#1C1B18] dark:text-[#F5F2EB]"
+                  class="text-[12px] text-[#1C1C1E] dark:text-[#F5F5F7]"
                 />
               </View>
             </View>
             <View class="flex-1 gap-1">
-              <Text class="text-[11px] font-medium text-[#6E6B65] dark:text-[#9C978E]">
+              <Text class="text-[11px] font-medium text-[#6E6E73] dark:text-[#9C978E]">
                 默认模型名
               </Text>
-              <View class="rounded-lg border border-[#DDD9D0] dark:border-[#33312C] bg-white dark:bg-[#1A1917] px-3 py-1.5">
+              <View class="rounded-lg border border-[#DDD9D0] dark:border-[#3A3A3C] bg-white dark:bg-[#1A1917] px-3 py-1.5">
                 <Input
                   value={customModel()}
                   placeholder={activeProv()?.model || "如 deepseek-chat"}
                   onChange={(e) => customModel.set(e.value)}
-                  class="text-[12px] text-[#1C1B18] dark:text-[#F5F2EB]"
+                  class="text-[12px] text-[#1C1C1E] dark:text-[#F5F5F7]"
                 />
               </View>
             </View>
@@ -599,16 +599,16 @@ export function SettingsAiPanel() {
       </View>
 
       {/* Section 4: AI Auto-Generation & Background Automation Preferences */}
-      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#262420] bg-white dark:bg-[#1A1917] p-5 gap-3.5">
+      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1917] p-5 gap-3.5">
         <View class="flex-row items-center gap-2">
           <Ico icon={SlidersHorizontal} size={14} class={SIP_ACCENT.icon} />
-          <Text class="text-[14px] font-semibold text-[#181715] dark:text-[#F5F2EB]">
+          <Text class="text-[14px] font-semibold text-[#161618] dark:text-[#F5F5F7]">
             自动生成与后台任务
           </Text>
           <Text class="text-[12px] text-[#8E8A84]">· 控制何时自动调用模型或翻译</Text>
         </View>
 
-        <View class="rounded-xl border border-[#ECEAE3] dark:border-[#262420] bg-[#FAF9F7] dark:bg-[#141311] overflow-hidden">
+        <View class="rounded-xl border border-[#E5E5EA] dark:border-[#2C2C2E] bg-[#F5F5F7] dark:bg-[#141311] overflow-hidden">
           {(
             [
               {
@@ -660,12 +660,12 @@ export function SettingsAiPanel() {
                 style={{ cursor: "pointer" }}
                 class={
                   idx > 0
-                    ? "flex-row items-center justify-between gap-4 border-t border-[#ECEAE3] dark:border-[#262420] px-3.5 py-2.5 hover:bg-[#F3F1EC] dark:hover:bg-[#1C1B18] active:opacity-80"
-                    : "flex-row items-center justify-between gap-4 px-3.5 py-2.5 hover:bg-[#F3F1EC] dark:hover:bg-[#1C1B18] active:opacity-80"
+                    ? "flex-row items-center justify-between gap-4 border-t border-[#E5E5EA] dark:border-[#2C2C2E] px-3.5 py-2.5 hover:bg-[#F3F1EC] dark:hover:bg-[#1C1C1E] active:opacity-80"
+                    : "flex-row items-center justify-between gap-4 px-3.5 py-2.5 hover:bg-[#F3F1EC] dark:hover:bg-[#1C1C1E] active:opacity-80"
                 }
               >
                 <View class="flex-1 min-w-0 gap-0.5">
-                  <Text class="text-[13px] font-medium text-[#181715] dark:text-[#F5F2EB]">
+                  <Text class="text-[13px] font-medium text-[#161618] dark:text-[#F5F5F7]">
                     {item.title}
                   </Text>
                   <Text class="text-[11.5px] text-[#8E8A84]">{item.desc}</Text>
@@ -673,7 +673,7 @@ export function SettingsAiPanel() {
                 <View
                   class={
                     enabled()
-                      ? "rounded-full bg-[#E96F1A] dark:bg-[#FFA45C] justify-center px-0.5"
+                      ? "rounded-full bg-[#007AFF] dark:bg-[#409CFF] justify-center px-0.5"
                       : "rounded-full bg-[#D8D4CC] dark:bg-[#35332E] justify-center px-0.5"
                   }
                   style={{ width: 34, height: 20, flexShrink: 0, alignItems: enabled() ? "flex-end" : "flex-start" }}

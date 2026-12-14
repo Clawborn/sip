@@ -45,10 +45,10 @@ export function SettingsBooksSection() {
   return (
     <View class="gap-5">
       {/* Storage & Import Strategy */}
-      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#262420] bg-white dark:bg-[#1A1917] p-5 gap-4">
+      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1917] p-5 gap-4">
         <View class="flex-row items-center gap-2">
           <Ico icon={BookOpen} size={14} class={SIP_ACCENT.icon} />
-          <Text class="text-[14px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+          <Text class="text-[14px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
             书籍存储
           </Text>
         </View>
@@ -66,18 +66,18 @@ export function SettingsBooksSection() {
               style={{ cursor: "pointer" }}
               class={
                 bookAppearance().importMode === mode
-                  ? "flex-1 rounded-xl border-2 border-[#E96F1A] bg-[#FAF9F7] dark:bg-[#221D19] p-3.5 gap-1 active:opacity-80"
-                  : "flex-1 rounded-xl border border-[#E7E5DF] dark:border-[#2C2A27] bg-[#FAF9F7]/60 dark:bg-[#141311] p-3.5 gap-1 hover:bg-[#FAF9F7] active:opacity-80"
+                  ? "flex-1 rounded-xl border-2 border-[#007AFF] bg-[#F5F5F7] dark:bg-[#221D19] p-3.5 gap-1 active:opacity-80"
+                  : "flex-1 rounded-xl border border-[#E7E5DF] dark:border-[#2C2A27] bg-[#F5F5F7]/60 dark:bg-[#141311] p-3.5 gap-1 hover:bg-[#F5F5F7] active:opacity-80"
               }
             >
-              <Text class="text-[13px] font-semibold text-[#181715] dark:text-[#F5F4F0]">{title}</Text>
+              <Text class="text-[13px] font-semibold text-[#161618] dark:text-[#F2F2F7]">{title}</Text>
               <Text class="text-[11.5px] leading-[17px] text-[#75716B]">{desc}</Text>
             </View>
           ))}
         </View>
 
         <View class="gap-1.5">
-          <Text class="text-[11.5px] font-medium text-[#6E6B65] dark:text-[#9C978E]">
+          <Text class="text-[11.5px] font-medium text-[#6E6E73] dark:text-[#9C978E]">
             书库位置（留空使用默认目录）
           </Text>
           <View class="flex-row items-center gap-2">
@@ -86,7 +86,7 @@ export function SettingsBooksSection() {
                 value={customDir()}
                 onChange={(e) => { const v = e.value; customDir.set(v) }}
                 placeholder="~/Library/Application Support/ai.qiaomu.sip/books"
-                class="h-9 rounded-lg border border-[#DDD9D0] dark:border-[#33312C] bg-[#FAF9F7] dark:bg-[#141311] px-3 text-[12.5px]"
+                class="h-9 rounded-lg border border-[#DDD9D0] dark:border-[#3A3A3C] bg-[#F5F5F7] dark:bg-[#141311] px-3 text-[12.5px]"
               />
             </View>
             <SipButton
@@ -134,10 +134,10 @@ export function SettingsBooksSection() {
 
       <WatchFolders/>
       {/* Selection Translation & Lookup Defaults */}
-      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#262420] bg-white dark:bg-[#1A1917] p-5 gap-3.5">
+      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1917] p-5 gap-3.5">
         <View class="flex-row items-center gap-2">
           <Ico icon={Languages} size={14} class={SIP_ACCENT.icon} />
-          <Text class="text-[14px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+          <Text class="text-[14px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
             划词翻译
           </Text>
         </View>
@@ -181,8 +181,8 @@ export function SettingsBooksSection() {
       </View>
 
       {/* Desktop Power Tools: Calibre & Kindle */}
-      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#262420] bg-white dark:bg-[#1A1917] p-5 gap-3">
-        <Text class="text-[14px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1917] p-5 gap-3">
+        <Text class="text-[14px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
           Calibre 与阅读器
         </Text>
         <View class="flex-row flex-wrap gap-2">
@@ -206,10 +206,10 @@ export function SettingsBooksSection() {
         </View>
       </View>
       {/* AnkiConnect Real-Time Sync */}
-      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#262420] bg-white dark:bg-[#1A1917] p-5 gap-3.5">
+      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1917] p-5 gap-3.5">
         <View class="flex-row items-center gap-2">
           <Ico icon={Check} size={14} class={SIP_ACCENT.icon} />
-          <Text class="text-[14px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+          <Text class="text-[14px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
             同步生词到 Anki
           </Text>
           <Text class="text-[11.5px] text-[#8E8A84]">· 插件码 2055492159</Text>

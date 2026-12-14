@@ -174,10 +174,10 @@ export function ShelfNotes(p: {
   }
   const saved = computed(() => new Set(mine().map((h) => h.quoteOrig.trim())));
   const tabStyle = (active: boolean) =>
-    active ? "pb-2 border-b-2 border-[#E96F1A]" : "pb-2 border-b-2 border-transparent";
+    active ? "pb-2 border-b-2 border-[#007AFF]" : "pb-2 border-b-2 border-transparent";
   const tabText = (active: boolean) =>
     active
-      ? "text-[12.5px] font-semibold text-[#181715] dark:text-[#F5F4F0]"
+      ? "text-[12.5px] font-semibold text-[#161618] dark:text-[#F2F2F7]"
       : "text-[12.5px] text-[#77736D] dark:text-[#B5B1A9]";
   const inset = () => (prefs().maxWidth === 620 ? 34 : prefs().maxWidth === 860 ? 14 : 22);
   return (

@@ -181,7 +181,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
       },
       heading: {
         fontFamily: ff,
-        color: "#181715",
+        color: "#161618",
         fontWeight: "600" as const,
         marginTop: Math.round(fs * 1.7),
         marginBottom: Math.round(fs * 0.65),
@@ -200,7 +200,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
       },
       blockquote: {
         borderLeftWidth: 0,
-        backgroundColor: "#FAF9F7",
+        backgroundColor: "#F5F5F7",
         borderWidth: 1,
         borderColor: "#EFECE7",
         borderRadius: 12,
@@ -231,7 +231,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
         borderRadius: 4,
       },
       codeBlock: {
-        backgroundColor: "#FAF9F7",
+        backgroundColor: "#F5F5F7",
         borderWidth: 1,
         borderColor: "#ECEAE5",
         borderRadius: 10,
@@ -324,7 +324,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
         <Text
           class={
             active()
-              ? "text-[12.5px] font-medium text-[#181715] dark:text-[#F5F4F0]"
+              ? "text-[12.5px] font-medium text-[#161618] dark:text-[#F2F2F7]"
               : "text-[12.5px] font-medium text-[#7E7A74] dark:text-[#8E8A84]"
           }
         >
@@ -344,7 +344,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
       {/* SubCast-Style Right Panel Header: Clean Underline Tabs (字幕 | 精读 | 导读 | 问答) + Aa + Collapse */}
       <View
         desktop={{ windowDrag: true }}
-        class="flex-row items-center justify-between px-2.5 border-b border-[#E7E5DF] dark:border-[#262420] overflow-hidden"
+        class="flex-row items-center justify-between px-2.5 border-b border-[#E7E5DF] dark:border-[#2C2C2E] overflow-hidden"
         style={{ height: 44 }}
       >
         <View class="flex-row items-center gap-0.5 h-full flex-1 min-w-0 overflow-hidden">
@@ -363,16 +363,16 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
             role="button"
             class={
               aaOpen()
-                ? "rounded-md bg-[#EAE7DF] dark:bg-[#262420] px-2 py-1"
-                : "rounded-md px-2 py-1 active:bg-[#EFECE5] dark:active:bg-[#22201C]"
+                ? "rounded-md bg-[#EAE7DF] dark:bg-[#2C2C2E] px-2 py-1"
+                : "rounded-md px-2 py-1 active:bg-[#E8E8ED] dark:active:bg-[#22201C]"
             }
           >
-            <Text class="text-[12px] font-semibold text-[#4A4741] dark:text-[#C5C0B6]">Aa</Text>
+            <Text class="text-[12px] font-semibold text-[#3A3A3C] dark:text-[#D1D1D6]">Aa</Text>
           </View>
           <View
             onPress={props.onCollapse}
             role="button"
-            class="p-1.5 rounded-md active:bg-[#EFECE5] dark:active:bg-[#22201C]"
+            class="p-1.5 rounded-md active:bg-[#E8E8ED] dark:active:bg-[#22201C]"
           >
             <Ico icon={PanelRightClose} size={15} class="text-[#7A766E] dark:text-[#9C978E]" />
           </View>
@@ -383,15 +383,15 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
       <If when={aaOpen()}>
         <Popup anchor={aaOpenAnchor} close={()=>aaOpen.set(false)}>
           <View
-            class="rounded-xl border border-[#E2DFD7] dark:border-[#2E2C28] bg-white dark:bg-[#1C1B18] p-3.5 gap-3 shadow-lg"
+            class="rounded-xl border border-[#E5E5EA] dark:border-[#38383A] bg-white dark:bg-[#1C1C1E] p-3.5 gap-3 shadow-lg"
             style={{ width: 296 }}
           >
             {/* Context 1: 字幕排版 */}
             <If when={shownTab() === "transcript"}>
               <View class="gap-3">
-                <View class="flex-row items-center justify-between pb-1 border-b border-[#F0EEEA] dark:border-[#262420]">
+                <View class="flex-row items-center justify-between pb-1 border-b border-[#F0EEEA] dark:border-[#2C2C2E]">
                   <View class="flex-row items-center gap-1.5">
-                    <Text class="text-[11.5px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                    <Text class="text-[11.5px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                       字幕排版
                     </Text>
                     <Text class="text-[10px] text-[#8E8A84]">仅作用于字幕</Text>
@@ -400,13 +400,13 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                     onPress={() => void resetTypographyScope("subtitle")}
                     role="button"
                     style={{ cursor: "pointer" }}
-                    class="rounded-md px-1.5 py-0.5 hover:bg-[#F2F1ED] dark:hover:bg-[#252420] active:opacity-75"
+                    class="rounded-md px-1.5 py-0.5 hover:bg-[#EFEFF4] dark:hover:bg-[#2C2C2E] active:opacity-75"
                   >
-                    <Text class="text-[10.5px] text-[#AF490C] dark:text-[#FFA45C]">恢复默认</Text>
+                    <Text class="text-[10.5px] text-[#0066CC] dark:text-[#409CFF]">恢复默认</Text>
                   </View>
                 </View>
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">画面叠加双语字幕</Text>
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">画面叠加双语字幕</Text>
                   <View
                     onPress={() =>
                       void updateSipTypography({ videoSubtitleOverlay: !videoOverlayOn() })
@@ -415,13 +415,13 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                     style={{ cursor: "pointer" }}
                     class="flex-row items-center gap-1.5"
                   >
-                    <Text class="text-[11px] text-[#4A4741] dark:text-[#B5B0A6]">
+                    <Text class="text-[11px] text-[#3A3A3C] dark:text-[#AEAEB2]">
                       {videoOverlayOn() ? "已开启" : "已关闭"}
                     </Text>
                     <View
                       class={
                         videoOverlayOn()
-                          ? "w-4 h-4 rounded bg-[#E96F1A] items-center justify-center"
+                          ? "w-4 h-4 rounded bg-[#007AFF] items-center justify-center"
                           : "w-4 h-4 rounded border border-[#D4D1CB] dark:border-[#3D3B37]"
                       }
                     >
@@ -433,8 +433,8 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                 </View>
 
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">字幕语言</Text>
-                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">字幕语言</Text>
+                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                     <Each
                       of={[
                         { id: "bilingual" as const, label: "双语" },
@@ -453,7 +453,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                               : "rounded-md px-2.5 py-0.5"
                           }
                         >
-                          <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">{m().label}</Text>
+                          <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">{m().label}</Text>
                         </View>
                       )}
                     </Each>
@@ -461,8 +461,8 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                 </View>
 
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">双语顺序</Text>
-                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">双语顺序</Text>
+                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                     <View
                       onPress={() => void updateSipTypography({ subtitleOrder: "zh-first" })}
                       role="button"
@@ -473,7 +473,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                           : "rounded-md px-2.5 py-0.5"
                       }
                     >
-                      <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">中文在上</Text>
+                      <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">中文在上</Text>
                     </View>
                     <View
                       onPress={() => void updateSipTypography({ subtitleOrder: "orig-first" })}
@@ -485,14 +485,14 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                           : "rounded-md px-2.5 py-0.5"
                       }
                     >
-                      <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">原文在上</Text>
+                      <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">原文在上</Text>
                     </View>
                   </View>
                 </View>
 
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">播放布局</Text>
-                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">播放布局</Text>
+                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                     <View
                       onPress={() => void updateSipTypography({ mediaLayout: "side" })}
                       role="button"
@@ -503,8 +503,8 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                           : "flex-row items-center gap-1 rounded-md px-2 py-0.5"
                       }
                     >
-                      <Ico icon={Columns2} size={11} class="text-[#5C5952]" />
-                      <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">左播右字幕</Text>
+                      <Ico icon={Columns2} size={11} class="text-[#6E6E73]" />
+                      <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">左播右字幕</Text>
                     </View>
                     <View
                       onPress={() => void updateSipTypography({ mediaLayout: "below" })}
@@ -516,14 +516,14 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                           : "flex-row items-center gap-1 rounded-md px-2 py-0.5"
                       }
                     >
-                      <Ico icon={Rows2} size={11} class="text-[#5C5952]" />
-                      <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">上播下字幕</Text>
+                      <Ico icon={Rows2} size={11} class="text-[#6E6E73]" />
+                      <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">上播下字幕</Text>
                     </View>
                   </View>
                 </View>
 
                 <View class="gap-1.5">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">字幕字体</Text>
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">字幕字体</Text>
                   <View class="flex-row flex-wrap gap-1.5">
                     <Each of={FONT_OPTIONS}>
                       {(f) => (
@@ -533,15 +533,15 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                           style={{ cursor: "pointer" }}
                           class={
                             companionPrefs().subtitleFont === f().id
-                              ? "rounded-lg bg-[#181715] dark:bg-[#F5F4F2] px-2.5 py-1"
-                              : "rounded-lg border border-[#E2DFD7] dark:border-[#2E2C28] hover:bg-[#F5F4F0] px-2.5 py-1"
+                              ? "rounded-lg bg-[#161618] dark:bg-[#F2F2F7] px-2.5 py-1"
+                              : "rounded-lg border border-[#E5E5EA] dark:border-[#38383A] hover:bg-[#F2F2F7] px-2.5 py-1"
                           }
                         >
                           <Text
                             class={
                               companionPrefs().subtitleFont === f().id
-                                ? "text-[11.5px] font-medium text-white dark:text-[#181715]"
-                                : "text-[11.5px] text-[#4A4741] dark:text-[#B5B0A6]"
+                                ? "text-[11.5px] font-medium text-white dark:text-[#161618]"
+                                : "text-[11.5px] text-[#3A3A3C] dark:text-[#AEAEB2]"
                             }
                           >
                             {f().label}
@@ -553,7 +553,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                 </View>
 
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">字幕字号</Text>
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">字幕字号</Text>
                   <View class="flex-row items-center gap-2">
                     <View
                       onPress={() =>
@@ -561,11 +561,11 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                       }
                       role="button"
                       style={{ cursor: "pointer" }}
-                      class="rounded-md border border-[#E2DFD7] dark:border-[#2E2C28] hover:bg-[#F5F4F0] px-2.5 py-0.5"
+                      class="rounded-md border border-[#E5E5EA] dark:border-[#38383A] hover:bg-[#F2F2F7] px-2.5 py-0.5"
                     >
-                      <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">A-</Text>
+                      <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">A-</Text>
                     </View>
-                    <Text class="text-[12px] font-mono text-[#1C1B18] dark:text-[#F0EDE6]">
+                    <Text class="text-[12px] font-mono text-[#1C1C1E] dark:text-[#F0EDE6]">
                       {subFontSize()}px
                     </Text>
                     <View
@@ -574,16 +574,16 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                       }
                       role="button"
                       style={{ cursor: "pointer" }}
-                      class="rounded-md border border-[#E2DFD7] dark:border-[#2E2C28] hover:bg-[#F5F4F0] px-2.5 py-0.5"
+                      class="rounded-md border border-[#E5E5EA] dark:border-[#38383A] hover:bg-[#F2F2F7] px-2.5 py-0.5"
                     >
-                      <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">A+</Text>
+                      <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">A+</Text>
                     </View>
                   </View>
                 </View>
 
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">字幕行高</Text>
-                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">字幕行高</Text>
+                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                     <Each
                       of={[
                         { v: 1.4, label: "紧凑" },
@@ -602,7 +602,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                               : "rounded-md px-2.5 py-0.5"
                           }
                         >
-                          <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">
+                          <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">
                             {opt().label}
                           </Text>
                         </View>
@@ -616,9 +616,9 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
             {/* Context 2: 精读与导读独立排版 (SubCast ReadPrefs.tsx) */}
             <If when={shownTab() === "deep" || shownTab() === "guide"}>
               <View class="gap-3">
-                <View class="flex-row items-center justify-between pb-1 border-b border-[#F0EEEA] dark:border-[#262420]">
+                <View class="flex-row items-center justify-between pb-1 border-b border-[#F0EEEA] dark:border-[#2C2C2E]">
                   <View class="flex-row items-center gap-1.5">
-                    <Text class="text-[11.5px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                    <Text class="text-[11.5px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                       精读与导读排版
                     </Text>
                     <Text class="text-[10px] text-[#8E8A84]">独立设置</Text>
@@ -627,14 +627,14 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                     onPress={() => void resetTypographyScope("read")}
                     role="button"
                     style={{ cursor: "pointer" }}
-                    class="rounded-md px-1.5 py-0.5 hover:bg-[#F2F1ED] dark:hover:bg-[#252420] active:opacity-75"
+                    class="rounded-md px-1.5 py-0.5 hover:bg-[#EFEFF4] dark:hover:bg-[#2C2C2E] active:opacity-75"
                   >
-                    <Text class="text-[10.5px] text-[#AF490C] dark:text-[#FFA45C]">恢复默认</Text>
+                    <Text class="text-[10.5px] text-[#0066CC] dark:text-[#409CFF]">恢复默认</Text>
                   </View>
                 </View>
 
                 <View class="gap-1.5">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">字体</Text>
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">字体</Text>
                   <View class="flex-row flex-wrap gap-1.5">
                     <Each of={FONT_OPTIONS}>
                       {(f) => (
@@ -644,15 +644,15 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                           style={{ cursor: "pointer" }}
                           class={
                             companionPrefs().readFont === f().id
-                              ? "rounded-lg bg-[#181715] dark:bg-[#F5F4F2] px-2.5 py-1"
-                              : "rounded-lg border border-[#E2DFD7] dark:border-[#2E2C28] hover:bg-[#F5F4F0] px-2.5 py-1"
+                              ? "rounded-lg bg-[#161618] dark:bg-[#F2F2F7] px-2.5 py-1"
+                              : "rounded-lg border border-[#E5E5EA] dark:border-[#38383A] hover:bg-[#F2F2F7] px-2.5 py-1"
                           }
                         >
                           <Text
                             class={
                               companionPrefs().readFont === f().id
-                                ? "text-[11.5px] font-medium text-white dark:text-[#181715]"
-                                : "text-[11.5px] text-[#4A4741] dark:text-[#B5B0A6]"
+                                ? "text-[11.5px] font-medium text-white dark:text-[#161618]"
+                                : "text-[11.5px] text-[#3A3A3C] dark:text-[#AEAEB2]"
                             }
                           >
                             {f().label}
@@ -664,7 +664,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                 </View>
 
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">字号</Text>
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">字号</Text>
                   <View class="flex-row items-center gap-2">
                     <View
                       onPress={() =>
@@ -674,11 +674,11 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                       }
                       role="button"
                       style={{ cursor: "pointer" }}
-                      class="rounded-md border border-[#E2DFD7] dark:border-[#2E2C28] hover:bg-[#F5F4F0] px-2.5 py-0.5"
+                      class="rounded-md border border-[#E5E5EA] dark:border-[#38383A] hover:bg-[#F2F2F7] px-2.5 py-0.5"
                     >
-                      <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">A-</Text>
+                      <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">A-</Text>
                     </View>
-                    <Text class="text-[12px] font-mono text-[#1C1B18] dark:text-[#F0EDE6]">
+                    <Text class="text-[12px] font-mono text-[#1C1C1E] dark:text-[#F0EDE6]">
                       {companionPrefs().readFontSize}px
                     </Text>
                     <View
@@ -689,16 +689,16 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                       }
                       role="button"
                       style={{ cursor: "pointer" }}
-                      class="rounded-md border border-[#E2DFD7] dark:border-[#2E2C28] hover:bg-[#F5F4F0] px-2.5 py-0.5"
+                      class="rounded-md border border-[#E5E5EA] dark:border-[#38383A] hover:bg-[#F2F2F7] px-2.5 py-0.5"
                     >
-                      <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">A+</Text>
+                      <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">A+</Text>
                     </View>
                   </View>
                 </View>
 
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">行距</Text>
-                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">行距</Text>
+                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                     <Each
                       of={[
                         { v: 1.65, label: "紧凑" },
@@ -717,7 +717,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                               : "rounded-md px-2.5 py-0.5"
                           }
                         >
-                          <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">
+                          <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">
                             {opt().label}
                           </Text>
                         </View>
@@ -727,8 +727,8 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                 </View>
 
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">段距</Text>
-                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">段距</Text>
+                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                     <Each
                       of={[
                         { v: 0.7, label: "紧凑" },
@@ -747,7 +747,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                               : "rounded-md px-2.5 py-0.5"
                           }
                         >
-                          <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">
+                          <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">
                             {opt().label}
                           </Text>
                         </View>
@@ -757,8 +757,8 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                 </View>
 
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">字距</Text>
-                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">字距</Text>
+                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                     <Each
                       of={[
                         { v: 0, label: "标准" },
@@ -777,7 +777,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                               : "rounded-md px-2.5 py-0.5"
                           }
                         >
-                          <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">
+                          <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">
                             {opt().label}
                           </Text>
                         </View>
@@ -787,8 +787,8 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                 </View>
 
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">纸面</Text>
-                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">纸面</Text>
+                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                     <View
                       onPress={() => void updateCompanionPrefs({ readPaper: "default" })}
                       role="button"
@@ -799,7 +799,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                           : "rounded-md px-3 py-0.5"
                       }
                     >
-                      <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">默认</Text>
+                      <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">默认</Text>
                     </View>
                     <View
                       onPress={() => void updateCompanionPrefs({ readPaper: "paper" })}
@@ -811,14 +811,14 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                           : "rounded-md px-3 py-0.5"
                       }
                     >
-                      <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">暖纸</Text>
+                      <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">暖纸</Text>
                     </View>
                   </View>
                 </View>
 
-                <View class="flex-row items-center justify-between pt-1 border-t border-[#F0EEEA] dark:border-[#262420]">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">播放布局</Text>
-                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                <View class="flex-row items-center justify-between pt-1 border-t border-[#F0EEEA] dark:border-[#2C2C2E]">
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">播放布局</Text>
+                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                     <View
                       onPress={() => void updateSipTypography({ mediaLayout: "side" })}
                       role="button"
@@ -829,8 +829,8 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                           : "flex-row items-center gap-1 rounded-md px-2 py-0.5"
                       }
                     >
-                      <Ico icon={Columns2} size={11} class="text-[#5C5952]" />
-                      <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">左播右字幕</Text>
+                      <Ico icon={Columns2} size={11} class="text-[#6E6E73]" />
+                      <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">左播右字幕</Text>
                     </View>
                     <View
                       onPress={() => void updateSipTypography({ mediaLayout: "below" })}
@@ -842,8 +842,8 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                           : "flex-row items-center gap-1 rounded-md px-2 py-0.5"
                       }
                     >
-                      <Ico icon={Rows2} size={11} class="text-[#5C5952]" />
-                      <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">上播下字幕</Text>
+                      <Ico icon={Rows2} size={11} class="text-[#6E6E73]" />
+                      <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">上播下字幕</Text>
                     </View>
                   </View>
                 </View>
@@ -853,9 +853,9 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
             {/* Context 3: AI 问答独立排版 (SubCast chatScale model) */}
             <If when={shownTab() === "chat"}>
               <View class="gap-3">
-                <View class="flex-row items-center justify-between pb-1 border-b border-[#F0EEEA] dark:border-[#262420]">
+                <View class="flex-row items-center justify-between pb-1 border-b border-[#F0EEEA] dark:border-[#2C2C2E]">
                   <View class="flex-row items-center gap-1.5">
-                    <Text class="text-[11.5px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                    <Text class="text-[11.5px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                       AI 问答排版
                     </Text>
                     <Text class="text-[10px] text-[#8E8A84]">独立设置</Text>
@@ -864,14 +864,14 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                     onPress={() => void resetTypographyScope("chat")}
                     role="button"
                     style={{ cursor: "pointer" }}
-                    class="rounded-md px-1.5 py-0.5 hover:bg-[#F2F1ED] dark:hover:bg-[#252420] active:opacity-75"
+                    class="rounded-md px-1.5 py-0.5 hover:bg-[#EFEFF4] dark:hover:bg-[#2C2C2E] active:opacity-75"
                   >
-                    <Text class="text-[10.5px] text-[#AF490C] dark:text-[#FFA45C]">恢复默认</Text>
+                    <Text class="text-[10.5px] text-[#0066CC] dark:text-[#409CFF]">恢复默认</Text>
                   </View>
                 </View>
 
                 <View class="gap-1.5">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">问答字体</Text>
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">问答字体</Text>
                   <View class="flex-row flex-wrap gap-1.5">
                     <Each of={FONT_OPTIONS}>
                       {(f) => (
@@ -881,15 +881,15 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                           style={{ cursor: "pointer" }}
                           class={
                             companionPrefs().chatFont === f().id
-                              ? "rounded-lg bg-[#181715] dark:bg-[#F5F4F2] px-2.5 py-1"
-                              : "rounded-lg border border-[#E2DFD7] dark:border-[#2E2C28] hover:bg-[#F5F4F0] px-2.5 py-1"
+                              ? "rounded-lg bg-[#161618] dark:bg-[#F2F2F7] px-2.5 py-1"
+                              : "rounded-lg border border-[#E5E5EA] dark:border-[#38383A] hover:bg-[#F2F2F7] px-2.5 py-1"
                           }
                         >
                           <Text
                             class={
                               companionPrefs().chatFont === f().id
-                                ? "text-[11.5px] font-medium text-white dark:text-[#181715]"
-                                : "text-[11.5px] text-[#4A4741] dark:text-[#B5B0A6]"
+                                ? "text-[11.5px] font-medium text-white dark:text-[#161618]"
+                                : "text-[11.5px] text-[#3A3A3C] dark:text-[#AEAEB2]"
                             }
                           >
                             {f().label}
@@ -901,7 +901,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                 </View>
 
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">问答字号</Text>
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">问答字号</Text>
                   <View class="flex-row items-center gap-2">
                     <View
                       onPress={() =>
@@ -911,11 +911,11 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                       }
                       role="button"
                       style={{ cursor: "pointer" }}
-                      class="rounded-md border border-[#E2DFD7] dark:border-[#2E2C28] hover:bg-[#F5F4F0] px-2.5 py-0.5"
+                      class="rounded-md border border-[#E5E5EA] dark:border-[#38383A] hover:bg-[#F2F2F7] px-2.5 py-0.5"
                     >
-                      <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">A-</Text>
+                      <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">A-</Text>
                     </View>
-                    <Text class="text-[12px] font-mono text-[#1C1B18] dark:text-[#F0EDE6]">
+                    <Text class="text-[12px] font-mono text-[#1C1C1E] dark:text-[#F0EDE6]">
                       {companionPrefs().chatFontSize}px
                     </Text>
                     <View
@@ -926,16 +926,16 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                       }
                       role="button"
                       style={{ cursor: "pointer" }}
-                      class="rounded-md border border-[#E2DFD7] dark:border-[#2E2C28] hover:bg-[#F5F4F0] px-2.5 py-0.5"
+                      class="rounded-md border border-[#E5E5EA] dark:border-[#38383A] hover:bg-[#F2F2F7] px-2.5 py-0.5"
                     >
-                      <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">A+</Text>
+                      <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">A+</Text>
                     </View>
                   </View>
                 </View>
 
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">行高</Text>
-                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">行高</Text>
+                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                     <Each
                       of={[
                         { v: 1.48, label: "紧凑" },
@@ -954,7 +954,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                               : "rounded-md px-2.5 py-0.5"
                           }
                         >
-                          <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">
+                          <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">
                             {opt().label}
                           </Text>
                         </View>
@@ -964,8 +964,8 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                 </View>
 
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">段距</Text>
-                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">段距</Text>
+                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                     <Each
                       of={[
                         { v: 0.5, label: "紧凑" },
@@ -984,7 +984,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                               : "rounded-md px-2.5 py-0.5"
                           }
                         >
-                          <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">
+                          <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">
                             {opt().label}
                           </Text>
                         </View>
@@ -994,8 +994,8 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                 </View>
 
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">字距</Text>
-                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">字距</Text>
+                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                     <Each
                       of={[
                         { v: 0, label: "标准" },
@@ -1014,7 +1014,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                               : "rounded-md px-2.5 py-0.5"
                           }
                         >
-                          <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">
+                          <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">
                             {opt().label}
                           </Text>
                         </View>
@@ -1057,7 +1057,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
             else={
               <View class="w-full items-center justify-center py-12 px-4 gap-4">
                 <SipPixelFriend kind="deep" />
-                <Text class="text-[15px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                <Text class="text-[15px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                   整期深度精读长文
                 </Text>
                 <If
@@ -1107,11 +1107,11 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
               return (
                 <View class="w-full gap-5" style={{ maxWidth: 640 }}>
                   {/* Editorial Deep Read Masthead */}
-                  <View class="gap-2.5 pb-5 border-b border-[#EFECE7] dark:border-[#232220]">
+                  <View class="gap-2.5 pb-5 border-b border-[#EFECE7] dark:border-[#2C2C2E]">
                     <View class="flex-row items-center justify-between gap-2">
                       <View class="flex-row items-center gap-1.5 flex-1 min-w-0 overflow-hidden">
                         <Text
-                          class="text-[11.5px] font-semibold text-[#AF490C] dark:text-[#FFA45C]"
+                          class="text-[11.5px] font-semibold text-[#0066CC] dark:text-[#409CFF]"
                           style={{ flexShrink: 0 }}
                         >
                           {isStreamingNow() ? "撰写中…" : "精读"}
@@ -1151,7 +1151,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                     </View>
 
                     <Text
-                      class="text-[21px] leading-[31px] font-semibold tracking-tight text-[#181715] dark:text-[#F5F4F0]"
+                      class="text-[21px] leading-[31px] font-semibold tracking-tight text-[#161618] dark:text-[#F2F2F7]"
                       style={{ fontFamily: readFontFamily() }}
                     >
                       {zhTitle() || ep().title}
@@ -1223,7 +1223,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
             else={
               <View class="w-full items-center justify-center py-12 px-4 gap-4">
                 <SipPixelFriend kind="guide" />
-                <Text class="text-[15px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                <Text class="text-[15px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                   提炼核心观点与时间线
                 </Text>
                 <If
@@ -1266,10 +1266,10 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
               const isStreamingGuide = () => Boolean(liveGuideStreamText());
               return (
                 <View class="w-full gap-5" style={{ maxWidth: 640 }}>
-                  <View class="flex-row items-center justify-between gap-2 pb-3.5 border-b border-[#EFECE7] dark:border-[#232220]">
+                  <View class="flex-row items-center justify-between gap-2 pb-3.5 border-b border-[#EFECE7] dark:border-[#2C2C2E]">
                     <View class="flex-row items-center gap-1.5 flex-1 min-w-0 overflow-hidden">
                       <Text
-                        class="text-[12px] font-semibold text-[#AF490C] dark:text-[#FFA45C]"
+                        class="text-[12px] font-semibold text-[#0066CC] dark:text-[#409CFF]"
                         style={{ flexShrink: 0 }}
                       >
                         {isStreamingGuide() ? "提炼中…" : "导读"}
@@ -1330,7 +1330,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                   else={
                     <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#2A2825] bg-white dark:bg-[#1A1917] p-4 gap-3 items-start my-2">
                       <View class="gap-1">
-                        <Text class="text-[13.5px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                        <Text class="text-[13.5px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                           连接 AI 模型开始问答
                         </Text>
                         <Text class="text-[12px] text-[#75716B] dark:text-[#96928B] leading-[19px]">
@@ -1359,7 +1359,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                   <View
                     class={
                       turn().role === "user"
-                        ? "self-end rounded-2xl bg-[#181715] dark:bg-[#F5F4F2] px-3.5 py-2.5 max-w-[88%]"
+                        ? "self-end rounded-2xl bg-[#161618] dark:bg-[#F2F2F7] px-3.5 py-2.5 max-w-[88%]"
                         : "self-start rounded-2xl bg-white dark:bg-[#1E1D1A] border border-[#ECEAE5] dark:border-[#2A2825] px-3.5 py-3 max-w-[96%] gap-1.5"
                     }
                   >
@@ -1383,13 +1383,13 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                       }}
                       class={
                         turn().role === "user"
-                          ? "text-[#FFFFFF] dark:text-[#1C1B18]"
+                          ? "text-[#FFFFFF] dark:text-[#1C1C1E]"
                           : "text-[#23211E] dark:text-[#EAE6DD]"
                       }
                     />
                     <If when={turn().role === "assistant"}>
                       <View class="flex-row items-center justify-between pt-1.5 border-t border-[#F0EEEA] dark:border-[#2A2825]">
-                        <Text class="text-[10px] font-mono text-[#8A867E]">
+                        <Text class="text-[10px] font-mono text-[#8E8E93]">
                           {turn().model || "AI"}
                         </Text>
                         <View
@@ -1401,8 +1401,8 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                           style={{ cursor: "pointer" }}
                           class="flex-row items-center gap-1 px-1.5 py-0.5 rounded hover:bg-[#F4F3F0] active:opacity-75"
                         >
-                          <Ico icon={Copy} size={10} class="text-[#8A867E]" />
-                          <Text class="text-[10px] text-[#8A867E]">复制</Text>
+                          <Ico icon={Copy} size={10} class="text-[#8E8E93]" />
+                          <Text class="text-[10px] text-[#8E8E93]">复制</Text>
                         </View>
                       </View>
                     </If>
@@ -1418,8 +1418,8 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                   when={stream().text.length > 0}
                   else={
                     <View class="flex-row items-center gap-2 rounded-2xl border border-[#ECEAE5] dark:border-[#2A2825] bg-white dark:bg-[#1E1D1A] px-3.5 py-3">
-                      <SipSpinner size={14} color={SIP_ACCENT.mark} trackColor="rgba(233,111,26,0.2)" />
-                      <Text class="text-[12px] text-[#55524C] dark:text-[#C5C0B6]">
+                      <SipSpinner size={14} color={SIP_ACCENT.mark} trackColor="rgba(0,122,255,0.2)" />
+                      <Text class="text-[12px] text-[#55524C] dark:text-[#D1D1D6]">
                         AI 正在结合逐字稿思考…
                       </Text>
                     </View>
@@ -1454,8 +1454,8 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
           </Scroll>
 
           {/* SubCast-Style Composer: Input + Bottom Toolbar with Model Switcher + Quiet Prompt Menu */}
-          <View class="px-3.5 py-2.5 border-t border-[#E7E5DF] dark:border-[#262420] bg-[#FAF9F7] dark:bg-[#151412] gap-2">
-            <View class="rounded-xl border border-[#DDD9D0] dark:border-[#33312C] bg-white dark:bg-[#1C1B18] px-3 py-2">
+          <View class="px-3.5 py-2.5 border-t border-[#E7E5DF] dark:border-[#2C2C2E] bg-[#F5F5F7] dark:bg-[#141416] gap-2">
+            <View class="rounded-xl border border-[#DDD9D0] dark:border-[#3A3A3C] bg-white dark:bg-[#1C1C1E] px-3 py-2">
               <Input
                 value={questionInput()}
                 placeholder="向这期节目提问…"
@@ -1466,7 +1466,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                   questionInput.set("");
                   void askActiveEpisode(props.detail().episode.id, q);
                 }}
-                class="text-[13px] text-[#1C1B18] dark:text-[#F5F2EB]"
+                class="text-[13px] text-[#1C1C1E] dark:text-[#F5F5F7]"
               />
             </View>
             <View class="flex-row items-center justify-between gap-2">
@@ -1494,9 +1494,9 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                     }}
                     role="button"
                     style={{ cursor: "pointer" }}
-                    class="rounded-lg border border-[#E2DFD7] dark:border-[#2E2C28] bg-white dark:bg-[#1A1917] px-2 py-1 active:opacity-75"
+                    class="rounded-lg border border-[#E5E5EA] dark:border-[#38383A] bg-white dark:bg-[#1A1917] px-2 py-1 active:opacity-75"
                   >
-                    <Text class="text-[11px] text-[#6E6B65] dark:text-[#9C978E]">新对话</Text>
+                    <Text class="text-[11px] text-[#6E6E73] dark:text-[#9C978E]">新对话</Text>
                   </View>
                 </If>
                 <View
@@ -1510,14 +1510,14 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                   style={{ cursor: liveChatStream() ? "default" : "pointer" }}
                   class={
                     liveChatStream()
-                      ? "rounded-lg bg-[#181715]/60 dark:bg-[#F5F4F2]/60 px-3 py-1.5 flex-row items-center gap-1"
-                      : "rounded-lg bg-[#181715] dark:bg-[#F5F4F2] px-3 py-1.5 flex-row items-center gap-1 active:opacity-75"
+                      ? "rounded-lg bg-[#161618]/60 dark:bg-[#F2F2F7]/60 px-3 py-1.5 flex-row items-center gap-1"
+                      : "rounded-lg bg-[#161618] dark:bg-[#F2F2F7] px-3 py-1.5 flex-row items-center gap-1 active:opacity-75"
                   }
                 >
                   <If
                     when={Boolean(liveChatStream())}
                     else={
-                      <Ico icon={Send} size={12} class="text-[#FFFFFF] dark:text-[#1C1B18]" />
+                      <Ico icon={Send} size={12} class="text-[#FFFFFF] dark:text-[#1C1C1E]" />
                     }
                   >
                     <SipSpinner
@@ -1526,7 +1526,7 @@ export function MediaCompanionPanel(props: MediaCompanionPanelProps) {
                       trackColor="rgba(255,255,255,0.28)"
                     />
                   </If>
-                  <Text class="text-[11px] font-medium text-[#FFFFFF] dark:text-[#1C1B18]">
+                  <Text class="text-[11px] font-medium text-[#FFFFFF] dark:text-[#1C1C1E]">
                     {liveChatStream() ? "思考中" : "发送"}
                   </Text>
                 </View>

@@ -1,18 +1,58 @@
 /**
- * [INPUT]: 本地图集、PixelFriends 的取图区、nsh 的 Canvas 和减少动态效果设置。
- * [OUTPUT]: SipPixelFriend 绘制静态书友。createReviewBlink 供评分成功后调用。
- * [POS]: 只绘制空状态插画。复习视图决定何时眨眼，挂载和刷新不触发。
+ * [INPUT]: EmptyArtKind from PixelFriends, Lucide icons from Icons, nsh primitives
+ * [OUTPUT]: Minimalist Apple-style empty-state icon badge replacing pixel cartoon mascots; keeps createReviewBlink API compatible
+ * [POS]: Renders restrained monochrome circular icon badges for empty states across views
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
-import { Animated, AnimatedValue, Canvas, cleanup, reduceMotion } from "nsh";
-import atlas from "../../assets/sip-pixel-friends.png";
-import { friends, blinkEyes, type EmptyArtKind } from "./PixelFriends";
+import { Animated, AnimatedValue, cleanup, reduceMotion, View } from "nsh";
+import { type EmptyArtKind } from "./PixelFriends";
+import {
+  Activity,
+  BookMarked,
+  BookOpen,
+  Bookmark,
+  Clock,
+  Compass,
+  Feather,
+  FileText,
+  GraduationCap,
+  Headphones,
+  Ico,
+  Inbox,
+  Layers,
+  MessageSquare,
+  Quote,
+  RotateCw,
+  Subtitles,
+  Tv,
+} from "./Icons";
+
+const KIND_ICON: Record<EmptyArtKind, string> = {
+  read: BookOpen,
+  later: Clock,
+  inbox: Inbox,
+  bookmarks: Bookmark,
+  books: BookMarked,
+  weread: BookOpen,
+  quotes: Quote,
+  vocab: GraduationCap,
+  compass: Compass,
+  media: Tv,
+  listen: Headphones,
+  transcript: Subtitles,
+  deep: FileText,
+  guide: Feather,
+  chat: MessageSquare,
+  cards: Layers,
+  review: RotateCw,
+  flash: Activity,
+};
 
 export function createReviewBlink() {
   const eyes = new AnimatedValue(0);
   const blink = Animated.keyframes(eyes, {
-    keyframes: [0, 0, 0, 1, 1, 1, 0, 0, 0],
-    duration: 240,
+    keyframes: [0, 1, 0],
+    duration: 200,
     iterations: 1,
   });
   let disposed = false;
@@ -33,27 +73,20 @@ export function SipPixelFriend(props: {
   compact?: boolean;
   eyes?: AnimatedValue;
 }) {
-  const side = props.compact ? 64 : 94;
+  const side = props.compact ? 44 : 56;
+  const iconSize = props.compact ? 20 : 24;
   return (
-    <Canvas
+    <View
       testID={`empty-friend-${props.kind}`}
+      class="items-center justify-center rounded-2xl bg-[#F5F5F7] dark:bg-[#2C2C2E] border border-black/[0.06] dark:border-white/[0.08]"
       style={{ width: side, height: side }}
-      draw={(cx, size) => {
-        const [x, y, w, h] = friends[props.kind];
-        const scale = Math.min(size.width / w, size.height / h);
-        const left = (size.width - w * scale) / 2;
-        const top = (size.height - h * scale) / 2;
-        cx.drawImage(atlas, x, y, w, h, left, top, w * scale, h * scale);
-
-        const patches = blinkEyes[props.kind];
-        if (!patches || !props.eyes || reduceMotion()) return;
-        cx.globalAlpha = props.eyes;
-        for (const { from, to } of patches) {
-          cx.drawImage(atlas, ...from,
-            left + (to[0] - x) * scale, top + (to[1] - y) * scale,
-            to[2] * scale, to[3] * scale);
-        }
-      }}
-    />
+    >
+      <Ico
+        icon={KIND_ICON[props.kind] ?? Feather}
+        size={iconSize}
+        strokeWidth={1.6}
+        class="text-[#6E6E73] dark:text-[#98989D]"
+      />
+    </View>
   );
 }

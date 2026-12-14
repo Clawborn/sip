@@ -60,7 +60,7 @@ export function SettingsView() {
       {/* Top Drag-Safe Page Header */}
       <View
         desktop={{ windowDrag: true }}
-        class="flex-row items-center justify-between px-6 border-b border-[#EFECE7] dark:border-[#232220] bg-white dark:bg-[#111110]"
+        class="flex-row items-center justify-between px-6 border-b border-[#EFECE7] dark:border-[#2C2C2E] bg-white dark:bg-[#111110]"
         style={{ height: 48, paddingLeft: sidebarVisible() ? 24 : 84 }}
       >
         <View class="flex-row items-center gap-2.5">
@@ -75,7 +75,7 @@ export function SettingsView() {
               class="text-[#75716B] dark:text-[#96928B]"
             />
           </View>
-          <Text class="text-[15px] font-semibold text-[#181715] dark:text-[#F5F4F0]">设置</Text>
+          <Text class="text-[15px] font-semibold text-[#161618] dark:text-[#F2F2F7]">设置</Text>
           <Text class="text-[12px] text-[#94908A]">· {currentMeta().label}</Text>
         </View>
       </View>
@@ -84,7 +84,7 @@ export function SettingsView() {
       <View class="flex-1 flex-row overflow-hidden">
         {/* Left Category Rail */}
         <View
-          class="border-r border-[#EFECE7] dark:border-[#232220] bg-[#FAF9F7] dark:bg-[#141413] p-3 gap-0.5"
+          class="border-r border-[#EFECE7] dark:border-[#2C2C2E] bg-[#F5F5F7] dark:bg-[#141413] p-3 gap-0.5"
           style={{ width: 204, flexShrink: 0 }}
         >
           <Each of={NAV_ITEMS}>
@@ -99,7 +99,7 @@ export function SettingsView() {
                     style={{ height: 34, cursor: "pointer" }}
                     class={
                       active()
-                        ? "flex-row items-center gap-2.5 rounded-lg bg-white dark:bg-[#232220] border border-[#E6E4DF] dark:border-[#302E2B] px-3 active:opacity-80"
+                        ? "flex-row items-center gap-2.5 rounded-lg bg-white dark:bg-[#2C2C2E] border border-[#E6E4DF] dark:border-[#302E2B] px-3 active:opacity-80"
                         : "flex-row items-center gap-2.5 rounded-lg border border-transparent px-3 hover:bg-[#F1EFEA] dark:hover:bg-[#1C1B19] active:opacity-80"
                     }
                   >
@@ -115,7 +115,7 @@ export function SettingsView() {
                     <Text
                       class={
                         active()
-                          ? "text-[13px] font-medium text-[#181715] dark:text-[#F5F4F0]"
+                          ? "text-[13px] font-medium text-[#161618] dark:text-[#F2F2F7]"
                           : "text-[13px] font-medium text-[#55524C] dark:text-[#B5B1AA]"
                       }
                     >

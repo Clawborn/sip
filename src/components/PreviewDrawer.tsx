@@ -195,28 +195,28 @@ export function PreviewDrawer(props: {
       {/* Top Breadcrumb Bar */}
       <View
         desktop={{ windowDrag: true }}
-        class="flex-row items-center justify-between px-8 border-b border-[#EFECE7] dark:border-[#232220] bg-white dark:bg-[#111110]"
+        class="flex-row items-center justify-between px-8 border-b border-[#EFECE7] dark:border-[#2C2C2E] bg-white dark:bg-[#111110]"
         style={{ paddingTop: 34, paddingBottom: 12 }}
       >
         <View
           testID="preview-back-btn"
           onPress={props.onBack}
           role="button"
-          class="flex-row items-center gap-1.5 rounded-lg px-2.5 py-1.5 hover:bg-[#F5F4F2] dark:hover:bg-[#22211E] active:opacity-75"
+          class="flex-row items-center gap-1.5 rounded-lg px-2.5 py-1.5 hover:bg-[#F2F2F7] dark:hover:bg-[#22211E] active:opacity-75"
         >
           <Ico icon={ArrowLeft} size={14} class="text-[#55524C] dark:text-[#C5C2BC]" />
-          <Text class="text-[13px] font-medium text-[#272522] dark:text-[#F5F4F0]">返回探索发现</Text>
+          <Text class="text-[13px] font-medium text-[#272522] dark:text-[#F2F2F7]">返回探索发现</Text>
         </View>
         <View class="flex-row items-center gap-2">
           <If when={refreshing()}>
-            <Text class="text-[11px] text-[#8A867E]">正在同步最新期数…</Text>
+            <Text class="text-[11px] text-[#8E8E93]">正在同步最新期数…</Text>
           </If>
           <View
             onPress={() => attempt.update((n) => n + 1)}
             role="button"
-            class="p-1.5 rounded-lg hover:bg-[#F2EFE8] dark:hover:bg-[#25231F]"
+            class="p-1.5 rounded-lg hover:bg-[#EFEFF4] dark:hover:bg-[#2C2C2E]"
           >
-            <Ico icon={RefreshCw} size={13} class="text-[#6E6B65] dark:text-[#9C978E]" />
+            <Ico icon={RefreshCw} size={13} class="text-[#6E6E73] dark:text-[#9C978E]" />
           </View>
         </View>
       </View>
@@ -229,7 +229,7 @@ export function PreviewDrawer(props: {
             <If
               when={displayCover()}
               else={
-                <View class="w-24 h-24 rounded-xl bg-[#F3EFE8] dark:bg-[#25231F] items-center justify-center border border-[#E5E0D6] dark:border-[#302D28]">
+                <View class="w-24 h-24 rounded-xl bg-[#F3EFE8] dark:bg-[#2C2C2E] items-center justify-center border border-[#E5E0D6] dark:border-[#302D28]">
                   <Ico
                     icon={
                       props.target().kind === "rss"
@@ -248,7 +248,7 @@ export function PreviewDrawer(props: {
               {(cover) => (
                 <Image
                   src={cover()}
-                  class="rounded-xl bg-[#EFECE5] dark:bg-[#25231F]"
+                  class="rounded-xl bg-[#E8E8ED] dark:bg-[#2C2C2E]"
                   style={{ width: 96, height: 96 }}
                 />
               )}
@@ -257,7 +257,7 @@ export function PreviewDrawer(props: {
             <View class="flex-1 flex-col gap-2">
               <View class="flex-row flex-wrap items-center gap-2">
                 <View class="rounded-md bg-[#FFF3E6] dark:bg-[#322315] px-2 py-0.5">
-                  <Text class="text-[11px] font-medium text-[#AF490C] dark:text-[#FFA45C]">
+                  <Text class="text-[11px] font-medium text-[#0066CC] dark:text-[#409CFF]">
                     {props.target().kind === "rss"
                       ? props.target().subtitle || "RSS 订阅源"
                       : previewShow()?.kind === "youtube" ||
@@ -272,8 +272,8 @@ export function PreviewDrawer(props: {
                     (props.target() as Extract<DiscoverPreviewTarget, { kind: "media" }>).hasDeep
                   }
                 >
-                  <View class="rounded-md bg-[#EDE9E0] dark:bg-[#25231F] px-2 py-0.5">
-                    <Text class="text-[11px] text-[#5C5952] dark:text-[#C5C0B6]">含乔木精读</Text>
+                  <View class="rounded-md bg-[#EDE9E0] dark:bg-[#2C2C2E] px-2 py-0.5">
+                    <Text class="text-[11px] text-[#6E6E73] dark:text-[#D1D1D6]">含乔木精读</Text>
                   </View>
                 </If>
                 <If when={props.target().kind === "media" && previewShow()?.author}>
@@ -283,12 +283,12 @@ export function PreviewDrawer(props: {
                 </If>
               </View>
 
-              <Text class="text-[20px] font-semibold text-[#1F1B17] dark:text-[#F5F2EB] leading-snug">
+              <Text class="text-[20px] font-semibold text-[#1F1B17] dark:text-[#F5F5F7] leading-snug">
                 {displayTitle()}
               </Text>
 
               <If when={displayDesc() !== ""}>
-                <Text class="line-clamp-3 text-[13px] leading-relaxed text-[#5C5952] dark:text-[#B5B0A6]">
+                <Text class="line-clamp-3 text-[13px] leading-relaxed text-[#6E6E73] dark:text-[#AEAEB2]">
                   {displayDesc()}
                 </Text>
               </If>
@@ -305,10 +305,10 @@ export function PreviewDrawer(props: {
                       testID="preview-subscribe-btn"
                       onPress={() => void handleSubscribe()}
                       role="button"
-                      class="flex-row items-center gap-1.5 rounded-xl bg-[#181715] dark:bg-[#F5F4F0] px-4 py-2 hover:bg-[#2E2C29] active:opacity-80"
+                      class="flex-row items-center gap-1.5 rounded-xl bg-[#161618] dark:bg-[#F2F2F7] px-4 py-2 hover:bg-[#2E2C29] active:opacity-80"
                     >
-                      <Ico icon={Plus} size={14} class="text-white dark:text-[#181715]" />
-                      <Text class="text-[13px] font-medium text-white dark:text-[#181715]">
+                      <Ico icon={Plus} size={14} class="text-white dark:text-[#161618]" />
+                      <Text class="text-[13px] font-medium text-white dark:text-[#161618]">
                         {subscribing() ? "订阅中…" : "订阅"}
                       </Text>
                     </View>
@@ -340,12 +340,12 @@ export function PreviewDrawer(props: {
                 </If>
 
                 <If when={props.target().kind === "media" && previewEpisodes().length > 0}>
-                  <Text class="text-[12px] text-[#8A867E]">
+                  <Text class="text-[12px] text-[#8E8E93]">
                     {`共预览 ${previewEpisodes().length} 期 · 不订阅也可以直接试听或观看`}
                   </Text>
                 </If>
                 <If when={props.target().kind === "rss" && rssArticles().length > 0}>
-                  <Text class="text-[12px] text-[#8A867E]">
+                  <Text class="text-[12px] text-[#8E8E93]">
                     {`最近 ${rssArticles().length} 篇文章预览`}
                   </Text>
                 </If>
@@ -392,20 +392,20 @@ export function PreviewDrawer(props: {
                       }
                     }}
                     role="button"
-                    class="flex-row items-center justify-between gap-4 rounded-xl border border-[#ECEAE5] dark:border-[#262522] bg-white dark:bg-[#191816] px-4 py-3 hover:bg-[#FAF9F7] dark:hover:bg-[#22211E] active:opacity-80"
+                    class="flex-row items-center justify-between gap-4 rounded-xl border border-[#ECEAE5] dark:border-[#262522] bg-white dark:bg-[#191816] px-4 py-3 hover:bg-[#F5F5F7] dark:hover:bg-[#22211E] active:opacity-80"
                   >
                     <View class="flex-row items-center gap-3 flex-1 overflow-hidden">
                       <If when={ep().cover}>
                         {(img) => (
                           <Image
                             src={img()}
-                            class="rounded-lg border border-black/5 bg-[#F5F4F2]"
+                            class="rounded-lg border border-black/5 bg-[#F2F2F7]"
                             style={{ width: 64, height: 40 }}
                           />
                         )}
                       </If>
                       <View class="flex-1 flex-col gap-0.5 overflow-hidden">
-                        <Text class="line-clamp-1 text-[13.5px] font-medium text-[#181715] dark:text-[#F5F4F0]">
+                        <Text class="line-clamp-1 text-[13.5px] font-medium text-[#161618] dark:text-[#F2F2F7]">
                           {translatedTitles()[ep().id] || ep().title}
                         </Text>
                         <If
@@ -430,7 +430,7 @@ export function PreviewDrawer(props: {
                             </Text>
                           </If>
                           <If when={ep().hasTranscript}>
-                            <Text class="text-[11px] font-medium text-[#AF490C] dark:text-[#FFA45C]">
+                            <Text class="text-[11px] font-medium text-[#0066CC] dark:text-[#409CFF]">
                               已有字幕
                             </Text>
                           </If>
@@ -438,9 +438,9 @@ export function PreviewDrawer(props: {
                       </View>
                     </View>
 
-                    <View class="flex-row items-center gap-1 rounded-lg border border-[#E6E4DF] dark:border-[#32302C] bg-[#FAF9F7] dark:bg-[#252421] px-2.5 py-1.5">
+                    <View class="flex-row items-center gap-1 rounded-lg border border-[#E6E4DF] dark:border-[#32302C] bg-[#F5F5F7] dark:bg-[#252421] px-2.5 py-1.5">
                       <Ico icon={Play} size={11} class={SIP_ACCENT.icon} />
-                      <Text class="text-[11.5px] font-medium text-[#272522] dark:text-[#F5F4F0]">
+                      <Text class="text-[11.5px] font-medium text-[#272522] dark:text-[#F2F2F7]">
                         {openingEpId() === ep().id
                           ? "打开中…"
                           : ep().videoId
@@ -459,9 +459,9 @@ export function PreviewDrawer(props: {
             <View class="flex-col gap-2">
               <Each of={rssArticles()}>
                 {(art) => (
-                  <View class="flex-row items-start justify-between gap-4 rounded-xl border border-[#EAE5DC] dark:border-[#262420] bg-[#FFFEFB] dark:bg-[#1B1A17] px-4 py-3.5">
+                  <View class="flex-row items-start justify-between gap-4 rounded-xl border border-[#EAE5DC] dark:border-[#2C2C2E] bg-[#FFFEFB] dark:bg-[#1B1A17] px-4 py-3.5">
                     <View class="flex-1 flex-col gap-0.5 overflow-hidden">
-                      <Text class="line-clamp-1 text-[14px] font-medium text-[#1F1B17] dark:text-[#F5F2EB]">
+                      <Text class="line-clamp-1 text-[14px] font-medium text-[#1F1B17] dark:text-[#F5F5F7]">
                         {art().titleZh || translatedTitles()[art().id] || art().title}
                       </Text>
                       <If
@@ -475,12 +475,12 @@ export function PreviewDrawer(props: {
                         </Text>
                       </If>
                       <If when={art().summary}>
-                        <Text class="line-clamp-2 text-[12px] leading-relaxed text-[#6E6B65] dark:text-[#9C978E]">
+                        <Text class="line-clamp-2 text-[12px] leading-relaxed text-[#6E6E73] dark:text-[#9C978E]">
                           {art().summary}
                         </Text>
                       </If>
                       <If when={art().publishedTs > 0}>
-                        <Text class="text-[11px] text-[#8A867E]">
+                        <Text class="text-[11px] text-[#8E8E93]">
                           {formatRelativeTime(art().publishedTs)}
                         </Text>
                       </If>
@@ -489,10 +489,10 @@ export function PreviewDrawer(props: {
                       <View
                         onPress={() => void openUrl(art().link)}
                         role="button"
-                        class="flex-row items-center gap-1 rounded-lg border border-[#E2DDD4] dark:border-[#322F2A] px-2.5 py-1 hover:bg-[#F3EFE8] dark:hover:bg-[#25231F]"
+                        class="flex-row items-center gap-1 rounded-lg border border-[#E2DDD4] dark:border-[#322F2A] px-2.5 py-1 hover:bg-[#F3EFE8] dark:hover:bg-[#2C2C2E]"
                       >
-                        <Ico icon={ExternalLink} size={11} class="text-[#6E6B65] dark:text-[#9C978E]" />
-                        <Text class="text-[11px] text-[#5C5952] dark:text-[#C5C0B6]">原文</Text>
+                        <Ico icon={ExternalLink} size={11} class="text-[#6E6E73] dark:text-[#9C978E]" />
+                        <Text class="text-[11px] text-[#6E6E73] dark:text-[#D1D1D6]">原文</Text>
                       </View>
                     </If>
                   </View>

@@ -24,17 +24,17 @@ export function RateMenu(p:{
   return <>
     <View testID={id} ref={anchor.ref} role="button" tooltip={p.reading?"朗读语速":"播放速度"}
       onPress={()=>show(!open())}
-      class={p.cinema?"rounded-md border border-white/20 px-2 py-1":"rounded-md border border-[#E2DFD7] dark:border-[#343331] bg-white dark:bg-[#1C1B18] px-2 py-1"}>
-      <Text class={p.cinema?"text-[11px] font-mono text-white":"text-[11px] font-mono text-[#4A4741] dark:text-[#C5C0B6]"}>{p.rate()}×</Text>
+      class={p.cinema?"rounded-md border border-white/20 px-2 py-1":"rounded-md border border-[#E5E5EA] dark:border-[#343331] bg-white dark:bg-[#1C1C1E] px-2 py-1"}>
+      <Text class={p.cinema?"text-[11px] font-mono text-white":"text-[11px] font-mono text-[#3A3A3C] dark:text-[#D1D1D6]"}>{p.rate()}×</Text>
     </View>
     <If when={open()}>
       <Popup anchor={anchor} above={!p.reading} align="end" close={()=>show(false)}>
-        <View class="w-[114px] rounded-xl bg-white dark:bg-[#232220] shadow-lg border border-black/10 dark:border-white/10 p-1">
+        <View class="w-[114px] rounded-xl bg-white dark:bg-[#2C2C2E] shadow-lg border border-black/10 dark:border-white/10 p-1">
           <Each of={rates}>{r=>
             <View testID={id+"-"+r()} role="button" onPress={()=>{show(false);p.change(r());}}
               class={p.rate()===r()?"rounded-lg h-8 flex-row items-center px-3 justify-between bg-[#ED701B]/10":"rounded-lg h-8 flex-row items-center px-3 justify-between hover:bg-black/5 dark:hover:bg-white/10"}>
-              <Text class={p.rate()===r()?"text-[13px] text-[#AF490C] dark:text-[#FFA45C] font-semibold":"text-[13px] text-[#353330] dark:text-[#EAE7E1]"}>{r()===1?"正常":r()+"×"}</Text>
-              <If when={p.rate()===r()}><Ico icon={Check} size={13} class="text-[#BF520F] dark:text-[#FFA45C]"/></If>
+              <Text class={p.rate()===r()?"text-[13px] text-[#0066CC] dark:text-[#409CFF] font-semibold":"text-[13px] text-[#353330] dark:text-[#EAE7E1]"}>{r()===1?"正常":r()+"×"}</Text>
+              <If when={p.rate()===r()}><Ico icon={Check} size={13} class="text-[#BF520F] dark:text-[#409CFF]"/></If>
             </View>
           }</Each>
         </View>
@@ -45,7 +45,7 @@ export function RateMenu(p:{
 
 export function VolumeMenu(p:{level:()=>number; toggle:()=>void; cinema?:boolean}){
   return <View testID="media-mute" role="button" tooltip={p.level()?"静音 (M)":"取消静音 (M)"} onPress={p.toggle} class="px-1 py-1">
-    <Ico icon={p.level()?Volume2:VolumeX} size={15} class={p.cinema?"text-white":"text-[#6E6B65] dark:text-[#B7B4AD]"}/>
+    <Ico icon={p.level()?Volume2:VolumeX} size={15} class={p.cinema?"text-white":"text-[#6E6E73] dark:text-[#B7B4AD]"}/>
   </View>;
 }
 
@@ -68,7 +68,7 @@ export function SeekBar(p:{fraction:()=>number;seek:(fraction:number)=>void;cine
   return <View testID="media-seek" {...pan.panHandlers}
     onLayout={e=>{width=e.bounds.size.width;if(width>0)p.resize(width);}} class="py-1.5 justify-center">
     <View class={p.cinema?"h-1.5 rounded-full bg-white/20 overflow-hidden":"h-1.5 rounded-full bg-[#E5E2DA] dark:bg-[#2A2825] overflow-hidden"}>
-      <View class="h-full rounded-full bg-[#E96F1A] dark:bg-[#F59E0B]" style={{width:`${100*(drag()??p.fraction())}%`}}/>
+      <View class="h-full rounded-full bg-[#007AFF] dark:bg-[#F59E0B]" style={{width:`${100*(drag()??p.fraction())}%`}}/>
     </View>
   </View>;
 }

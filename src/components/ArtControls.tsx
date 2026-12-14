@@ -57,7 +57,7 @@ export function ArtToggle(p:{value:()=>boolean; change:(value:boolean)=>void; la
   return <View role="button" testID={p.id} onPress={() => p.change(!p.value())} style={{cursor:"pointer"}}
     class="flex-row items-center justify-between gap-3 py-1">
     <Text class="text-[12px] font-medium text-[#38342F] dark:text-[#DDD8D1]">{p.label}</Text>
-    <View class={p.value() ? "rounded-full p-0.5 items-end bg-[#E96F1A]" : "rounded-full p-0.5 items-start bg-[#BBB7B0] dark:bg-[#5A5650]"} style={{width:32}}>
+    <View class={p.value() ? "rounded-full p-0.5 items-end bg-[#007AFF]" : "rounded-full p-0.5 items-start bg-[#BBB7B0] dark:bg-[#5A5650]"} style={{width:32}}>
       <View class="rounded-full bg-white" style={{width:15,height:15}} />
     </View>
   </View>;

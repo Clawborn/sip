@@ -74,14 +74,14 @@ function SipCraftArtwork(props: { kind: "cards" | "deep" | "guide" }) {
           cx.stroke();
 
           cx.fillStyle = "rgba(252, 232, 226, 0.78)";
-          cx.strokeStyle = "rgba(233, 111, 26, 0.28)";
+          cx.strokeStyle = "rgba(0, 122, 255, 0.28)";
           cx.beginPath();
           cx.roundRect(sway.mul(0.6).add(62), 14, 42, 52, 7);
           cx.fill();
           cx.stroke();
 
           cx.fillStyle = "#FFFFFF";
-          cx.strokeStyle = "rgba(233, 111, 26, 0.45)";
+          cx.strokeStyle = "rgba(0, 122, 255, 0.45)";
           cx.lineWidth = 1.5;
           cx.beginPath();
           cx.roundRect(38, lift.add(8), 44, 56, 8);
@@ -104,7 +104,7 @@ function SipCraftArtwork(props: { kind: "cards" | "deep" | "guide" }) {
           cx.lineTo(62, lift.add(44));
           cx.stroke();
 
-          cx.fillStyle = "rgba(233, 111, 26, 0.82)";
+          cx.fillStyle = "rgba(0, 122, 255, 0.82)";
           cx.beginPath();
           cx.arc(sweepX.mul(0.35).add(35), lift.add(54), 2.4, 0, Math.PI * 2);
           cx.fill();
@@ -122,7 +122,7 @@ function SipCraftArtwork(props: { kind: "cards" | "deep" | "guide" }) {
           cx.roundRect(34, 18, 28, 4, 2);
           cx.fill();
 
-          cx.strokeStyle = "#4A4741";
+          cx.strokeStyle = "#3A3A3C";
           cx.lineWidth = 2.2;
           cx.beginPath();
           cx.moveTo(34, 31);
@@ -138,13 +138,13 @@ function SipCraftArtwork(props: { kind: "cards" | "deep" | "guide" }) {
           cx.arc(lineW1.add(38), 31, 2.8, 0, Math.PI * 2);
           cx.fill();
         } else {
-          cx.strokeStyle = "rgba(233, 111, 26, 0.16)";
+          cx.strokeStyle = "rgba(0, 122, 255, 0.16)";
           cx.lineWidth = 1.4;
           cx.beginPath();
           cx.arc(60, 37, orbitR.add(10), 0, Math.PI * 2);
           cx.stroke();
 
-          cx.strokeStyle = "rgba(233, 111, 26, 0.36)";
+          cx.strokeStyle = "rgba(0, 122, 255, 0.36)";
           cx.lineWidth = 1.6;
           cx.beginPath();
           cx.arc(60, 37, orbitR, 0, Math.PI * 2);
@@ -159,7 +159,7 @@ function SipCraftArtwork(props: { kind: "cards" | "deep" | "guide" }) {
           cx.beginPath();
           cx.arc(sway.mul(3.4).add(60), lift.mul(2.4).add(22), 3.4, 0, Math.PI * 2);
           cx.fill();
-          cx.fillStyle = "#181715";
+          cx.fillStyle = "#161618";
           cx.beginPath();
           cx.arc(sway.mul(-3.2).add(60), lift.mul(-2.2).add(52), 3.0, 0, Math.PI * 2);
           cx.fill();
@@ -220,7 +220,7 @@ export function SipAiCraftStage(props: {
       <If when={!props.compact}>
         <View class="items-center gap-1.5">
           <SipCraftArtwork kind={props.kind} />
-          <Text class="text-[13.5px] font-semibold text-[#181715] dark:text-[#F5F4F0] text-center">
+          <Text class="text-[13.5px] font-semibold text-[#161618] dark:text-[#F2F2F7] text-center">
             {heading}
           </Text>
           <If when={Boolean(props.subtitle)}>
@@ -234,13 +234,13 @@ export function SipAiCraftStage(props: {
           <Text class="flex-1 min-w-0 line-clamp-1 text-[11.5px] font-medium text-[#3F3D39] dark:text-[#DDD9D0]">
             {stages[activeStepIdx()].label}
           </Text>
-          <Text class="text-[11px] font-mono font-medium text-[#AF490C] dark:text-[#FFA45C]">
+          <Text class="text-[11px] font-mono font-medium text-[#0066CC] dark:text-[#409CFF]">
             {`${pct()}%`}
           </Text>
         </View>
         <View class="h-1.5 rounded-full bg-[#EFECE6] dark:bg-[#2B2926] overflow-hidden">
           <View
-            class="h-full rounded-full bg-[#E96F1A] dark:bg-[#FFA45C]"
+            class="h-full rounded-full bg-[#007AFF] dark:bg-[#409CFF]"
             style={{ width: `${pct()}%` }}
           />
         </View>
@@ -273,7 +273,7 @@ export function SipAiCraftStage(props: {
                   <Text
                     class={
                       current()
-                        ? "text-[11.5px] font-medium text-[#181715] dark:text-[#F5F4F0]"
+                        ? "text-[11.5px] font-medium text-[#161618] dark:text-[#F2F2F7]"
                         : done()
                           ? "text-[11px] text-[#6B6761] dark:text-[#96928B]"
                           : "text-[11px] text-[#A8A49D] dark:text-[#66635E]"
@@ -292,9 +292,9 @@ export function SipAiCraftStage(props: {
         onPress={() => quoteIdx.update((i) => (i + 1) % CRAFT_QUOTES.length)}
         role="button"
         style={{ cursor: "pointer" }}
-        class="rounded-xl bg-[#FAF9F7] dark:bg-[#22211E] hover:bg-[#F3F1EC] dark:hover:bg-[#292824] active:opacity-80 px-3 py-2.5 gap-1"
+        class="rounded-xl bg-[#F5F5F7] dark:bg-[#22211E] hover:bg-[#F3F1EC] dark:hover:bg-[#292824] active:opacity-80 px-3 py-2.5 gap-1"
       >
-        <Text class="text-[11.5px] leading-[18px] text-[#4A4741] dark:text-[#CCC7BD]">
+        <Text class="text-[11.5px] leading-[18px] text-[#3A3A3C] dark:text-[#CCC7BD]">
           {`「${currentQuote().text}」`}
         </Text>
         <View class="flex-row items-center justify-between">

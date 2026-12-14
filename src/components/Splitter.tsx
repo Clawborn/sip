@@ -83,7 +83,7 @@ export function Splitter(props: SplitterProps) {
           backgroundColor: dragging()
             ? SIP_ACCENT.mark
             : hovered()
-              ? "rgba(233, 111, 26, 0.45)"
+              ? "rgba(0, 122, 255, 0.45)"
               : "rgba(24, 23, 21, 0.08)",
         }}
         class="h-full"

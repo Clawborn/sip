@@ -116,7 +116,7 @@ export function WeReadShelfPanel(props: { query: () => string; settings: () => v
                   <Text
                     class={
                       effectiveSubFilter() === tab().id
-                        ? "text-[11.5px] font-medium text-[#181715] dark:text-[#F5F4F0]"
+                        ? "text-[11.5px] font-medium text-[#161618] dark:text-[#F2F2F7]"
                         : "text-[11.5px] text-[#75716B] dark:text-[#96928B]"
                     }
                   >
@@ -141,7 +141,7 @@ export function WeReadShelfPanel(props: { query: () => string; settings: () => v
               testID="wr-settings" onPress={props.settings}
               role="button"
               style={{ cursor: "pointer" }}
-              class="p-1.5 rounded-md hover:bg-[#F2EFE8] dark:hover:bg-[#24231F]"
+              class="p-1.5 rounded-md hover:bg-[#EFEFF4] dark:hover:bg-[#24231F]"
             >
               <Ico icon={Settings} size={13.5} class="text-[#78746C]" />
             </View>

@@ -106,7 +106,7 @@ export function CalibreImportModal() {
           <View class="px-5 py-3.5 border-b border-[#EFECE7] dark:border-[#242220] flex-row items-center justify-between">
             <View class="flex-row items-center gap-2">
               <Ico icon={BookMarked} size={16} class={SIP_ACCENT.icon} />
-              <Text class="text-[15px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+              <Text class="text-[15px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                 从本机 Calibre 书库按需导入
               </Text>
             </View>
@@ -168,7 +168,7 @@ export function CalibreImportModal() {
                 return (
                   <View class="rounded-xl border border-[#ECE8E0] dark:border-[#282623] bg-white dark:bg-[#1C1B19] p-3 flex-row items-center justify-between gap-3">
                     <View class="flex-1 min-w-0 gap-0.5">
-                      <Text class="line-clamp-1 text-[13px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                      <Text class="line-clamp-1 text-[13px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                         {item().title}
                       </Text>
                       <Text class="line-clamp-1 text-[11.5px] text-[#75716B]">
@@ -305,7 +305,7 @@ export function KindleSendModal() {
           <View class="flex-row items-center justify-between">
             <View class="flex-row items-center gap-2">
               <Ico icon={ArrowLeftRight} size={16} class={SIP_ACCENT.icon} />
-              <Text class="text-[15px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+              <Text class="text-[15px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                 Kindle / KOReader 无线传书与双向同步
               </Text>
             </View>
@@ -318,7 +318,7 @@ export function KindleSendModal() {
 
           <If when={Boolean(targetBook())}>
             <View class="rounded-xl bg-[#FAF9F6] dark:bg-[#151413] border border-[#EFECE7] dark:border-[#242220] px-3.5 py-2.5">
-              <Text class="text-[13px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+              <Text class="text-[13px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                 《{targetBook()?.title}》
               </Text>
               <Text class="text-[11.5px] text-[#8E8A84]">
@@ -343,11 +343,11 @@ export function KindleSendModal() {
                 style={{ cursor: "pointer" }}
                 class={
                   cfg().mode === m
-                    ? "flex-1 rounded-xl border-2 border-[#E96F1A] bg-[#E96F1A]/6 p-2.5"
+                    ? "flex-1 rounded-xl border-2 border-[#007AFF] bg-[#007AFF]/6 p-2.5"
                     : "flex-1 rounded-xl border border-[#E4E0D8] dark:border-[#302E2A] p-2.5 hover:bg-[#FAF9F6]"
                 }
               >
-                <Text class="text-[12px] font-medium text-[#181715] dark:text-[#F5F4F0]">{lbl}</Text>
+                <Text class="text-[12px] font-medium text-[#161618] dark:text-[#F2F2F7]">{lbl}</Text>
               </View>
             ))}
           </View>
@@ -401,14 +401,14 @@ export function KindleSendModal() {
                   value={cfg().host}
                   onChange={(e) => { const v = e.value; cfg.update((c) => ({ ...c, host: v })) }}
                   placeholder="Kindle 局域网 IP（如 192.168.1.88）"
-                  class="h-9 rounded-lg border border-[#E4E0D8] dark:border-[#302E2A] bg-[#FAF9F7] dark:bg-[#141312] px-3 text-[12.5px]"
+                  class="h-9 rounded-lg border border-[#E4E0D8] dark:border-[#302E2A] bg-[#F5F5F7] dark:bg-[#141312] px-3 text-[12.5px]"
                 />
               </View>
               <View style={{ width: 84 }}>
                 <Input
                   value={String(cfg().port)}
                   onChange={(e) => { const v = e.value; cfg.update((c) => ({ ...c, port: Number(v) || 2222 })) }}
-                  class="h-9 rounded-lg border border-[#E4E0D8] dark:border-[#302E2A] bg-[#FAF9F7] dark:bg-[#141312] px-2.5 text-[12.5px]"
+                  class="h-9 rounded-lg border border-[#E4E0D8] dark:border-[#302E2A] bg-[#F5F5F7] dark:bg-[#141312] px-2.5 text-[12.5px]"
                 />
               </View>
               <SipButton
@@ -449,7 +449,7 @@ export function KindleSendModal() {
                 <View
                   class={
                     pushLocalHigher()
-                      ? "w-3.5 h-3.5 rounded bg-[#E96F1A] items-center justify-center"
+                      ? "w-3.5 h-3.5 rounded bg-[#007AFF] items-center justify-center"
                       : "w-3.5 h-3.5 rounded border border-[#B8B3AA]"
                   }
                 >
@@ -457,7 +457,7 @@ export function KindleSendModal() {
                     <Ico icon={Check} size={10} class="text-white" />
                   </If>
                 </View>
-                <Text class="text-[11px] text-[#6E6A63] dark:text-[#A8A39A]">
+                <Text class="text-[11px] text-[#6E6A63] dark:text-[#AEAEB2]">
                   本地更靠前时自动回写 KOReader
                 </Text>
               </View>

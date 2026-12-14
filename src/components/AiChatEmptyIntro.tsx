@@ -172,7 +172,7 @@ export function AiChatEmptyIntro(props: {
       <View class="flex-row items-center gap-3 px-1">
         <SipPixelFriend kind="chat" compact />
         <View class="flex-1 min-w-0 gap-0.5">
-          <Text class="text-[14.5px] font-semibold tracking-tight text-[#181715] dark:text-[#F5F4F0]">
+          <Text class="text-[14.5px] font-semibold tracking-tight text-[#161618] dark:text-[#F2F2F7]">
             {title}
           </Text>
           <Text class="text-[11.5px] leading-[17px] text-[#8E8A84]">{desc}</Text>
@@ -180,7 +180,7 @@ export function AiChatEmptyIntro(props: {
       </View>
 
       <If when={Boolean(props.waitNote?.())}>
-        <View class="rounded-xl bg-[#FAF9F7] dark:bg-[#1E1D1A] border border-[#ECEAE5] dark:border-[#2B2926] px-3 py-2">
+        <View class="rounded-xl bg-[#F5F5F7] dark:bg-[#1E1D1A] border border-[#ECEAE5] dark:border-[#2B2926] px-3 py-2">
           <Text class="text-[11.5px] text-[#75716B] dark:text-[#9E9A93]">{props.waitNote?.()}</Text>
         </View>
       </If>
@@ -208,13 +208,13 @@ export function AiChatEmptyIntro(props: {
                 }
               >
                 <View
-                  class="w-7 h-7 rounded-lg bg-[#FAF9F7] dark:bg-[#242320] border border-[#EFECE6] dark:border-[#302E2A] items-center justify-center"
+                  class="w-7 h-7 rounded-lg bg-[#F5F5F7] dark:bg-[#242320] border border-[#EFECE6] dark:border-[#302E2A] items-center justify-center"
                   style={{ flexShrink: 0 }}
                 >
                   <Ico icon={item().icon} size={13} class={SIP_ACCENT.icon} />
                 </View>
                 <View class="flex-1 min-w-0 gap-0.5">
-                  <Text class="text-[12.5px] font-medium text-[#181715] dark:text-[#F5F4F0]">
+                  <Text class="text-[12.5px] font-medium text-[#161618] dark:text-[#F2F2F7]">
                     {item().title}
                   </Text>
                   <Text class="line-clamp-1 text-[11px] text-[#8E8A84]">{item().sub}</Text>
@@ -282,18 +282,18 @@ export function AiQuickPromptMenu(props: {
         style={{ cursor: props.disabled?.() ? "default" : "pointer" }}
         class={
           open()
-            ? "flex-row items-center gap-1 rounded-lg border border-[#DCD8CE] dark:border-[#35332F] bg-white dark:bg-[#232220] px-2 py-1"
+            ? "flex-row items-center gap-1 rounded-lg border border-[#D1D1D6] dark:border-[#35332F] bg-white dark:bg-[#2C2C2E] px-2 py-1"
             : "flex-row items-center gap-1 rounded-lg border border-transparent hover:bg-[#ECEAE5] dark:hover:bg-[#22211E] px-2 py-1 active:opacity-75"
         }
       >
         <Ico icon={Feather} size={11} class="text-[#75716B] dark:text-[#96928B]" />
-        <Text class="text-[11px] text-[#6E6B65] dark:text-[#A5A098]">提问模板</Text>
+        <Text class="text-[11px] text-[#6E6E73] dark:text-[#A5A098]">提问模板</Text>
       </View>
 
       <If when={open()}>
         <Popup anchor={openAnchor} close={()=>open.set(false)} above>
           <View
-            class="rounded-xl border border-[#E2DFD7] dark:border-[#2E2C28] bg-white dark:bg-[#1C1B18] overflow-hidden shadow-xl"
+            class="rounded-xl border border-[#E5E5EA] dark:border-[#38383A] bg-white dark:bg-[#1C1C1E] overflow-hidden shadow-xl"
             style={{ width: 248 }}
           >
             <Each of={[...list]}>
@@ -312,7 +312,7 @@ export function AiQuickPromptMenu(props: {
                   }
                 >
                   <Ico icon={item().icon} size={12} class={SIP_ACCENT.icon} />
-                  <Text class="flex-1 min-w-0 line-clamp-1 text-[12px] text-[#181715] dark:text-[#F0EDE6]">
+                  <Text class="flex-1 min-w-0 line-clamp-1 text-[12px] text-[#161618] dark:text-[#F0EDE6]">
                     {item().title}
                   </Text>
                 </View>

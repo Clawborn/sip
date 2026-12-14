@@ -33,7 +33,7 @@ export function SipEmptyState(props: {
           class={
             props.compact
               ? "text-[13.5px] font-medium text-[#2E2B27] dark:text-[#E5E2DC] text-center"
-              : "text-[15px] font-medium text-[#1C1B18] dark:text-[#F5F4F0] text-center"
+              : "text-[15px] font-medium text-[#1C1C1E] dark:text-[#F2F2F7] text-center"
           }
         >
           {props.title}

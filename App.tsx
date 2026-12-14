@@ -11,7 +11,7 @@ import { SipShell } from "./src/components/SipShell";
 mount(() => (
   <Window
     id="main"
-    title="Sip · 细品"
+    title="Sip Studio"
     defaultSize={{ width: 1380, height: 860 }}
     minSize={{ width: 980, height: 640 }}
     titleBar={{ style: "hidden", height: 36 }}

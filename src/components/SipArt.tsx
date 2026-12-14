@@ -171,7 +171,7 @@ export function SipArticleSkeleton(props: { includeHeader?: boolean }) {
 
   const bar = (widthPct: `${number}%`, height = 14) => (
     <View
-      class="rounded-md bg-[#EFECE7] dark:bg-[#232220]"
+      class="rounded-md bg-[#EFECE7] dark:bg-[#2C2C2E]"
       style={{ width: widthPct, height, opacity }}
     />
   );
@@ -179,7 +179,7 @@ export function SipArticleSkeleton(props: { includeHeader?: boolean }) {
   return (
     <View testID="article-skeleton" class="w-full flex-col gap-6 pt-1">
       <If when={Boolean(props.includeHeader)}>
-        <View class="gap-3.5 pb-6 border-b border-[#EFECE7] dark:border-[#232220]">
+        <View class="gap-3.5 pb-6 border-b border-[#EFECE7] dark:border-[#2C2C2E]">
           {bar("24%", 12)}
           {bar("88%", 28)}
           {bar("62%", 28)}
@@ -196,7 +196,7 @@ export function SipArticleSkeleton(props: { includeHeader?: boolean }) {
 
       {/* Subtle Editorial Figure Placeholder */}
       <View
-        class="w-full rounded-xl bg-[#F5F4F2] dark:bg-[#1C1B19]"
+        class="w-full rounded-xl bg-[#F2F2F7] dark:bg-[#1C1B19]"
         style={{ height: 176, opacity }}
       />
 

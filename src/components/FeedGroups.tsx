@@ -36,7 +36,7 @@ export function SubscriptionMark(p:{id:string; title:string; cover?:string|null;
 export const groupDialogOpen=signal(false);
 export const groupTitle="text-[14px] font-semibold text-[#211F1C] dark:text-[#F6F5F0]";
 export const groupHint="text-[12px] text-[#77716B] dark:text-[#ABA69F]";
-export const inputClass="flex-1 min-w-0 border border-black/[0.11] dark:border-white/[0.14] rounded-lg px-3 py-2 text-[13px] bg-[#FAF9F7] dark:bg-[#242321] text-[#211F1C] dark:text-white";
+export const inputClass="flex-1 min-w-0 border border-black/[0.11] dark:border-white/[0.14] rounded-lg px-3 py-2 text-[13px] bg-[#F5F5F7] dark:bg-[#242321] text-[#211F1C] dark:text-white";
 
 export function FeedGroups() {
   const value=signal("");

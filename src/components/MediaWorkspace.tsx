@@ -660,7 +660,7 @@ export function MediaWorkspace() {
             ? "px-6 py-3.5 gap-2.5 overflow-hidden"
             : tProps.embedded
               ? "pt-2 border-t border-[#ECEAE5]/90 dark:border-[#262522] gap-2 overflow-hidden"
-              : "rounded-xl border border-[#E7E5DF] dark:border-[#262420] bg-[#FAF9F7] dark:bg-[#151412] px-3.5 py-2.5 gap-2 overflow-hidden"
+              : "rounded-xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-[#F5F5F7] dark:bg-[#141416] px-3.5 py-2.5 gap-2 overflow-hidden"
         }
         style={tProps.cinema ? { backgroundColor: "rgba(12, 11, 10, 0.88)" } : undefined}
       >
@@ -680,7 +680,7 @@ export function MediaWorkspace() {
               class={
                 tProps.cinema
                   ? "w-8 h-8 rounded-full bg-white items-center justify-center active:opacity-80"
-                  : "w-8 h-8 rounded-full bg-[#181715] dark:bg-[#F5F4F0] items-center justify-center active:opacity-80"
+                  : "w-8 h-8 rounded-full bg-[#161618] dark:bg-[#F2F2F7] items-center justify-center active:opacity-80"
               }
             >
               <If
@@ -689,13 +689,13 @@ export function MediaWorkspace() {
                   <Ico
                     icon={isActuallyPlaying() ? Pause : Play}
                     size={13}
-                    class={tProps.cinema ? "text-[#181715]" : "text-white dark:text-[#181715]"}
+                    class={tProps.cinema ? "text-[#161618]" : "text-white dark:text-[#161618]"}
                   />
                 }
               >
                 <SipSpinner
                   size={14}
-                  color={tProps.cinema ? "#181715" : "#FFFFFF"}
+                  color={tProps.cinema ? "#161618" : "#FFFFFF"}
                   trackColor={tProps.cinema ? "rgba(24,23,21,0.18)" : "rgba(255,255,255,0.28)"}
                 />
               </If>
@@ -704,8 +704,8 @@ export function MediaWorkspace() {
               <Text
                 class={
                   tProps.cinema
-                    ? "line-clamp-1 text-[11px] font-medium text-[#FFA45C] pl-0.5"
-                    : "line-clamp-1 text-[11px] font-medium text-[#AF490C] dark:text-[#FFA45C] pl-0.5"
+                    ? "line-clamp-1 text-[11px] font-medium text-[#409CFF] pl-0.5"
+                    : "line-clamp-1 text-[11px] font-medium text-[#0066CC] dark:text-[#409CFF] pl-0.5"
                 }
               >
                 {resolvingStream() ? "解析视频流…" : "缓冲中…"}
@@ -720,13 +720,13 @@ export function MediaWorkspace() {
               <Ico
                 icon={RotateCcw}
                 size={12}
-                class={tProps.cinema ? "text-white/80" : "text-[#6E6B65] dark:text-[#9C978E]"}
+                class={tProps.cinema ? "text-white/80" : "text-[#6E6E73] dark:text-[#9C978E]"}
               />
               <Text
                 class={
                   tProps.cinema
                     ? "text-[11px] font-mono text-white/80"
-                    : "text-[11px] font-mono text-[#6E6B65] dark:text-[#9C978E]"
+                    : "text-[11px] font-mono text-[#6E6E73] dark:text-[#9C978E]"
                 }
               >
                 15
@@ -742,7 +742,7 @@ export function MediaWorkspace() {
                 class={
                   tProps.cinema
                     ? "text-[11px] font-mono text-white/80"
-                    : "text-[11px] font-mono text-[#6E6B65] dark:text-[#9C978E]"
+                    : "text-[11px] font-mono text-[#6E6E73] dark:text-[#9C978E]"
                 }
               >
                 30
@@ -750,7 +750,7 @@ export function MediaWorkspace() {
               <Ico
                 icon={RotateCw}
                 size={12}
-                class={tProps.cinema ? "text-white/80" : "text-[#6E6B65] dark:text-[#9C978E]"}
+                class={tProps.cinema ? "text-white/80" : "text-[#6E6E73] dark:text-[#9C978E]"}
               />
             </View>
             <If when={!narrow()}>
@@ -787,7 +787,7 @@ export function MediaWorkspace() {
                 role="button"
                 class={
                   videoOverlayOn()
-                    ? "rounded-md bg-[#E96F1A]/12 border border-[#E96F1A]/30 px-2 py-0.5 active:opacity-75"
+                    ? "rounded-md bg-[#007AFF]/12 border border-[#007AFF]/30 px-2 py-0.5 active:opacity-75"
                     : tProps.cinema
                       ? "rounded-md border border-white/20 px-2 py-0.5 active:opacity-75"
                       : "rounded-md border border-[#E6E4DF] dark:border-[#2E2D2A] px-2 py-0.5 active:opacity-75"
@@ -797,8 +797,8 @@ export function MediaWorkspace() {
                   class={
                     videoOverlayOn()
                       ? tProps.cinema
-                        ? "text-[11px] font-semibold text-[#FFA45C]"
-                        : "text-[11px] font-semibold text-[#AF490C] dark:text-[#FFA45C]"
+                        ? "text-[11px] font-semibold text-[#409CFF]"
+                        : "text-[11px] font-semibold text-[#0066CC] dark:text-[#409CFF]"
                       : tProps.cinema
                         ? "text-[11px] text-white/75"
                         : "text-[11px] text-[#7A7670]"
@@ -814,19 +814,19 @@ export function MediaWorkspace() {
                 class={
                   tProps.cinema
                     ? "flex-row items-center gap-1 rounded-md bg-white/15 px-2.5 py-1"
-                    : "flex-row items-center gap-1 rounded-md border border-[#E2DFD7] dark:border-[#2E2C28] bg-white dark:bg-[#1C1B18] px-2 py-0.5"
+                    : "flex-row items-center gap-1 rounded-md border border-[#E5E5EA] dark:border-[#38383A] bg-white dark:bg-[#1C1C1E] px-2 py-0.5"
                 }
               >
                 <Ico
                   icon={mediaFullscreen() ? Minimize2 : Maximize2}
                   size={12}
-                  class={tProps.cinema ? "text-white" : "text-[#4A4741] dark:text-[#C5C0B6]"}
+                  class={tProps.cinema ? "text-white" : "text-[#3A3A3C] dark:text-[#D1D1D6]"}
                 />
                 <Text
                   class={
                     tProps.cinema
                       ? "text-[11px] font-medium text-white"
-                      : "text-[11px] text-[#4A4741] dark:text-[#C5C0B6]"
+                      : "text-[11px] text-[#3A3A3C] dark:text-[#D1D1D6]"
                   }
                 >
                   {mediaFullscreen() ? "退出全屏" : "全屏"}
@@ -852,12 +852,12 @@ export function MediaWorkspace() {
         when={isVideo()}
         else={
           /* Zero-Jitter Responsive 2-Row Apple Podcasts / SubCast Audio Player Card */
-          <View class="rounded-2xl border border-[#ECEAE5] dark:border-[#262522] bg-[#FAF9F7] dark:bg-[#171614] p-4 flex-col gap-3 overflow-hidden">
+          <View class="rounded-2xl border border-[#ECEAE5] dark:border-[#262522] bg-[#F5F5F7] dark:bg-[#171614] p-4 flex-col gap-3 overflow-hidden">
             <View class="flex-row items-center gap-3.5 overflow-hidden">
               <View
                 onPress={togglePlay}
                 role="button"
-                class="rounded-xl overflow-hidden bg-[#181715] items-center justify-center relative active:opacity-85"
+                class="rounded-xl overflow-hidden bg-[#161618] items-center justify-center relative active:opacity-85"
                 style={{ width: 64, height: 64, flexShrink: 0 }}
               >
                 <If
@@ -874,11 +874,11 @@ export function MediaWorkspace() {
                         <Ico
                           icon={isActuallyPlaying() ? Pause : Play}
                           size={12}
-                          class="text-[#181715]"
+                          class="text-[#161618]"
                         />
                       }
                     >
-                      <SipSpinner size={13} color="#181715" trackColor="rgba(24,23,21,0.18)" />
+                      <SipSpinner size={13} color="#161618" trackColor="rgba(24,23,21,0.18)" />
                     </If>
                   </View>
                 </View>
@@ -894,7 +894,7 @@ export function MediaWorkspace() {
                     </Text>
                   </If>
                 </View>
-                <Text class="line-clamp-1 text-[15px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                <Text class="line-clamp-1 text-[15px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                   {episodeTitleZh() || det()?.episode.title}
                 </Text>
                 <If when={Boolean(episodeTitleZh())}>
@@ -941,11 +941,11 @@ export function MediaWorkspace() {
                     <View class="w-14 h-14 rounded-full bg-white/95 items-center justify-center">
                       <If
                         when={resolvingStream()}
-                        else={<Ico icon={Play} size={22} class="text-[#1C1B18]" />}
+                        else={<Ico icon={Play} size={22} class="text-[#1C1C1E]" />}
                       >
                         <SipSpinner
                           size={24}
-                          color="#181715"
+                          color="#161618"
                           trackColor="rgba(24,23,21,0.16)"
                           strokeWidth={2.5}
                         />
@@ -1115,14 +1115,14 @@ export function MediaWorkspace() {
               <If when={!mediaFullscreen()}>
                 <View
                   desktop={{ windowDrag: true }}
-                  class="flex-row items-center justify-between px-4 border-b border-[#E7E5DF]/70 dark:border-[#262420]"
+                  class="flex-row items-center justify-between px-4 border-b border-[#E7E5DF]/70 dark:border-[#2C2C2E]"
                   style={{ height: 44 }}
                 >
                   <View class="flex-row items-center gap-2 flex-1 overflow-hidden">
                     <View
                       onPress={() => sidebarVisible.update((v) => !v)}
                       role="button"
-                      class="p-1.5 rounded-md active:bg-[#EFECE5] dark:active:bg-[#22201C]"
+                      class="p-1.5 rounded-md active:bg-[#E8E8ED] dark:active:bg-[#22201C]"
                     >
                       <Ico
                         icon={sidebarVisible() ? PanelLeftClose : PanelLeftOpen}
@@ -1147,8 +1147,8 @@ export function MediaWorkspace() {
                       role="button"
                       class={
                         det().isFavorite
-                          ? "p-1.5 rounded-md bg-[#F5F4F2] dark:bg-[#2A221A]"
-                          : "p-1.5 rounded-md active:bg-[#EFECE5] dark:active:bg-[#22201C]"
+                          ? "p-1.5 rounded-md bg-[#F2F2F7] dark:bg-[#1C2A3A]"
+                          : "p-1.5 rounded-md active:bg-[#E8E8ED] dark:active:bg-[#22201C]"
                       }
                     >
                       <Ico
@@ -1167,8 +1167,8 @@ export function MediaWorkspace() {
                       role="button"
                       class={
                         moreMenuOpen()
-                          ? "p-1.5 rounded-md bg-[#EAE7DF] dark:bg-[#262420]"
-                          : "p-1.5 rounded-md active:bg-[#EFECE5] dark:active:bg-[#22201C]"
+                          ? "p-1.5 rounded-md bg-[#EAE7DF] dark:bg-[#2C2C2E]"
+                          : "p-1.5 rounded-md active:bg-[#E8E8ED] dark:active:bg-[#22201C]"
                       }
                     >
                       <Ico icon={Ellipsis} size={15} class="text-[#7A766E] dark:text-[#9C978E]" />
@@ -1178,10 +1178,10 @@ export function MediaWorkspace() {
                       <View
                         onPress={() => panelOpen.set(true)}
                         role="button"
-                        class="flex-row items-center gap-1 rounded-md border border-[#E2DFD7] dark:border-[#2E2C28] px-2 py-1 active:bg-[#EFECE5]"
+                        class="flex-row items-center gap-1 rounded-md border border-[#E5E5EA] dark:border-[#38383A] px-2 py-1 active:bg-[#E8E8ED]"
                       >
-                        <Ico icon={PanelRightOpen} size={13} class="text-[#4A4741] dark:text-[#C5C0B6]" />
-                        <Text class="text-[11px] text-[#4A4741] dark:text-[#C5C0B6]">字幕栏</Text>
+                        <Ico icon={PanelRightOpen} size={13} class="text-[#3A3A3C] dark:text-[#D1D1D6]" />
+                        <Text class="text-[11px] text-[#3A3A3C] dark:text-[#D1D1D6]">字幕栏</Text>
                       </View>
                     </If>
                   </View>
@@ -1190,7 +1190,7 @@ export function MediaWorkspace() {
                 {/* Busy Status Banner */}
                 <If when={mediaBusyLabel()}>
                   {(msg) => (
-                    <View class="bg-[#F5F4F2] dark:bg-[#241E18] border-b border-[#E7DFD2] dark:border-[#362C22] px-4 py-1.5 flex-row items-center gap-2">
+                    <View class="bg-[#F2F2F7] dark:bg-[#241E18] border-b border-[#E7DFD2] dark:border-[#362C22] px-4 py-1.5 flex-row items-center gap-2">
                       <Ico icon={Cpu} size={13} class={SIP_ACCENT.icon} />
                       <Text class="text-[12px] text-[#7C2D12] dark:text-[#FCD34D]">{msg()}</Text>
                     </View>
@@ -1205,14 +1205,14 @@ export function MediaWorkspace() {
               <If when={moreMenuOpen() && !mediaFullscreen()}>
                 <Popup anchor={moreMenuOpenAnchor} close={()=>moreMenuOpen.set(false)}>
                   <View
-                    class="rounded-xl border border-[#E2DFD7] dark:border-[#2E2C28] bg-white dark:bg-[#1C1B18] p-1.5 gap-0.5"
+                    class="rounded-xl border border-[#E5E5EA] dark:border-[#38383A] bg-white dark:bg-[#1C1C1E] p-1.5 gap-0.5"
                     style={{ width: 232 }}
                   >
                     <Each of={["播放","章节","字幕","导出"] as const}>{name=>
                       <View role="button" class="rounded-lg px-2.5 py-2 hover:bg-black/[0.04]" onPress={()=>{
                         moreMenuOpen.set(false);editLine.set(null);pane.set(name());
                       }}>
-                        <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">{({"播放":"播放队列与定时停止","章节":"节目章节","字幕":"字幕来源与补译","导出":"导出字幕"})[name()]}</Text>
+                        <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">{({"播放":"播放队列与定时停止","章节":"节目章节","字幕":"字幕来源与补译","导出":"导出字幕"})[name()]}</Text>
                       </View>}
                     </Each>
                     <If when={Boolean(det().episode.videoId)}>
@@ -1222,10 +1222,10 @@ export function MediaWorkspace() {
                           videoMode.update((m) => (m === "native" ? "embed" : "native"));
                         }}
                         role="button"
-                        class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#F2EFE8] dark:active:bg-[#25231F]"
+                        class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#EFEFF4] dark:active:bg-[#2C2C2E]"
                       >
-                        <Ico icon={Tv} size={13} class="text-[#6E6B65]" />
-                        <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">
+                        <Ico icon={Tv} size={13} class="text-[#6E6E73]" />
+                        <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">
                           {videoMode() === "native" ? "切换为 YouTube 网页播放" : "使用内置播放器"}
                         </Text>
                       </View>
@@ -1237,10 +1237,10 @@ export function MediaWorkspace() {
                           void translateActiveEpisode(det().episode.id, "google");
                         }}
                         role="button"
-                        class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#F2EFE8] dark:active:bg-[#25231F]"
+                        class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#EFEFF4] dark:active:bg-[#2C2C2E]"
                       >
-                        <Ico icon={Languages} size={13} class="text-[#6E6B65]" />
-                        <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">用免费翻译重译中文</Text>
+                        <Ico icon={Languages} size={13} class="text-[#6E6E73]" />
+                        <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">用免费翻译重译中文</Text>
                       </View>
                       <View
                         onPress={() => {
@@ -1248,10 +1248,10 @@ export function MediaWorkspace() {
                           void translateActiveEpisode(det().episode.id, "llm");
                         }}
                         role="button"
-                        class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#F2EFE8] dark:active:bg-[#25231F]"
+                        class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#EFEFF4] dark:active:bg-[#2C2C2E]"
                       >
                         <Ico icon={Feather} size={13} class={SIP_ACCENT.icon} />
-                        <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">用 AI 模型精翻字幕</Text>
+                        <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">用 AI 模型精翻字幕</Text>
                       </View>
                       <View
                         onPress={() => {
@@ -1259,10 +1259,10 @@ export function MediaWorkspace() {
                           copyFullTranscript();
                         }}
                         role="button"
-                        class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#F2EFE8] dark:active:bg-[#25231F]"
+                        class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#EFEFF4] dark:active:bg-[#2C2C2E]"
                       >
-                        <Ico icon={Copy} size={13} class="text-[#6E6B65]" />
-                        <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">复制完整字幕文稿</Text>
+                        <Ico icon={Copy} size={13} class="text-[#6E6E73]" />
+                        <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">复制完整字幕文稿</Text>
                       </View>
                     </If>
                     <View
@@ -1273,13 +1273,13 @@ export function MediaWorkspace() {
                         enginePickerOpen.set(true);
                       }}
                       role="button"
-                      class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#F2EFE8] dark:active:bg-[#25231F]"
+                      class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#EFEFF4] dark:active:bg-[#2C2C2E]"
                     >
-                      <Ico icon={Cpu} size={13} class="text-[#6E6B65]" />
-                      <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">重新转写 / 切换引擎</Text>
+                      <Ico icon={Cpu} size={13} class="text-[#6E6E73]" />
+                      <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">重新转写 / 切换引擎</Text>
                     </View>
                     <If when={Boolean(det().episode.link || det().episode.videoId)}>
-                      <View class="my-1 border-t border-[#ECEAE3] dark:border-[#2A2825]" />
+                      <View class="my-1 border-t border-[#E5E5EA] dark:border-[#2A2825]" />
                       <View
                         onPress={() => {
                           moreMenuOpen.set(false);
@@ -1287,10 +1287,10 @@ export function MediaWorkspace() {
                           void openUrl(ep.link || `https://www.youtube.com/watch?v=${ep.videoId}`);
                         }}
                         role="button"
-                        class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#F2EFE8] dark:active:bg-[#25231F]"
+                        class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#EFEFF4] dark:active:bg-[#2C2C2E]"
                       >
-                        <Ico icon={ExternalLink} size={13} class="text-[#6E6B65]" />
-                        <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">在浏览器打开原页面</Text>
+                        <Ico icon={ExternalLink} size={13} class="text-[#6E6E73]" />
+                        <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">在浏览器打开原页面</Text>
                       </View>
                     </If>
                   </View>
@@ -1300,7 +1300,7 @@ export function MediaWorkspace() {
               {/* Episode Title (only shown above Video; Audio card integrates its own clean title) */}
               <If when={!mediaFullscreen() && Boolean(det().episode.videoId)}>
                 <View class="px-5 pt-3.5 pb-1 gap-0.5">
-                  <Text class="text-[18px] font-semibold text-[#181715] dark:text-[#F5F4F0] leading-snug">
+                  <Text class="text-[18px] font-semibold text-[#161618] dark:text-[#F2F2F7] leading-snug">
                     {episodeTitleZh() || det().episode.title}
                   </Text>
                   <If when={Boolean(episodeTitleZh())}>
@@ -1326,7 +1326,7 @@ export function MediaWorkspace() {
                 <View class="flex-1 px-4 py-2 gap-2 overflow-hidden">
                   {/* SubCast "below" mode: full synced transcript renders directly beneath the player */}
                   <If when={!isSideLayout()}>
-                    <View class="flex-1 border-t border-[#EFECE7] dark:border-[#232220]">
+                    <View class="flex-1 border-t border-[#EFECE7] dark:border-[#2C2C2E]">
                       <MediaTranscriptBody
                         detail={det}
                         activeSegmentIndex={activeSegmentIndex}
@@ -1341,24 +1341,24 @@ export function MediaWorkspace() {
 
                   {/* Collapsible Episode Notes */}
                   <If when={Boolean(det().episode.notes && det().episode.notes!.trim().length > 0)}>
-                    <View class="rounded-xl border border-[#E7E5DF] dark:border-[#262420] bg-[#FAF9F7] dark:bg-[#151412] overflow-hidden">
+                    <View class="rounded-xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-[#F5F5F7] dark:bg-[#141416] overflow-hidden">
                       <View
                         onPress={() => notesOpen.update((v) => !v)}
                         role="button"
                         class="flex-row items-center justify-between px-3.5 py-2.5"
                       >
-                        <Text class="text-[12px] font-medium text-[#5C5952] dark:text-[#B5B0A6]">
+                        <Text class="text-[12px] font-medium text-[#6E6E73] dark:text-[#AEAEB2]">
                           本集简介
                         </Text>
                         <Ico
                           icon={notesOpen() ? ChevronDown : ChevronRight}
                           size={13}
-                          class="text-[#8A867E]"
+                          class="text-[#8E8E93]"
                         />
                       </View>
                       <If when={notesOpen()}>
                         <Scroll style={{maxHeight:isSideLayout()?240:100}} contentClass="px-3.5 pb-3 pt-1">
-                          <Text class="text-[12px] text-[#6E6B65] dark:text-[#9C978E] leading-relaxed">
+                          <Text class="text-[12px] text-[#6E6E73] dark:text-[#9C978E] leading-relaxed">
                             {det().episode.notes!.replace(/<[^>]+>/g, " ").trim().slice(0, 1400)}
                           </Text>
                         </Scroll>

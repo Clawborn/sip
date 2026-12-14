@@ -224,7 +224,7 @@ export function WordCard(){
       <View testID="word-card" onPress={()=>{}} style={{width:456,maxWidth:"92%",maxHeight:"90%"}}
         class="bg-white dark:bg-[#1D1B19] rounded-2xl shadow-xl p-5 gap-3.5">
         <View class="flex-row items-center gap-2">
-          <Text class="flex-1 min-w-0 text-[21px] font-semibold text-[#181715] dark:text-white">{lemma()||"选一个词"}</Text>
+          <Text class="flex-1 min-w-0 text-[21px] font-semibold text-[#161618] dark:text-white">{lemma()||"选一个词"}</Text>
           <If when={!!result()?.ipa}><Text class={hint+" line-clamp-1"}>{result()?.ipa}</Text></If>
           <If when={!!word()}><PronounceButton testID="word-speak" word={lemma()}/></If>
         </View>
@@ -243,9 +243,9 @@ export function WordCard(){
             <If when={failed()}><Text class={hint}>暂时查不到这个词，可以自己填写释义。</Text></If>
             <If when={!!meaning() && !failed()} else={
               <Input testID="word-meaning" value={meaning()} onChange={e=>meaning.set(e.value)} placeholder="填写释义"
-                class="rounded-lg border border-black/15 dark:border-white/20 px-3 py-2 text-[14px] text-[#181715] dark:text-white"/>
+                class="rounded-lg border border-black/15 dark:border-white/20 px-3 py-2 text-[14px] text-[#161618] dark:text-white"/>
             }>
-              <Text class="text-[16px] leading-[24px] text-[#24211E] dark:text-[#F5F4F0] line-clamp-4">{meaning()}</Text>
+              <Text class="text-[16px] leading-[24px] text-[#24211E] dark:text-[#F2F2F7] line-clamp-4">{meaning()}</Text>
             </If>
           </If>
         </If>

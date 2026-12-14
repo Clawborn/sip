@@ -128,7 +128,7 @@ export function ShelfQuote(p: {
           </View>
         }
       >
-        <Text class="text-[14px] font-medium text-[#AF490C] dark:text-[#FFA45C]">
+        <Text class="text-[14px] font-medium text-[#0066CC] dark:text-[#409CFF]">
           {data().count === null
             ? "我的书摘"
             : `热门划线　·　${String(data().count).replace(/\B(?=(\d{3})+(?!\d))/g, ",")} 人划线`}

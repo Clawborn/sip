@@ -127,7 +127,7 @@ export function DeepReader(p:{id:string;lines:string[];close:()=>void}){
         <View role="button" testID="read-stop" tooltip="停止朗读" class={button} onPress={p.close}><Ico icon={Square} size={14} class={icon}/></View>
       </View>
       <View role="button" class="flex-row justify-between items-center px-2 py-1" onPress={()=>list?.scrollToIndex({index:index(),viewPosition:0.35})}>
-        <Text class="text-[11px] text-[#AA490B] dark:text-[#FFA45C]">{status()} · {index()+1} / {lines.length}</Text>
+        <Text class="text-[11px] text-[#0066CC] dark:text-[#409CFF]">{status()} · {index()+1} / {lines.length}</Text>
         <Text class="text-[11px] text-[#86827B]">点任意一句开始朗读</Text>
       </View>
     </View>

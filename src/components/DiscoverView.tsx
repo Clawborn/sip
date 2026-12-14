@@ -353,7 +353,7 @@ export function DiscoverView() {
     return (
       <View class="flex-1 flex-col gap-2 min-w-0">
         {/* Square Cover Frame with Discreet Corner Badge & Floating Action */}
-        <View class="relative w-full rounded-xl overflow-hidden border border-[#EAE8E3] dark:border-[#272623] bg-[#F5F4F2] dark:bg-[#1E1D1B]" style={{ height: 176 }}>
+        <View class="relative w-full rounded-xl overflow-hidden border border-[#EAE8E3] dark:border-[#272623] bg-[#F2F2F7] dark:bg-[#1E1D1B]" style={{ height: 176 }}>
           <View
             onPress={openPreview}
             role="button"
@@ -384,7 +384,7 @@ export function DiscoverView() {
               class="absolute top-2 left-2 rounded-md px-1.5 py-0.5"
               style={{
                 backgroundColor: props.hasDeep
-                  ? "rgba(233, 111, 26, 0.9)"
+                  ? "rgba(0, 122, 255, 0.9)"
                   : "rgba(24, 23, 21, 0.72)",
               }}
             >
@@ -418,7 +418,7 @@ export function DiscoverView() {
 
         {/* Clean Metadata Below Cover */}
         <View onPress={openPreview} role="button" class="flex-col gap-0.5 px-0.5">
-          <Text class="line-clamp-1 text-[13.5px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+          <Text class="line-clamp-1 text-[13.5px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
             {busy() ? `${props.title}（订阅中…）` : props.title}
           </Text>
           <If when={props.subtitle}>
@@ -451,12 +451,12 @@ export function DiscoverView() {
       });
 
     return (
-      <View class="flex-row items-center justify-between gap-3.5 rounded-xl border border-[#ECEAE5] dark:border-[#262522] bg-white dark:bg-[#191816] px-3.5 py-2.5 hover:bg-[#FAF9F7] dark:hover:bg-[#1E1D1B]">
+      <View class="flex-row items-center justify-between gap-3.5 rounded-xl border border-[#ECEAE5] dark:border-[#262522] bg-white dark:bg-[#191816] px-3.5 py-2.5 hover:bg-[#F5F5F7] dark:hover:bg-[#1E1D1B]">
         <View onPress={openPreview} role="button" class="flex-row items-center gap-3 flex-1 overflow-hidden">
           <If
             when={props.r.cover}
             else={
-              <View class="w-12 h-12 rounded-lg bg-[#F5F4F2] dark:bg-[#232220] items-center justify-center border border-[#EAE8E3]">
+              <View class="w-12 h-12 rounded-lg bg-[#F2F2F7] dark:bg-[#2C2C2E] items-center justify-center border border-[#EAE8E3]">
                 <Ico
                   icon={props.r.isVideo ? Tv : Headphones}
                   size={18}
@@ -468,7 +468,7 @@ export function DiscoverView() {
             {(img) => (
               <Image
                 src={img()}
-                class="rounded-lg border border-black/5 bg-[#F5F4F2]"
+                class="rounded-lg border border-black/5 bg-[#F2F2F7]"
                 style={{ width: 48, height: 48 }}
               />
             )}
@@ -476,7 +476,7 @@ export function DiscoverView() {
 
           <View class="flex-1 flex-col gap-0.5 overflow-hidden">
             <View class="flex-row items-center gap-1.5">
-              <Text class="line-clamp-1 text-[13.5px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+              <Text class="line-clamp-1 text-[13.5px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                 {props.r.title}
               </Text>
               <Text class="text-[11px] text-[#94908A]">
@@ -506,10 +506,10 @@ export function DiscoverView() {
               <View
                 onPress={() => void handleQuickSubscribe(props.r.feedUrl, "media", props.r.title)}
                 role="button"
-                class="flex-row items-center gap-1 rounded-lg bg-[#181715] dark:bg-[#F5F4F0] hover:bg-[#2E2C29] px-3 py-1.5 active:opacity-80"
+                class="flex-row items-center gap-1 rounded-lg bg-[#161618] dark:bg-[#F2F2F7] hover:bg-[#2E2C29] px-3 py-1.5 active:opacity-80"
               >
-                <Ico icon={Plus} size={11} class="text-white dark:text-[#181715]" />
-                <Text class="text-[12px] font-medium text-white dark:text-[#181715]">
+                <Ico icon={Plus} size={11} class="text-white dark:text-[#161618]" />
+                <Text class="text-[12px] font-medium text-white dark:text-[#161618]">
                   {busy() ? "订阅中…" : "订阅"}
                 </Text>
               </View>
@@ -541,10 +541,10 @@ export function DiscoverView() {
       });
 
     return (
-      <View class="flex-1 min-w-0 flex-row items-center justify-between gap-3 rounded-xl border border-[#ECEAE5] dark:border-[#262522] bg-white dark:bg-[#191816] px-3.5 py-3 hover:bg-[#FAF9F7] dark:hover:bg-[#1E1D1B]">
+      <View class="flex-1 min-w-0 flex-row items-center justify-between gap-3 rounded-xl border border-[#ECEAE5] dark:border-[#262522] bg-white dark:bg-[#191816] px-3.5 py-3 hover:bg-[#F5F5F7] dark:hover:bg-[#1E1D1B]">
         <View onPress={openPreview} role="button" class="flex-1 flex-col gap-0.5 overflow-hidden">
           <View class="flex-row items-center gap-1.5">
-            <Text class="line-clamp-1 text-[13.5px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+            <Text class="line-clamp-1 text-[13.5px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
               {props.item.name}
             </Text>
             <Text class="text-[11px] text-[#94908A]">{props.item.subtitle}</Text>
@@ -575,9 +575,9 @@ export function DiscoverView() {
                   )
                 }
                 role="button"
-                class="rounded-lg bg-[#181715] dark:bg-[#F5F4F0] hover:bg-[#2E2C29] px-2.5 py-1 active:opacity-80"
+                class="rounded-lg bg-[#161618] dark:bg-[#F2F2F7] hover:bg-[#2E2C29] px-2.5 py-1 active:opacity-80"
               >
-                <Text class="text-[11.5px] font-medium text-white dark:text-[#181715]">
+                <Text class="text-[11.5px] font-medium text-white dark:text-[#161618]">
                   {busy() ? "订阅中…" : "订阅"}
                 </Text>
               </View>
@@ -603,14 +603,14 @@ export function DiscoverView() {
         role="button"
         class={
           active()
-            ? "rounded-full bg-[#181715] dark:bg-[#F5F4F0] px-3.5 py-1.5"
+            ? "rounded-full bg-[#161618] dark:bg-[#F2F2F7] px-3.5 py-1.5"
             : "rounded-full bg-[#F4F3F0] dark:bg-[#1E1D1B] hover:bg-[#EAE8E3] dark:hover:bg-[#262522] px-3.5 py-1.5"
         }
       >
         <Text
           class={
             active()
-              ? "text-[12.5px] font-medium text-white dark:text-[#181715]"
+              ? "text-[12.5px] font-medium text-white dark:text-[#161618]"
               : "text-[12.5px] text-[#55524C] dark:text-[#B5B1AA]"
           }
         >
@@ -634,11 +634,11 @@ export function DiscoverView() {
               {/* Clean Minimal Header + Search Bar (Zero Subtitle Bloat, Scrolls Naturally) */}
               <View class="flex-col gap-3 pt-2">
                 <View class="flex-row items-center justify-between gap-2">
-                  <Text class="text-[24px] font-semibold tracking-tight text-[#181715] dark:text-[#F5F4F0]">探索发现</Text>
+                  <Text class="text-[24px] font-semibold tracking-tight text-[#161618] dark:text-[#F2F2F7]">探索发现</Text>
                   <SipButton testID="discover-folder" label="添加本地文件夹" icon={Plus} variant="secondary" onPress={()=>showFolderDialog()} />
                 </View>
 
-                <View class="flex-row items-center gap-2.5 rounded-xl border border-[#E6E4DF] dark:border-[#2C2A27] bg-[#FAF9F7] dark:bg-[#181715] px-3.5 py-2">
+                <View class="flex-row items-center gap-2.5 rounded-xl border border-[#E6E4DF] dark:border-[#2C2A27] bg-[#F5F5F7] dark:bg-[#161618] px-3.5 py-2">
                   <Ico
                     icon={isPastedLink() ? Link2 : Search}
                     size={15}
@@ -661,7 +661,7 @@ export function DiscoverView() {
                           void runUnifiedSearch(query());
                         }
                       }}
-                      class="text-[13.5px] text-[#181715] dark:text-[#F5F4F0]"
+                      class="text-[13.5px] text-[#161618] dark:text-[#F2F2F7]"
                     />
                   </View>
 
@@ -679,9 +679,9 @@ export function DiscoverView() {
                     <View
                       onPress={() => void runUnifiedSearch(query())}
                       role="button"
-                      class="rounded-lg bg-[#181715] dark:bg-[#F5F4F0] px-3 py-1 active:opacity-80"
+                      class="rounded-lg bg-[#161618] dark:bg-[#F2F2F7] px-3 py-1 active:opacity-80"
                     >
-                      <Text class="text-[12px] font-medium text-white dark:text-[#181715]">
+                      <Text class="text-[12px] font-medium text-white dark:text-[#161618]">
                         {searching() ? "搜索中…" : "搜索"}
                       </Text>
                     </View>
@@ -693,9 +693,9 @@ export function DiscoverView() {
                         testID="discover-link-preview-btn"
                         onPress={handleLinkPreview}
                         role="button"
-                        class="rounded-lg border border-[#DCD9D2] dark:border-[#363430] bg-white dark:bg-[#232220] px-3 py-1 hover:bg-[#F4F3F0] active:opacity-80"
+                        class="rounded-lg border border-[#DCD9D2] dark:border-[#363430] bg-white dark:bg-[#2C2C2E] px-3 py-1 hover:bg-[#F4F3F0] active:opacity-80"
                       >
-                        <Text class="text-[12px] font-medium text-[#272522] dark:text-[#F5F4F0]">
+                        <Text class="text-[12px] font-medium text-[#272522] dark:text-[#F2F2F7]">
                           预览
                         </Text>
                       </View>
@@ -703,9 +703,9 @@ export function DiscoverView() {
                         testID="discover-link-subscribe-btn"
                         onPress={() => void handleLinkDirectSubscribe()}
                         role="button"
-                        class="rounded-lg bg-[#181715] dark:bg-[#F5F4F0] px-3 py-1 active:opacity-80"
+                        class="rounded-lg bg-[#161618] dark:bg-[#F2F2F7] px-3 py-1 active:opacity-80"
                       >
-                        <Text class="text-[12px] font-medium text-white dark:text-[#181715]">
+                        <Text class="text-[12px] font-medium text-white dark:text-[#161618]">
                           {linkBusy() ? "订阅中…" : "订阅"}
                         </Text>
                       </View>
@@ -787,7 +787,7 @@ export function DiscoverView() {
                                 })
                               }
                               role="button"
-                              class="flex-row items-center justify-between rounded-xl border border-[#ECEAE5] dark:border-[#262522] bg-white dark:bg-[#191816] px-3.5 py-2.5 hover:bg-[#FAF9F7]"
+                              class="flex-row items-center justify-between rounded-xl border border-[#ECEAE5] dark:border-[#262522] bg-white dark:bg-[#191816] px-3.5 py-2.5 hover:bg-[#F5F5F7]"
                               style={{ width: "48.8%" }}
                             >
                               <View class="flex-row items-center gap-2 flex-1 overflow-hidden">
@@ -796,7 +796,7 @@ export function DiscoverView() {
                                   size={13}
                                   class={SIP_ACCENT.text}
                                 />
-                                <Text class="line-clamp-1 text-[13.5px] font-medium text-[#181715] dark:text-[#F5F4F0] flex-1">
+                                <Text class="line-clamp-1 text-[13.5px] font-medium text-[#161618] dark:text-[#F2F2F7] flex-1">
                                   {src().name}
                                 </Text>
                               </View>
@@ -843,7 +843,7 @@ export function DiscoverView() {
                   {/* 乔木精选推荐栏目 (4 Equal flex-1 Columns — Zero Clipping!) */}
                   <View class="flex-col gap-3">
                     <View class="flex-row items-center justify-between">
-                      <Text class="text-[15px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                      <Text class="text-[15px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                         乔木精选推荐栏目
                       </Text>
                       <View
@@ -877,7 +877,7 @@ export function DiscoverView() {
                                 })
                               }
                               role="button"
-                              class="flex-1 min-w-0 rounded-xl border border-[#ECEAE5] dark:border-[#262522] bg-[#FAF9F7] dark:bg-[#191816] p-3.5 flex-col gap-1.5 hover:bg-[#F3F1ED] dark:hover:bg-[#21201D] active:opacity-80"
+                              class="flex-1 min-w-0 rounded-xl border border-[#ECEAE5] dark:border-[#262522] bg-[#F5F5F7] dark:bg-[#191816] p-3.5 flex-col gap-1.5 hover:bg-[#F3F1ED] dark:hover:bg-[#21201D] active:opacity-80"
                             >
                               <View class="flex-row items-center justify-between">
                                 <Ico
@@ -887,7 +887,7 @@ export function DiscoverView() {
                                 />
                                 <Text class="text-[11px] text-[#94908A]">{`${count()} 源`}</Text>
                               </View>
-                              <Text class="line-clamp-1 text-[14px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                              <Text class="line-clamp-1 text-[14px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                                 {col().div}
                               </Text>
                               <Text class="line-clamp-1 text-[12px] text-[#75716B] dark:text-[#96928B]">
@@ -903,7 +903,7 @@ export function DiscoverView() {
                   {/* 视频与播客精选 (4 Equal flex-1 Columns per Row — Zero Clipping!) */}
                   <View class="flex-col gap-3.5">
                     <View class="flex-row items-center justify-between">
-                      <Text class="text-[15px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                      <Text class="text-[15px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                         视频与播客精选
                       </Text>
                       <View
@@ -948,7 +948,7 @@ export function DiscoverView() {
                   {/* 中文精选 RSS 博客 */}
                   <View class="flex-col gap-3">
                     <View class="flex-row items-center justify-between">
-                      <Text class="text-[15px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                      <Text class="text-[15px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                         中文精选博客
                       </Text>
                       <View
@@ -979,7 +979,7 @@ export function DiscoverView() {
                   </View>
 
                   <If when={activeTasks().find(t=>t.id===localJob()&&!t.done)}>{task=><TranscriptionProgress task={task}/>}</If>
-                  <View class="pt-4 border-t border-[#EFECE7] dark:border-[#232220] flex-col gap-3">
+                  <View class="pt-4 border-t border-[#EFECE7] dark:border-[#2C2C2E] flex-col gap-3">
                     <View class="flex-row flex-wrap items-center gap-5">
                       <View
                         onPress={() => {
@@ -1010,22 +1010,22 @@ export function DiscoverView() {
                     </View>
 
                     <If when={localFileOpen()}>
-                      <View class="rounded-xl border border-[#ECEAE5] dark:border-[#2C2A27] bg-[#FAF9F7] dark:bg-[#171614] p-3 flex-row items-center gap-2">
+                      <View class="rounded-xl border border-[#ECEAE5] dark:border-[#2C2A27] bg-[#F5F5F7] dark:bg-[#171614] p-3 flex-row items-center gap-2">
                         <View class="flex-1 rounded-lg border border-[#E6E4DF] dark:border-[#32302C] bg-white dark:bg-[#1E1D1B] px-3 py-1.5">
                           <Input
                             value={localFilePath()}
                             placeholder="粘贴音视频文件路径（可从 Finder 复制路径）"
                             onChange={(e) => localFilePath.set(e.value)}
                             onSubmit={() => void handleStartLocalFile()}
-                            class="text-[12.5px] text-[#181715] dark:text-[#F5F4F0]"
+                            class="text-[12.5px] text-[#161618] dark:text-[#F2F2F7]"
                           />
                         </View>
                         <View
                           onPress={() => void handleStartLocalFile()}
                           role="button"
-                          class="rounded-lg bg-[#181715] dark:bg-[#F5F4F0] px-3.5 py-1.5 active:opacity-80"
+                          class="rounded-lg bg-[#161618] dark:bg-[#F2F2F7] px-3.5 py-1.5 active:opacity-80"
                         >
-                          <Text class="text-[12px] font-medium text-white dark:text-[#181715]">
+                          <Text class="text-[12px] font-medium text-white dark:text-[#161618]">
                             {localBusy() ? "启动中…" : "导入并生成字幕"}
                           </Text>
                         </View>
@@ -1033,7 +1033,7 @@ export function DiscoverView() {
                     </If>
 
                     <If when={opmlOpen()}>
-                      <View class="rounded-xl border border-[#ECEAE5] dark:border-[#2C2A27] bg-[#FAF9F7] dark:bg-[#171614] p-3 flex-col gap-2">
+                      <View class="rounded-xl border border-[#ECEAE5] dark:border-[#2C2A27] bg-[#F5F5F7] dark:bg-[#171614] p-3 flex-col gap-2">
                         <View class="flex-row items-center justify-between">
                           <Text class="text-[12px] text-[#66635E] dark:text-[#A29E97]">
                             支持粘贴标准订阅备份文件（OPML XML）批量导入，或一键导出当前个人订阅
@@ -1055,15 +1055,15 @@ export function DiscoverView() {
                               value={opmlText()}
                               placeholder="粘贴订阅备份内容…"
                               onChange={(e) => opmlText.set(e.value)}
-                              class="text-[12px] text-[#181715] dark:text-[#F5F4F0]"
+                              class="text-[12px] text-[#161618] dark:text-[#F2F2F7]"
                             />
                           </View>
                           <View
                             onPress={() => void handleImportOpml()}
                             role="button"
-                            class="rounded-lg bg-[#181715] dark:bg-[#F5F4F0] px-3.5 py-1.5 active:opacity-80"
+                            class="rounded-lg bg-[#161618] dark:bg-[#F2F2F7] px-3.5 py-1.5 active:opacity-80"
                           >
-                            <Text class="text-[12px] font-medium text-white dark:text-[#181715]">
+                            <Text class="text-[12px] font-medium text-white dark:text-[#161618]">
                               {opmlBusy() ? "导入中…" : "确认导入"}
                             </Text>
                           </View>
@@ -1087,14 +1087,14 @@ export function DiscoverView() {
                             role="button"
                             class={
                               on()
-                                ? "rounded-full bg-[#181715] dark:bg-[#F5F4F0] px-3 py-1"
-                                : "rounded-full border border-[#E6E4DF] dark:border-[#2E2D2A] bg-white dark:bg-[#191816] px-3 py-1 hover:bg-[#FAF9F7]"
+                                ? "rounded-full bg-[#161618] dark:bg-[#F2F2F7] px-3 py-1"
+                                : "rounded-full border border-[#E6E4DF] dark:border-[#2E2D2A] bg-white dark:bg-[#191816] px-3 py-1 hover:bg-[#F5F5F7]"
                             }
                           >
                             <Text
                               class={
                                 on()
-                                  ? "text-[12px] font-medium text-white dark:text-[#181715]"
+                                  ? "text-[12px] font-medium text-white dark:text-[#161618]"
                                   : "text-[12px] text-[#55524C] dark:text-[#B8B4AD]"
                               }
                             >
@@ -1147,14 +1147,14 @@ export function DiscoverView() {
                             role="button"
                             class={
                               on()
-                                ? "rounded-full bg-[#181715] dark:bg-[#F5F4F0] px-3 py-1"
-                                : "rounded-full border border-[#E6E4DF] dark:border-[#2E2D2A] bg-white dark:bg-[#191816] px-3 py-1 hover:bg-[#FAF9F7]"
+                                ? "rounded-full bg-[#161618] dark:bg-[#F2F2F7] px-3 py-1"
+                                : "rounded-full border border-[#E6E4DF] dark:border-[#2E2D2A] bg-white dark:bg-[#191816] px-3 py-1 hover:bg-[#F5F5F7]"
                             }
                           >
                             <Text
                               class={
                                 on()
-                                  ? "text-[12px] font-medium text-white dark:text-[#181715]"
+                                  ? "text-[12px] font-medium text-white dark:text-[#161618]"
                                   : "text-[12px] text-[#55524C] dark:text-[#B8B4AD]"
                               }
                             >
@@ -1180,7 +1180,7 @@ export function DiscoverView() {
                                   })
                                 }
                                 role="button"
-                                class="flex-1 min-w-0 flex-row items-center justify-between rounded-xl border border-[#ECEAE5] dark:border-[#252421] bg-white dark:bg-[#191816] px-3.5 py-2.5 hover:bg-[#FAF9F7]"
+                                class="flex-1 min-w-0 flex-row items-center justify-between rounded-xl border border-[#ECEAE5] dark:border-[#252421] bg-white dark:bg-[#191816] px-3.5 py-2.5 hover:bg-[#F5F5F7]"
                               >
                                 <View class="flex-row items-center gap-2 flex-1 overflow-hidden">
                                   <Ico
@@ -1188,7 +1188,7 @@ export function DiscoverView() {
                                     size={13}
                                     class={SIP_ACCENT.text}
                                   />
-                                  <Text class="line-clamp-1 text-[13.5px] font-medium text-[#181715] dark:text-[#F5F4F0] flex-1">
+                                  <Text class="line-clamp-1 text-[13.5px] font-medium text-[#161618] dark:text-[#F2F2F7] flex-1">
                                     {src().name}
                                   </Text>
                                 </View>
@@ -1272,7 +1272,7 @@ export function DiscoverView() {
                               role="button"
                               class="flex-1 flex-col gap-0.5 overflow-hidden"
                             >
-                              <Text class="line-clamp-1 text-[13.5px] font-medium text-[#181715] dark:text-[#F5F4F0]">
+                              <Text class="line-clamp-1 text-[13.5px] font-medium text-[#161618] dark:text-[#F2F2F7]">
                                 {feed().title}
                               </Text>
                               <Text class="line-clamp-1 text-[11px] text-[#94908A]">
@@ -1313,7 +1313,7 @@ export function DiscoverView() {
                             role="button"
                             class="flex-1 flex-col gap-0.5 overflow-hidden"
                           >
-                            <Text class="line-clamp-1 text-[13.5px] font-medium text-[#181715] dark:text-[#F5F4F0]">
+                            <Text class="line-clamp-1 text-[13.5px] font-medium text-[#161618] dark:text-[#F2F2F7]">
                               {show().title}
                             </Text>
                             <Text class="line-clamp-1 text-[11px] text-[#94908A]">

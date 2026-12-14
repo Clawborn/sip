@@ -66,11 +66,11 @@ export function SelectionTranslation() {
       backdropStyle={{backgroundColor:"rgba(18,17,15,0.26)"}} class="flex-1 items-center justify-center">
       <View testID="selection-translation" style={{width:480,maxWidth:"92%",maxHeight:"90%"}}
         class="bg-white dark:bg-[#1D1B19] rounded-2xl shadow-xl p-5 gap-4">
-        <Text class="text-[16px] font-semibold text-[#181715] dark:text-white">选文翻译</Text>
+        <Text class="text-[16px] font-semibold text-[#161618] dark:text-white">选文翻译</Text>
         <Scroll style={{height:Math.min(330,120+Math.ceil((original().length+translation().length)/32)*23)}}>
           <View selectable class="gap-3">
             <Text class="text-[14px] leading-[22px] text-[#706B65] dark:text-[#ADA9A2]">{original()}</Text>
-            <Text class="text-[17px] leading-[27px] text-[#24211E] dark:text-[#F5F4F0]">
+            <Text class="text-[17px] leading-[27px] text-[#24211E] dark:text-[#F2F2F7]">
               {pending() ? "正在翻译…" : translation() || "暂时无法翻译，请重试。"}
             </Text>
           </View>

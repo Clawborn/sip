@@ -112,7 +112,7 @@ export function StreamList() {
         <Text
           class={
             active()
-              ? "text-[11px] font-medium text-[#181715] dark:text-[#F5F4F0]"
+              ? "text-[11px] font-medium text-[#161618] dark:text-[#F2F2F7]"
               : "text-[11px] text-[#7A7670] dark:text-[#8E8A84]"
           }
         >
@@ -140,7 +140,7 @@ export function StreamList() {
             paddingLeft: sidebarVisible() ? 14 : SIP_LAYOUT.TRAFFIC_LIGHT_SAFE_LEFT,
           }}
         >
-          <Text class="line-clamp-1 text-[14.5px] font-semibold tracking-tight text-[#181715] dark:text-[#F5F4F0] flex-1">
+          <Text class="line-clamp-1 text-[14.5px] font-semibold tracking-tight text-[#161618] dark:text-[#F2F2F7] flex-1">
             {activeChannel().label}
           </Text>
           <View class="flex-row items-center gap-0.5">
@@ -160,7 +160,7 @@ export function StreamList() {
               <Ico
                 icon={searchOpen() ? X : Search}
                 size={14}
-                class="text-[#6E6B65] dark:text-[#9C978E]"
+                class="text-[#6E6E73] dark:text-[#9C978E]"
               />
             </View>
             <View
@@ -169,7 +169,7 @@ export function StreamList() {
               style={{ cursor: "pointer", height: SIP_LAYOUT.TOOLBAR_BTN_H, width: SIP_LAYOUT.TOOLBAR_BTN_H }}
               class="items-center justify-center rounded-md hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:opacity-75"
             >
-              <Ico icon={RefreshCw} size={14} class="text-[#6E6B65] dark:text-[#9C978E]" />
+              <Ico icon={RefreshCw} size={14} class="text-[#6E6E73] dark:text-[#9C978E]" />
             </View>
             <View ref={menuOpenAnchor.ref} testID="stream-options"
               onPress={() => menuOpen.update((v) => !v)}
@@ -181,7 +181,7 @@ export function StreamList() {
                   : "items-center justify-center rounded-md hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:opacity-75"
               }
             >
-              <Ico icon={Ellipsis} size={14} class="text-[#6E6B65] dark:text-[#9C978E]" />
+              <Ico icon={Ellipsis} size={14} class="text-[#6E6E73] dark:text-[#9C978E]" />
             </View>
           </View>
         </View>
@@ -190,12 +190,12 @@ export function StreamList() {
         <If when={menuOpen()}>
           <Popup anchor={menuOpenAnchor} close={()=>menuOpen.set(false)}>
             <View
-              class="rounded-xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1B18] p-2.5 gap-2 shadow-lg"
+              class="rounded-xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] p-2.5 gap-2 shadow-lg"
               style={{ width: 244 }}
             >
               <View class="flex-row items-center justify-between">
-                <Text class="text-[11px] text-[#8A867E]">列表密度</Text>
-                <View class="flex-row items-center gap-1 rounded-md bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                <Text class="text-[11px] text-[#8E8E93]">列表密度</Text>
+                <View class="flex-row items-center gap-1 rounded-md bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                   <View
                     onPress={() => void updateSipTypography({ listDensity: "comfortable" })}
                     role="button"
@@ -205,7 +205,7 @@ export function StreamList() {
                         : "rounded px-2 py-0.5"
                     }
                   >
-                    <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">舒适</Text>
+                    <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">舒适</Text>
                   </View>
                   <View
                     onPress={() => void updateSipTypography({ listDensity: "compact" })}
@@ -216,7 +216,7 @@ export function StreamList() {
                         : "rounded px-2 py-0.5"
                     }
                   >
-                    <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">紧凑</Text>
+                    <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">紧凑</Text>
                   </View>
                 </View>
               </View>
@@ -227,9 +227,9 @@ export function StreamList() {
                     void updateSipTypography({ showThumbnails: !sipSettings().showThumbnails })
                   }
                   role="button"
-                  class="flex-1 flex-row items-center justify-between rounded-md border border-[#E7E5DF] dark:border-[#2E2C28] px-2.5 py-1"
+                  class="flex-1 flex-row items-center justify-between rounded-md border border-[#E7E5DF] dark:border-[#38383A] px-2.5 py-1"
                 >
-                  <Text class="text-[11px] text-[#4A4741] dark:text-[#B5B0A6]">封面缩略图</Text>
+                  <Text class="text-[11px] text-[#3A3A3C] dark:text-[#AEAEB2]">封面缩略图</Text>
                   <If when={sipSettings().showThumbnails}>
                     <Ico icon={Check} size={11} class={SIP_ACCENT.icon} />
                   </If>
@@ -239,16 +239,16 @@ export function StreamList() {
                     void updateSipTypography({ showSummary: !sipSettings().showSummary })
                   }
                   role="button"
-                  class="flex-1 flex-row items-center justify-between rounded-md border border-[#E7E5DF] dark:border-[#2E2C28] px-2.5 py-1"
+                  class="flex-1 flex-row items-center justify-between rounded-md border border-[#E7E5DF] dark:border-[#38383A] px-2.5 py-1"
                 >
-                  <Text class="text-[11px] text-[#4A4741] dark:text-[#B5B0A6]">文章摘要</Text>
+                  <Text class="text-[11px] text-[#3A3A3C] dark:text-[#AEAEB2]">文章摘要</Text>
                   <If when={sipSettings().showSummary}>
                     <Ico icon={Check} size={11} class={SIP_ACCENT.icon} />
                   </If>
                 </View>
               </View>
 
-              <View class="border-t border-[#ECEAE3] dark:border-[#2A2825] pt-1.5 gap-0.5">
+              <View class="border-t border-[#E5E5EA] dark:border-[#2A2825] pt-1.5 gap-0.5">
                 <If when={!isMedia() && activeChannel().mode !== "bookmarks"}>
                   <View
                     onPress={() => {
@@ -256,10 +256,10 @@ export function StreamList() {
                       void markCurrentAllRead();
                     }}
                     role="button"
-                    class="flex-row items-center gap-2 rounded-md px-2 py-1.5 active:bg-[#F2EFE8] dark:active:bg-[#25231F]"
+                    class="flex-row items-center gap-2 rounded-md px-2 py-1.5 active:bg-[#EFEFF4] dark:active:bg-[#2C2C2E]"
                   >
-                    <Ico icon={CheckCircle2} size={13} class="text-[#6E6B65]" />
-                    <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">
+                    <Ico icon={CheckCircle2} size={13} class="text-[#6E6E73]" />
+                    <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">
                       将当前 {unreadArticleCount()} 篇未读标为已读
                     </Text>
                   </View>
@@ -270,10 +270,10 @@ export function StreamList() {
                     openDiscoverPage();
                   }}
                   role="button"
-                  class="flex-row items-center gap-2 rounded-md px-2 py-1.5 active:bg-[#F2EFE8] dark:active:bg-[#25231F]"
+                  class="flex-row items-center gap-2 rounded-md px-2 py-1.5 active:bg-[#EFEFF4] dark:active:bg-[#2C2C2E]"
                 >
-                  <Ico icon={Plus} size={13} class="text-[#6E6B65]" />
-                  <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">
+                  <Ico icon={Plus} size={13} class="text-[#6E6E73]" />
+                  <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">
                     添加新订阅源或视频频道
                   </Text>
                 </View>
@@ -285,7 +285,7 @@ export function StreamList() {
         {/* 按需展开搜索框 */}
         <If when={searchOpen()}>
           <View class="px-3.5 py-2 border-b border-black/[0.045] dark:border-white/[0.06] gap-1.5">
-            <View class="flex-row items-center gap-1.5 rounded-lg border border-[#DCD8CE] dark:border-[#33312C] bg-white dark:bg-[#1C1B18] px-2.5 py-1.5">
+            <View class="flex-row items-center gap-1.5 rounded-lg border border-[#D1D1D6] dark:border-[#3A3A3C] bg-white dark:bg-[#1C1C1E] px-2.5 py-1.5">
               <Input
                 value={searchQuery()}
                 placeholder={
@@ -298,7 +298,7 @@ export function StreamList() {
                   searchQuery.set(e.value);
                   if (!isMedia()) void loadCurrentStream(false);
                 }}
-                class="flex-1 text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]"
+                class="flex-1 text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]"
               />
             </View>
           </View>
@@ -316,7 +316,7 @@ export function StreamList() {
               <FilterPill id="transcribed" label="有字幕" />
             </If>
             <View class="flex-1" />
-            <Text class="text-[11px] text-[#8A867E]">
+            <Text class="text-[11px] text-[#8E8E93]">
               {streamLoading()
                 ? "同步中…"
                 : isMedia()
@@ -367,8 +367,8 @@ export function StreamList() {
                         role="button"
                         class={
                           selected()
-                            ? "rounded-xl bg-white dark:bg-[#232220] border border-[#E6E4DF] dark:border-[#32302C] px-3"
-                            : "rounded-xl border border-transparent hover:bg-[#F2F1ED] dark:hover:bg-[#1E1D1B] px-3"
+                            ? "rounded-xl bg-white dark:bg-[#2C2C2E] border border-[#E6E4DF] dark:border-[#32302C] px-3"
+                            : "rounded-xl border border-transparent hover:bg-[#EFEFF4] dark:hover:bg-[#1E1D1B] px-3"
                         }
                         style={{
                           paddingTop: isCompact() ? 8 : 11,
@@ -381,14 +381,14 @@ export function StreamList() {
                             <View class="flex-row items-center gap-1.5 flex-1 overflow-hidden">
                               <If when={!item().isRead}>
                                 <View
-                                  class="rounded-full bg-[#E96F1A] dark:bg-[#FFA45C]"
+                                  class="rounded-full bg-[#007AFF] dark:bg-[#409CFF]"
                                   style={{ width: 5, height: 5 }}
                                 />
                               </If>
                               <Text
                                 class={
                                   selected()
-                                    ? "line-clamp-1 text-[11px] font-medium text-[#AF490C] dark:text-[#FFA45C] flex-1"
+                                    ? "line-clamp-1 text-[11px] font-medium text-[#0066CC] dark:text-[#409CFF] flex-1"
                                     : "line-clamp-1 text-[11px] font-medium text-[#7E7A74] dark:text-[#96928B] flex-1"
                                 }
                               >
@@ -416,7 +416,7 @@ export function StreamList() {
                                 class={
                                   item().isRead && !selected()
                                     ? "line-clamp-2 text-[13.5px] leading-[19.5px] text-[#6B6862] dark:text-[#9A968F]"
-                                    : "line-clamp-2 text-[13.5px] leading-[19.5px] font-semibold text-[#181715] dark:text-[#F5F4F0]"
+                                    : "line-clamp-2 text-[13.5px] leading-[19.5px] font-semibold text-[#161618] dark:text-[#F2F2F7]"
                                 }
                               >
                                 {item().titleZh || translatedTitles()[item().id] || item().title}
@@ -453,9 +453,9 @@ export function StreamList() {
                               >
                                 <View class="flex-row items-center flex-wrap gap-1.5 pt-0.5">
                                   <If when={item().origin === "obsidian"}>
-                                    <View class="flex-row items-center gap-1 rounded bg-[#F1EFEA] dark:bg-[#252420] px-1.5 py-0.5">
+                                    <View class="flex-row items-center gap-1 rounded bg-[#F1EFEA] dark:bg-[#2C2C2E] px-1.5 py-0.5">
                                       <Ico icon={FolderSync} size={9.5} class="text-[#7E7A74]" />
-                                      <Text class="text-[10px] text-[#6E6B65] dark:text-[#9C978E]">
+                                      <Text class="text-[10px] text-[#6E6E73] dark:text-[#9C978E]">
                                         本地
                                         {(item().readingMinutes ?? 0) > 0
                                           ? ` · ${item().readingMinutes}m`
@@ -477,8 +477,8 @@ export function StreamList() {
                                   </If>
                                   <Each of={(item().labels ?? []).slice(0, 3)}>
                                     {(lb) => (
-                                      <View class="rounded bg-[#EFECE5] dark:bg-[#252420] px-1.5 py-0.5">
-                                        <Text class="text-[10px] text-[#6E6B65] dark:text-[#A39E95]">
+                                      <View class="rounded bg-[#E8E8ED] dark:bg-[#2C2C2E] px-1.5 py-0.5">
+                                        <Text class="text-[10px] text-[#6E6E73] dark:text-[#A39E95]">
                                           #{lb()}
                                         </Text>
                                       </View>
@@ -494,7 +494,7 @@ export function StreamList() {
                                 Boolean(item().image)
                               }
                             >
-                              <View class="rounded-lg overflow-hidden border border-[#EAE8E3] dark:border-[#2E2D2A] bg-[#F2F1ED] dark:bg-[#232220]">
+                              <View class="rounded-lg overflow-hidden border border-[#EAE8E3] dark:border-[#2E2D2A] bg-[#EFEFF4] dark:bg-[#2C2C2E]">
                                 <Image
                                   src={item().image!}
                                   class="object-cover"
@@ -529,9 +529,9 @@ export function StreamList() {
                       onPress={() => openDiscoverPage()}
                       role="button"
                       style={{ cursor: "pointer" }}
-                      class="rounded-lg bg-[#181715] dark:bg-[#F5F4F0] hover:opacity-90 active:opacity-75 px-3.5 py-1.5"
+                      class="rounded-lg bg-[#161618] dark:bg-[#F2F2F7] hover:opacity-90 active:opacity-75 px-3.5 py-1.5"
                     >
-                      <Text class="text-[12px] font-medium text-white dark:text-[#181715]">
+                      <Text class="text-[12px] font-medium text-white dark:text-[#161618]">
                         探索发现
                       </Text>
                     </View>
@@ -556,8 +556,8 @@ export function StreamList() {
                       role="button"
                       class={
                         selected()
-                          ? "rounded-xl bg-white dark:bg-[#232220] border border-[#E6E4DF] dark:border-[#32302C] px-3"
-                          : "rounded-xl border border-transparent hover:bg-[#F2F1ED] dark:hover:bg-[#1E1D1B] px-3"
+                          ? "rounded-xl bg-white dark:bg-[#2C2C2E] border border-[#E6E4DF] dark:border-[#32302C] px-3"
+                          : "rounded-xl border border-transparent hover:bg-[#EFEFF4] dark:hover:bg-[#1E1D1B] px-3"
                       }
                       style={{
                         paddingTop: isCompact() ? 8 : 11,
@@ -579,7 +579,7 @@ export function StreamList() {
                             <Text
                               class={
                                 selected()
-                                  ? "line-clamp-1 text-[11px] font-medium text-[#AF490C] dark:text-[#FFA45C] flex-1"
+                                  ? "line-clamp-1 text-[11px] font-medium text-[#0066CC] dark:text-[#409CFF] flex-1"
                                   : "line-clamp-1 text-[11px] font-medium text-[#7E7A74] dark:text-[#96928B] flex-1"
                               }
                             >
@@ -602,7 +602,7 @@ export function StreamList() {
 
                         <View class="flex-row gap-2.5 items-start">
                           <View class="flex-1 gap-1">
-                            <Text class="line-clamp-2 text-[13.5px] leading-[19.5px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                            <Text class="line-clamp-2 text-[13.5px] leading-[19.5px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                               {translatedTitles()[ep().id] || ep().title}
                             </Text>
                             <If
@@ -640,7 +640,7 @@ export function StreamList() {
                               Boolean(ep().cover)
                             }
                           >
-                            <View class="rounded-lg overflow-hidden border border-[#EAE8E3] dark:border-[#2E2D2A] bg-[#F2F1ED] dark:bg-[#232220]">
+                            <View class="rounded-lg overflow-hidden border border-[#EAE8E3] dark:border-[#2E2D2A] bg-[#EFEFF4] dark:bg-[#2C2C2E]">
                               <Image
                                 src={ep().cover!}
                                 class="object-cover"

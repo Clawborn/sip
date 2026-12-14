@@ -447,13 +447,13 @@ export function ArticleReader() {
         class={
           active()
             ? "rounded-md bg-white dark:bg-[#272623] px-2.5 py-1 border border-[#E6E4DF] dark:border-[#363430]"
-            : "rounded-md border border-transparent px-2.5 py-1 hover:bg-[#ECEAE5]/70 dark:hover:bg-[#232220]"
+            : "rounded-md border border-transparent px-2.5 py-1 hover:bg-[#ECEAE5]/70 dark:hover:bg-[#2C2C2E]"
         }
       >
         <Text
           class={
             active()
-              ? "text-[12px] font-medium text-[#181715] dark:text-[#F5F4F0]"
+              ? "text-[12px] font-medium text-[#161618] dark:text-[#F2F2F7]"
               : "text-[12px] text-[#75716B] dark:text-[#96928B]"
           }
         >
@@ -472,7 +472,7 @@ export function ArticleReader() {
         style={{ cursor: "pointer" }}
         class={
           active()
-            ? "flex-row items-center gap-1 rounded-md bg-white dark:bg-[#232220] border border-[#E6E4DF] dark:border-[#32302C] px-2 py-1"
+            ? "flex-row items-center gap-1 rounded-md bg-white dark:bg-[#2C2C2E] border border-[#E6E4DF] dark:border-[#32302C] px-2 py-1"
             : "flex-row items-center gap-1 rounded-md border border-transparent px-2 py-1 hover:bg-[#ECEAE5]/70 dark:hover:bg-[#1E1D1B]"
         }
       >
@@ -488,7 +488,7 @@ export function ArticleReader() {
         <Text
           class={
             active()
-              ? "text-[11.5px] font-medium text-[#181715] dark:text-[#F5F4F0]"
+              ? "text-[11.5px] font-medium text-[#161618] dark:text-[#F2F2F7]"
               : "text-[11.5px] font-medium text-[#75716B] dark:text-[#96928B]"
           }
         >
@@ -621,7 +621,7 @@ export function ArticleReader() {
       },
       heading: {
         fontFamily: ff,
-        color: "#181715",
+        color: "#161618",
         marginTop: Math.round(fs * 1.45),
         marginBottom: Math.round(fs * 0.55),
       },
@@ -639,7 +639,7 @@ export function ArticleReader() {
       },
       blockquote: {
         borderLeftWidth: 0,
-        backgroundColor: "#FAF9F7",
+        backgroundColor: "#F5F5F7",
         borderWidth: 1,
         borderColor: "#EFECE7",
         paddingLeft: 16,
@@ -655,7 +655,7 @@ export function ArticleReader() {
       },
       highlight: {
         backgroundColor: "#FEF08A",
-        color: "#181715",
+        color: "#161618",
         borderRadius: 3,
       },
       code: {
@@ -665,7 +665,7 @@ export function ArticleReader() {
         borderRadius: 4,
       },
       codeBlock: {
-        backgroundColor: "#FAF9F7",
+        backgroundColor: "#F5F5F7",
         borderWidth: 1,
         borderColor: "#ECEAE5",
         borderRadius: 10,
@@ -755,12 +755,12 @@ export function ArticleReader() {
                     </If>
                   }
                 >
-                  <SipSpinner size={13} color={SIP_ACCENT.mark} trackColor="rgba(233,111,26,0.2)" />
+                  <SipSpinner size={13} color={SIP_ACCENT.mark} trackColor="rgba(0,122,255,0.2)" />
                 </If>
                 <Text
                   class={
                     ttsPlaying() || ttsLoading()
-                      ? "text-[11.5px] font-medium text-[#AF490C] dark:text-[#FFA45C]"
+                      ? "text-[11.5px] font-medium text-[#0066CC] dark:text-[#409CFF]"
                       : "text-[11.5px] text-[#6B6761] dark:text-[#9E9A93]"
                   }
                 >
@@ -856,7 +856,7 @@ export function ArticleReader() {
       <If when={moreOpen() && Boolean(activeArticle())}>
         <Popup anchor={moreOpenAnchor} close={()=>moreOpen.set(false)}>
           <View
-            class="rounded-xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1B18] p-1.5 gap-0.5 shadow-lg"
+            class="rounded-xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] p-1.5 gap-0.5 shadow-lg"
             style={{ width: 224 }}
           >
             <View
@@ -865,13 +865,13 @@ export function ArticleReader() {
                 void archiveAndAdvance();
               }}
               role="button"
-              class="flex-row items-center justify-between rounded-lg px-2.5 py-2 active:bg-[#F2EFE8] dark:active:bg-[#25231F]"
+              class="flex-row items-center justify-between rounded-lg px-2.5 py-2 active:bg-[#EFEFF4] dark:active:bg-[#2C2C2E]"
             >
               <View class="flex-row items-center gap-2">
-                <Ico icon={Archive} size={13} class="text-[#6E6B65]" />
-                <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">归档并读下一篇</Text>
+                <Ico icon={Archive} size={13} class="text-[#6E6E73]" />
+                <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">归档并读下一篇</Text>
               </View>
-              <Text class="text-[10px] font-mono text-[#8A867E]">E</Text>
+              <Text class="text-[10px] font-mono text-[#8E8E93]">E</Text>
             </View>
             <View
               onPress={() => {
@@ -880,28 +880,28 @@ export function ArticleReader() {
                 if (art) void toggleArticleRead(art);
               }}
               role="button"
-              class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#F2EFE8] dark:active:bg-[#25231F]"
+              class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#EFEFF4] dark:active:bg-[#2C2C2E]"
             >
               <Ico
                 icon={activeArticle()?.isRead ? Circle : CheckCircle2}
                 size={13}
-                class="text-[#6E6B65]"
+                class="text-[#6E6E73]"
               />
-              <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">
+              <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">
                 {activeArticle()?.isRead ? "标为未读" : "标为已读"}
               </Text>
             </View>
-            <View class="my-1 border-t border-[#ECEAE3] dark:border-[#2A2825]" />
+            <View class="my-1 border-t border-[#E5E5EA] dark:border-[#2A2825]" />
             <View
               onPress={() => {
                 moreOpen.set(false);
                 copyCurrentMarkdown();
               }}
               role="button"
-              class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#F2EFE8] dark:active:bg-[#25231F]"
+              class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#EFEFF4] dark:active:bg-[#2C2C2E]"
             >
-              <Ico icon={Copy} size={13} class="text-[#6E6B65]" />
-              <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">复制为 Markdown</Text>
+              <Ico icon={Copy} size={13} class="text-[#6E6E73]" />
+              <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">复制为 Markdown</Text>
             </View>
             <View
               onPress={async () => {
@@ -934,8 +934,8 @@ export function ArticleReader() {
               style={{ cursor: "pointer" }}
               class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 hover:bg-[#F4F2EC] dark:hover:bg-[#24231F] active:opacity-75"
             >
-              <Ico icon={Download} size={13} class="text-[#6E6B65]" />
-              <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">
+              <Ico icon={Download} size={13} class="text-[#6E6E73]" />
+              <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">
                 {archivingOffline()
                   ? "正在生成离线快照…"
                   : offlineArchiveUrl()
@@ -951,10 +951,10 @@ export function ArticleReader() {
                   if (url) void openUrl(url);
                 }}
                 role="button"
-                class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#F2EFE8] dark:active:bg-[#25231F]"
+                class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 active:bg-[#EFEFF4] dark:active:bg-[#2C2C2E]"
               >
-                <Ico icon={ExternalLink} size={13} class="text-[#6E6B65]" />
-                <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">在浏览器打开原文</Text>
+                <Ico icon={ExternalLink} size={13} class="text-[#6E6E73]" />
+                <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">在浏览器打开原文</Text>
               </View>
             </If>
           </View>
@@ -998,7 +998,7 @@ export function ArticleReader() {
                   <View class="py-24 items-center gap-2.5 max-w-[420px]">
                     <SipPixelFriend kind="read" />
                     <Text
-                      class="text-[18px] font-medium text-[#181715] dark:text-[#E5E0D8]"
+                      class="text-[18px] font-medium text-[#161618] dark:text-[#E5E0D8]"
                       style={{ fontFamily: activeFontFamily() }}
                     >
                       选一篇文章开始阅读
@@ -1018,9 +1018,9 @@ export function ArticleReader() {
             {(art) => (
               <View class="w-full gap-7" style={{ maxWidth: sipSettings().maxWidth }}>
                 {/* Editorial Masthead */}
-                <View class="gap-3.5 pb-6 border-b border-[#EFECE7] dark:border-[#232220]">
+                <View class="gap-3.5 pb-6 border-b border-[#EFECE7] dark:border-[#2C2C2E]">
                   <View class="flex-row flex-wrap items-center gap-2">
-                    <Text class="text-[12px] font-semibold tracking-wide text-[#AF490C] dark:text-[#FFA45C]">
+                    <Text class="text-[12px] font-semibold tracking-wide text-[#0066CC] dark:text-[#409CFF]">
                       {art().sourceName}
                     </Text>
                     <Text class="text-[12px] text-[#C8C4BC]">·</Text>
@@ -1035,8 +1035,8 @@ export function ArticleReader() {
                   <Text
                     class={
                       sipSettings().fontFamily === "PingFang SC"
-                        ? "text-[26px] leading-[37px] font-semibold tracking-tight text-[#181715] dark:text-[#F5F4F0]"
-                        : "text-[28px] leading-[40px] tracking-tight text-[#181715] dark:text-[#F5F4F0]"
+                        ? "text-[26px] leading-[37px] font-semibold tracking-tight text-[#161618] dark:text-[#F2F2F7]"
+                        : "text-[28px] leading-[40px] tracking-tight text-[#161618] dark:text-[#F2F2F7]"
                     }
                     style={{ fontFamily: activeFontFamily() }}
                   >
@@ -1057,12 +1057,12 @@ export function ArticleReader() {
 
                 {/* Inline Podcast Audio Bar */}
                 <If when={Boolean(art().audioUrl)}>
-                  <View class="flex-row items-center justify-between rounded-xl border border-[#E5E2DA] dark:border-[#2A2825] bg-[#F7F6F3] dark:bg-[#1C1B18] px-4 py-3 gap-3">
+                  <View class="flex-row items-center justify-between rounded-xl border border-[#E5E2DA] dark:border-[#2A2825] bg-[#F7F6F3] dark:bg-[#1C1C1E] px-4 py-3 gap-3">
                     <View class="flex-row items-center gap-3 flex-1">
                       <View
                         onPress={() => toggleInlineAudio(art().audioUrl!)}
                         role="button"
-                        class="w-8 h-8 rounded-full bg-[#181715] dark:bg-[#F5F4F2] items-center justify-center"
+                        class="w-8 h-8 rounded-full bg-[#161618] dark:bg-[#F2F2F7] items-center justify-center"
                       >
                         <If
                           when={audioLoadingState()}
@@ -1070,7 +1070,7 @@ export function ArticleReader() {
                             <Ico
                               icon={audioActuallyPlaying() ? Pause : Play}
                               size={14}
-                              class="text-[#FFFFFF] dark:text-[#1C1B18]"
+                              class="text-[#FFFFFF] dark:text-[#1C1C1E]"
                             />
                           }
                         >
@@ -1083,12 +1083,12 @@ export function ArticleReader() {
                       </View>
                       <View class="flex-1 gap-0.5">
                         <View class="flex-row items-center gap-1.5">
-                          <Ico icon={Headphones} size={12} class="text-[#8A867E]" />
-                          <Text class="text-[12px] font-medium text-[#1C1B18] dark:text-[#F0EDE6]">
+                          <Ico icon={Headphones} size={12} class="text-[#8E8E93]" />
+                          <Text class="text-[12px] font-medium text-[#1C1C1E] dark:text-[#F0EDE6]">
                             {audioLoadingState() ? "正在缓冲音频…" : "收听本期音频"}
                           </Text>
                         </View>
-                        <Text class="text-[11px] text-[#8A867E]">
+                        <Text class="text-[11px] text-[#8E8E93]">
                           {audioDur() > 0
                             ? `${formatDuration(audioTime())} / ${formatDuration(audioDur())}`
                             : "点击直接收听"}
@@ -1098,10 +1098,10 @@ export function ArticleReader() {
                     <View
                       onPress={() => void subscribeSmart(art().link || art().audioUrl!, "media")}
                       role="button"
-                      class="flex-row items-center gap-1.5 rounded-lg border border-[#DCD8CE] dark:border-[#33312C] bg-white dark:bg-[#171614] px-3 py-1.5"
+                      class="flex-row items-center gap-1.5 rounded-lg border border-[#D1D1D6] dark:border-[#3A3A3C] bg-white dark:bg-[#171614] px-3 py-1.5"
                     >
                       <Ico icon={Subtitles} size={13} class={SIP_ACCENT.icon} />
-                      <Text class="text-[12px] font-medium text-[#1C1B18] dark:text-[#F0EDE6]">
+                      <Text class="text-[12px] font-medium text-[#1C1C1E] dark:text-[#F0EDE6]">
                         生成双语字幕
                       </Text>
                     </View>
@@ -1110,22 +1110,22 @@ export function ArticleReader() {
 
                 {/* Inline Video Bridge */}
                 <If when={Boolean(art().videoUrl)}>
-                  <View class="flex-row items-center justify-between rounded-xl border border-[#E5E2DA] dark:border-[#2A2825] bg-[#F7F6F3] dark:bg-[#1C1B18] px-4 py-3 gap-3">
+                  <View class="flex-row items-center justify-between rounded-xl border border-[#E5E2DA] dark:border-[#2A2825] bg-[#F7F6F3] dark:bg-[#1C1C1E] px-4 py-3 gap-3">
                     <View class="flex-1 gap-0.5">
-                      <Text class="text-[13px] font-medium text-[#1C1B18] dark:text-[#F0EDE6]">
+                      <Text class="text-[13px] font-medium text-[#1C1C1E] dark:text-[#F0EDE6]">
                         本期包含关联视频
                       </Text>
-                      <Text class="line-clamp-1 text-[12px] text-[#8A867E]">
+                      <Text class="line-clamp-1 text-[12px] text-[#8E8E93]">
                         {art().videoUrl}
                       </Text>
                     </View>
                     <View
                       onPress={() => void subscribeSmart(art().videoUrl!, "media")}
                       role="button"
-                      class="flex-row items-center gap-1.5 rounded-lg bg-[#181715] dark:bg-[#F5F4F2] px-3 py-1.5"
+                      class="flex-row items-center gap-1.5 rounded-lg bg-[#161618] dark:bg-[#F2F2F7] px-3 py-1.5"
                     >
-                      <Ico icon={Subtitles} size={13} class="text-[#FFFFFF] dark:text-[#1C1B18]" />
-                      <Text class="text-[12px] font-medium text-[#FFFFFF] dark:text-[#1C1B18]">
+                      <Ico icon={Subtitles} size={13} class="text-[#FFFFFF] dark:text-[#1C1C1E]" />
+                      <Text class="text-[12px] font-medium text-[#FFFFFF] dark:text-[#1C1C1E]">
                         在视频页观看并转写
                       </Text>
                     </View>
@@ -1157,7 +1157,7 @@ export function ArticleReader() {
                 </If>
 
                 {/* Readwise-Style End-of-Article Flow Bar */}
-                <View class="mt-8 pt-6 border-t border-[#EFECE7] dark:border-[#232220] flex-row items-center justify-between gap-3 pb-10">
+                <View class="mt-8 pt-6 border-t border-[#EFECE7] dark:border-[#2C2C2E] flex-row items-center justify-between gap-3 pb-10">
                   <View class="gap-0.5">
                     <Text class="text-[12.5px] font-medium text-[#4B4843] dark:text-[#B8B4AD]">
                       已读完
@@ -1170,7 +1170,7 @@ export function ArticleReader() {
                     <View
                       onPress={() => void toggleArticleBookmark(art())}
                       role="button"
-                      class="flex-row items-center gap-1.5 rounded-xl border border-[#E6E4DF] dark:border-[#302E2B] bg-white dark:bg-[#1E1D1B] hover:bg-[#FAF9F7] px-3.5 py-2"
+                      class="flex-row items-center gap-1.5 rounded-xl border border-[#E6E4DF] dark:border-[#302E2B] bg-white dark:bg-[#1E1D1B] hover:bg-[#F5F5F7] px-3.5 py-2"
                     >
                       <Ico
                         icon={Bookmark}
@@ -1184,10 +1184,10 @@ export function ArticleReader() {
                     <View
                       onPress={() => void archiveAndAdvance()}
                       role="button"
-                      class="flex-row items-center gap-1.5 rounded-xl bg-[#181715] dark:bg-[#F5F4F0] hover:bg-[#2C2A27] px-4 py-2"
+                      class="flex-row items-center gap-1.5 rounded-xl bg-[#161618] dark:bg-[#F2F2F7] hover:bg-[#2C2A27] px-4 py-2"
                     >
-                      <Ico icon={Archive} size={13} class="text-white dark:text-[#181715]" />
-                      <Text class="text-[12px] font-medium text-white dark:text-[#181715]">
+                      <Ico icon={Archive} size={13} class="text-white dark:text-[#161618]" />
+                      <Text class="text-[12px] font-medium text-white dark:text-[#161618]">
                         归档并读下一篇
                       </Text>
                     </View>
@@ -1221,7 +1221,7 @@ export function ArticleReader() {
                 pillHovered = true;
                 cancelDismissTimer();
               }}
-              class="rounded-xl bg-[#181715] dark:bg-[#242320] border border-white/12 px-2 py-1.5 shadow-xl gap-2"
+              class="rounded-xl bg-[#161618] dark:bg-[#242320] border border-white/12 px-2 py-1.5 shadow-xl gap-2"
               style={{ maxWidth: 434 }}
             >
               <View class="flex-row flex-wrap items-center gap-1">
@@ -1244,7 +1244,7 @@ export function ArticleReader() {
                       openWordCard({sentence, episodeId:"article:"+art.id,episodeTitle:title,
                         showTitle:art.sourceName,local:art.origin==="obsidian",start:0,end:0},value);
                     }}>
-                    <Text class="text-[12px] font-medium text-[#FFA45C]">查词</Text>
+                    <Text class="text-[12px] font-medium text-[#409CFF]">查词</Text>
                   </View>
                 </If>
                 <View class="flex-row items-center gap-1.5 px-1.5">
@@ -1296,7 +1296,7 @@ export function ArticleReader() {
                   style={{ cursor: "pointer" }}
                   class="flex-row items-center gap-1 rounded-lg px-2 py-1 hover:bg-white/12 active:opacity-75"
                 >
-                  <Ico icon={Feather} size={12} class="text-[#FFA45C]" />
+                  <Ico icon={Feather} size={12} class="text-[#409CFF]" />
                   <Text class="text-[11.5px] font-medium text-white">问 AI</Text>
                 </View>
 
@@ -1389,11 +1389,11 @@ export function ArticleReader() {
                 style={{ cursor: "pointer" }}
                 class={
                   inspectorAaOpen()
-                    ? "rounded-md bg-[#EAE7DF] dark:bg-[#262420] px-2 py-1"
+                    ? "rounded-md bg-[#EAE7DF] dark:bg-[#2C2C2E] px-2 py-1"
                     : "rounded-md px-2 py-1 hover:bg-[#ECEAE5] dark:hover:bg-[#22201C] active:opacity-75"
                 }
               >
-                <Text class="text-[12px] font-semibold text-[#55524C] dark:text-[#C5C0B6]">Aa</Text>
+                <Text class="text-[12px] font-semibold text-[#55524C] dark:text-[#D1D1D6]">Aa</Text>
               </View>
               <View
                 onPress={() => {
@@ -1413,12 +1413,12 @@ export function ArticleReader() {
           <If when={inspectorAaOpen()}>
             <Popup anchor={inspectorAaOpenAnchor} close={()=>inspectorAaOpen.set(false)}>
               <View
-                class="rounded-xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1B18] p-3.5 gap-3 shadow-lg"
+                class="rounded-xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] p-3.5 gap-3 shadow-lg"
                 style={{ width: 282 }}
               >
-                <View class="flex-row items-center justify-between pb-1 border-b border-[#F0EEEA] dark:border-[#262420]">
+                <View class="flex-row items-center justify-between pb-1 border-b border-[#F0EEEA] dark:border-[#2C2C2E]">
                   <View class="flex-row items-center gap-1.5">
-                    <Text class="text-[11.5px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                    <Text class="text-[11.5px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                       AI 问答排版
                     </Text>
                     <Text class="text-[10px] text-[#8E8A84]">独立于正文</Text>
@@ -1427,13 +1427,13 @@ export function ArticleReader() {
                     onPress={() => void resetTypographyScope("chat")}
                     role="button"
                     style={{ cursor: "pointer" }}
-                    class="rounded-md px-1.5 py-0.5 hover:bg-[#F2F1ED] dark:hover:bg-[#252420] active:opacity-75"
+                    class="rounded-md px-1.5 py-0.5 hover:bg-[#EFEFF4] dark:hover:bg-[#2C2C2E] active:opacity-75"
                   >
-                    <Text class="text-[10.5px] text-[#AF490C] dark:text-[#FFA45C]">恢复默认</Text>
+                    <Text class="text-[10.5px] text-[#0066CC] dark:text-[#409CFF]">恢复默认</Text>
                   </View>
                 </View>
                 <View class="gap-1.5">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">问答字体</Text>
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">问答字体</Text>
                   <View class="flex-row flex-wrap gap-1.5">
                     <Each of={FONT_OPTIONS}>
                       {(f) => (
@@ -1443,15 +1443,15 @@ export function ArticleReader() {
                           style={{ cursor: "pointer" }}
                           class={
                             companionPrefs().chatFont === f().id
-                              ? "rounded-lg bg-[#181715] dark:bg-[#F5F4F2] px-2.5 py-1"
-                              : "rounded-lg border border-[#E2DFD7] dark:border-[#2E2C28] hover:bg-[#F5F4F0] px-2.5 py-1"
+                              ? "rounded-lg bg-[#161618] dark:bg-[#F2F2F7] px-2.5 py-1"
+                              : "rounded-lg border border-[#E5E5EA] dark:border-[#38383A] hover:bg-[#F2F2F7] px-2.5 py-1"
                           }
                         >
                           <Text
                             class={
                               companionPrefs().chatFont === f().id
-                                ? "text-[11.5px] font-medium text-white dark:text-[#181715]"
-                                : "text-[11.5px] text-[#4A4741] dark:text-[#B5B0A6]"
+                                ? "text-[11.5px] font-medium text-white dark:text-[#161618]"
+                                : "text-[11.5px] text-[#3A3A3C] dark:text-[#AEAEB2]"
                             }
                           >
                             {f().label}
@@ -1462,7 +1462,7 @@ export function ArticleReader() {
                   </View>
                 </View>
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">字号</Text>
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">字号</Text>
                   <View class="flex-row items-center gap-2">
                     <View
                       onPress={() =>
@@ -1472,11 +1472,11 @@ export function ArticleReader() {
                       }
                       role="button"
                       style={{ cursor: "pointer" }}
-                      class="rounded-md border border-[#E2DFD7] dark:border-[#2E2C28] hover:bg-[#F5F4F0] px-2.5 py-0.5"
+                      class="rounded-md border border-[#E5E5EA] dark:border-[#38383A] hover:bg-[#F2F2F7] px-2.5 py-0.5"
                     >
-                      <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">A-</Text>
+                      <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">A-</Text>
                     </View>
-                    <Text class="text-[12px] font-mono text-[#1C1B18] dark:text-[#F0EDE6]">
+                    <Text class="text-[12px] font-mono text-[#1C1C1E] dark:text-[#F0EDE6]">
                       {companionPrefs().chatFontSize}px
                     </Text>
                     <View
@@ -1487,15 +1487,15 @@ export function ArticleReader() {
                       }
                       role="button"
                       style={{ cursor: "pointer" }}
-                      class="rounded-md border border-[#E2DFD7] dark:border-[#2E2C28] hover:bg-[#F5F4F0] px-2.5 py-0.5"
+                      class="rounded-md border border-[#E5E5EA] dark:border-[#38383A] hover:bg-[#F2F2F7] px-2.5 py-0.5"
                     >
-                      <Text class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]">A+</Text>
+                      <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]">A+</Text>
                     </View>
                   </View>
                 </View>
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">行高</Text>
-                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">行高</Text>
+                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                     <Each
                       of={[
                         { v: 1.48, label: "紧凑" },
@@ -1514,7 +1514,7 @@ export function ArticleReader() {
                               : "rounded-md px-2.5 py-0.5"
                           }
                         >
-                          <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">
+                          <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">
                             {opt().label}
                           </Text>
                         </View>
@@ -1523,8 +1523,8 @@ export function ArticleReader() {
                   </View>
                 </View>
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">段距</Text>
-                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">段距</Text>
+                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                     <Each
                       of={[
                         { v: 0.5, label: "紧凑" },
@@ -1543,7 +1543,7 @@ export function ArticleReader() {
                               : "rounded-md px-2.5 py-0.5"
                           }
                         >
-                          <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">
+                          <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">
                             {opt().label}
                           </Text>
                         </View>
@@ -1552,8 +1552,8 @@ export function ArticleReader() {
                   </View>
                 </View>
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[11px] font-medium text-[#8A867E]">字距</Text>
-                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#F2EFE8] dark:bg-[#25231F] p-0.5">
+                  <Text class="text-[11px] font-medium text-[#8E8E93]">字距</Text>
+                  <View class="flex-row items-center gap-0.5 rounded-lg bg-[#EFEFF4] dark:bg-[#2C2C2E] p-0.5">
                     <Each
                       of={[
                         { v: 0, label: "标准" },
@@ -1572,7 +1572,7 @@ export function ArticleReader() {
                               : "rounded-md px-2.5 py-0.5"
                           }
                         >
-                          <Text class="text-[11px] text-[#1C1B18] dark:text-[#F0EDE6]">
+                          <Text class="text-[11px] text-[#1C1C1E] dark:text-[#F0EDE6]">
                             {opt().label}
                           </Text>
                         </View>
@@ -1602,7 +1602,7 @@ export function ArticleReader() {
                         else={
                           <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#2A2825] bg-white dark:bg-[#1A1917] p-4 gap-3 items-start my-2">
                             <View class="gap-1">
-                              <Text class="text-[13.5px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                              <Text class="text-[13.5px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                                 连接 AI 模型开始提问
                               </Text>
                               <Text class="text-[12px] text-[#75716B] dark:text-[#96928B] leading-[19px]">
@@ -1630,8 +1630,8 @@ export function ArticleReader() {
                         <View
                           class={
                             turn().role === "user"
-                              ? "rounded-2xl bg-[#181715] dark:bg-[#F5F4F2] px-3.5 py-2.5 self-end max-w-[88%]"
-                              : "rounded-2xl border border-[#ECEAE5] dark:border-[#2A2825] bg-white dark:bg-[#1C1B18] px-3.5 py-3"
+                              ? "rounded-2xl bg-[#161618] dark:bg-[#F2F2F7] px-3.5 py-2.5 self-end max-w-[88%]"
+                              : "rounded-2xl border border-[#ECEAE5] dark:border-[#2A2825] bg-white dark:bg-[#1C1C1E] px-3.5 py-3"
                           }
                         >
                           <If
@@ -1658,7 +1658,7 @@ export function ArticleReader() {
                                       ),
                                     },
                                   }}
-                                  class="text-[#1C1B18] dark:text-[#F0EDE6]"
+                                  class="text-[#1C1C1E] dark:text-[#F0EDE6]"
                                 />
                                 <If
                                   when={
@@ -1675,8 +1675,8 @@ export function ArticleReader() {
                                     />
                                   </View>
                                 </If>
-                                <View class="flex-row items-center justify-between pt-1.5 border-t border-[#F0EEEA] dark:border-[#262420]">
-                                  <Text class="text-[10px] font-mono text-[#8A867E]">
+                                <View class="flex-row items-center justify-between pt-1.5 border-t border-[#F0EEEA] dark:border-[#2C2C2E]">
+                                  <Text class="text-[10px] font-mono text-[#8E8E93]">
                                     {turn().model || "AI"}
                                   </Text>
                                   <View
@@ -1688,14 +1688,14 @@ export function ArticleReader() {
                                     style={{ cursor: "pointer" }}
                                     class="flex-row items-center gap-1 rounded px-1.5 py-0.5 hover:bg-[#F4F3F0] active:opacity-75"
                                   >
-                                    <Ico icon={Copy} size={10} class="text-[#8A867E]" />
-                                    <Text class="text-[10px] text-[#8A867E]">复制</Text>
+                                    <Ico icon={Copy} size={10} class="text-[#8E8E93]" />
+                                    <Text class="text-[10px] text-[#8E8E93]">复制</Text>
                                   </View>
                                 </View>
                               </View>
                             }
                           >
-                            <Text class="text-[13px] leading-[20px] text-[#FFFFFF] dark:text-[#1C1B18]">
+                            <Text class="text-[13px] leading-[20px] text-[#FFFFFF] dark:text-[#1C1C1E]">
                               {turn().content}
                             </Text>
                           </If>
@@ -1713,15 +1713,15 @@ export function ArticleReader() {
                           (articleChatStream()?.text ?? "").length > 0
                       )}
                       else={
-                        <View class="flex-row items-center gap-2 rounded-2xl border border-[#ECEAE5] dark:border-[#2A2825] bg-white dark:bg-[#1C1B18] px-3.5 py-3">
-                          <SipSpinner size={14} color={SIP_ACCENT.mark} trackColor="rgba(233,111,26,0.2)" />
-                          <Text class="text-[12px] text-[#55524C] dark:text-[#C5C0B6]">
+                        <View class="flex-row items-center gap-2 rounded-2xl border border-[#ECEAE5] dark:border-[#2A2825] bg-white dark:bg-[#1C1C1E] px-3.5 py-3">
+                          <SipSpinner size={14} color={SIP_ACCENT.mark} trackColor="rgba(0,122,255,0.2)" />
+                          <Text class="text-[12px] text-[#55524C] dark:text-[#D1D1D6]">
                             AI 正在结合全文思考…
                           </Text>
                         </View>
                       }
                     >
-                      <View class="rounded-2xl border border-[#ECEAE5] dark:border-[#2A2825] bg-white dark:bg-[#1C1B18] px-3.5 py-3">
+                      <View class="rounded-2xl border border-[#ECEAE5] dark:border-[#2A2825] bg-white dark:bg-[#1C1C1E] px-3.5 py-3">
                         <TextView
                           markdown={articleChatStream()?.text ?? ""}
                           streamingCaret={<AiStreamCaret />}
@@ -1741,7 +1741,7 @@ export function ArticleReader() {
                               ),
                             },
                           }}
-                          class="text-[#1C1B18] dark:text-[#F0EDE6]"
+                          class="text-[#1C1C1E] dark:text-[#F0EDE6]"
                         />
                       </View>
                     </If>
@@ -1749,14 +1749,14 @@ export function ArticleReader() {
                 </Scroll>
 
                 {/* SubCast-Style Article AI Composer with Live Model Picker + Quiet Prompt Menu */}
-                <View class="p-3 border-t border-[#E7E5DF] dark:border-[#262420] bg-[#FAF9F7] dark:bg-[#151412] gap-2">
-                  <View class="rounded-xl border border-[#DCD8CE] dark:border-[#33312C] bg-white dark:bg-[#1C1B18] px-3 py-2">
+                <View class="p-3 border-t border-[#E7E5DF] dark:border-[#2C2C2E] bg-[#F5F5F7] dark:bg-[#141416] gap-2">
+                  <View class="rounded-xl border border-[#D1D1D6] dark:border-[#3A3A3C] bg-white dark:bg-[#1C1C1E] px-3 py-2">
                     <Input
                       value={aiQuestion()}
                       placeholder="就这篇文章提问…"
                       onChange={(e) => aiQuestion.set(e.value)}
                       onSubmit={() => void submitAiQuestion()}
-                      class="text-[13px] text-[#1C1B18] dark:text-[#F0EDE6]"
+                      class="text-[13px] text-[#1C1C1E] dark:text-[#F0EDE6]"
                     />
                   </View>
                   <View class="flex-row items-center justify-between gap-2">
@@ -1776,9 +1776,9 @@ export function ArticleReader() {
                           onPress={() => void clearActiveArticleChat()}
                           role="button"
                           style={{ cursor: "pointer" }}
-                          class="rounded-md border border-[#E2DFD7] dark:border-[#2E2C28] bg-white dark:bg-[#1A1917] px-2 py-1 active:opacity-75"
+                          class="rounded-md border border-[#E5E5EA] dark:border-[#38383A] bg-white dark:bg-[#1A1917] px-2 py-1 active:opacity-75"
                         >
-                          <Text class="text-[10.5px] text-[#6E6B65]">清空</Text>
+                          <Text class="text-[10.5px] text-[#6E6E73]">清空</Text>
                         </View>
                       </If>
                       <View
@@ -1787,14 +1787,14 @@ export function ArticleReader() {
                         style={{ cursor: articleChatBusy() ? "default" : "pointer" }}
                         class={
                           articleChatBusy()
-                            ? "rounded-lg bg-[#181715]/60 dark:bg-[#F5F4F2]/60 px-2.5 py-1.5"
-                            : "rounded-lg bg-[#181715] dark:bg-[#F5F4F2] px-2.5 py-1.5 active:opacity-75"
+                            ? "rounded-lg bg-[#161618]/60 dark:bg-[#F2F2F7]/60 px-2.5 py-1.5"
+                            : "rounded-lg bg-[#161618] dark:bg-[#F2F2F7] px-2.5 py-1.5 active:opacity-75"
                         }
                       >
                         <If
                           when={articleChatBusy()}
                           else={
-                            <Ico icon={Send} size={13} class="text-[#FFFFFF] dark:text-[#1C1B18]" />
+                            <Ico icon={Send} size={13} class="text-[#FFFFFF] dark:text-[#1C1C1E]" />
                           }
                         >
                           <SipSpinner
@@ -1841,10 +1841,10 @@ export function ArticleReader() {
                             }
                             role="button"
                             style={{ cursor: "pointer" }}
-                            class="flex-row items-center gap-1 rounded-md bg-white dark:bg-[#232220] border border-[#E5E2DA] dark:border-[#32302C] hover:bg-[#F2EFE8] dark:hover:bg-[#2B2926] px-2 py-0.5 active:opacity-75"
+                            class="flex-row items-center gap-1 rounded-md bg-white dark:bg-[#2C2C2E] border border-[#E5E2DA] dark:border-[#32302C] hover:bg-[#EFEFF4] dark:hover:bg-[#2B2926] px-2 py-0.5 active:opacity-75"
                           >
                             <Ico icon={FolderSync} size={10.5} class={SIP_ACCENT.icon} />
-                            <Text class="text-[10.5px] font-medium text-[#4A4741] dark:text-[#C5C0B6]">
+                            <Text class="text-[10.5px] font-medium text-[#3A3A3C] dark:text-[#D1D1D6]">
                               Obsidian 打开
                             </Text>
                           </View>
@@ -1856,7 +1856,7 @@ export function ArticleReader() {
                         <Each of={art().labels ?? []}>
                           {(lb) => (
                             <View class="flex-row items-center gap-1 rounded-md bg-white dark:bg-[#24231F] border border-[#E5E2DA] dark:border-[#32302C] px-2 py-0.5">
-                              <Text class="text-[11px] text-[#4A4741] dark:text-[#CFCBC2]">
+                              <Text class="text-[11px] text-[#3A3A3C] dark:text-[#CFCBC2]">
                                 #{lb()}
                               </Text>
                               <View
@@ -1872,7 +1872,7 @@ export function ArticleReader() {
                             </View>
                           )}
                         </Each>
-                        <View class="rounded-md border border-[#E2DFD7] dark:border-[#302E2A] bg-white dark:bg-[#1D1C19] px-2 py-0.5" style={{ minWidth: 88 }}>
+                        <View class="rounded-md border border-[#E5E5EA] dark:border-[#302E2A] bg-white dark:bg-[#1D1C19] px-2 py-0.5" style={{ minWidth: 88 }}>
                           <Input
                             value={labelInput()}
                             placeholder="+ 标签，回车"
@@ -1884,20 +1884,20 @@ export function ArticleReader() {
                               labelInput.set("");
                               await saveArticleMeta(art().id, { labels: next });
                             }}
-                            class="text-[11px] text-[#181715] dark:text-[#F5F4F0]"
+                            class="text-[11px] text-[#161618] dark:text-[#F2F2F7]"
                           />
                         </View>
                       </View>
 
                       {/* Document-Level Reflection Note */}
-                      <View class="rounded-lg border border-[#E5E2DA] dark:border-[#2E2C28] bg-white dark:bg-[#171614] px-2.5 py-2 gap-1.5">
+                      <View class="rounded-lg border border-[#E5E2DA] dark:border-[#38383A] bg-white dark:bg-[#171614] px-2.5 py-2 gap-1.5">
                         <Input
                           value={docNoteDraft()}
                           multiline
                           placeholder="写下你的想法…"
                           onChange={(e) => docNoteDraft.set(e.value)}
                           style={{ minHeight: 54 }}
-                          class="text-[12px] leading-[18px] text-[#181715] dark:text-[#F0EDE6]"
+                          class="text-[12px] leading-[18px] text-[#161618] dark:text-[#F0EDE6]"
                         />
                         <View class="flex-row items-center justify-end">
                           <SipButton
@@ -1927,7 +1927,7 @@ export function ArticleReader() {
                 <If
                   when={articleHighlights().length > 0}
                   else={
-                    <Text class="text-[12px] text-[#8A867E] leading-[19px]">
+                    <Text class="text-[12px] text-[#8E8E93] leading-[19px]">
                       在左侧正文划选任意句子，点击色点即可原地高亮并自动同步到这里。
                     </Text>
                   }
@@ -1937,14 +1937,14 @@ export function ArticleReader() {
                       const col = () => parseHighlightColor(h().color, h().note || "");
                       const cleanNote = () => stripHighlightColorTag(h().note || "");
                       return (
-                        <View class="rounded-xl border border-[#ECEAE5] dark:border-[#2A2825] bg-white dark:bg-[#1C1B18] p-3 gap-2">
+                        <View class="rounded-xl border border-[#ECEAE5] dark:border-[#2A2825] bg-white dark:bg-[#1C1C1E] p-3 gap-2">
                           <View class={`rounded-lg px-3 py-2 ${col().cardClass}`}>
-                            <Text class="text-[12px] leading-[19px] text-[#181715] dark:text-[#F0EDE6]">
+                            <Text class="text-[12px] leading-[19px] text-[#161618] dark:text-[#F0EDE6]">
                               {h().quoteOrig}
                             </Text>
                           </View>
                           <If when={cleanNote() !== ""}>
-                            <Text class="text-[11.5px] leading-[18px] text-[#55524C] dark:text-[#B5B0A6]">
+                            <Text class="text-[11.5px] leading-[18px] text-[#55524C] dark:text-[#AEAEB2]">
                               {cleanNote()}
                             </Text>
                           </If>
@@ -1974,14 +1974,14 @@ export function ArticleReader() {
                                 }
                                 role="button"
                                 style={{ cursor: "pointer" }}
-                                class="flex-row items-center gap-1 rounded px-2 py-0.5 hover:bg-[#F5F4F0] active:opacity-75"
+                                class="flex-row items-center gap-1 rounded px-2 py-0.5 hover:bg-[#F2F2F7] active:opacity-75"
                               >
                                 <Ico
                                   icon={ImageIcon}
                                   size={11}
                                   class={SIP_ACCENT.text}
                                 />
-                                <Text class="text-[11px] text-[#AF490C] dark:text-[#FFA45C]">
+                                <Text class="text-[11px] text-[#0066CC] dark:text-[#409CFF]">
                                   做海报
                                 </Text>
                               </View>
@@ -2005,31 +2005,31 @@ export function ArticleReader() {
                 <If when={ambientConnections().length > 0}>
                   <View class="pt-2 border-t border-[#ECEAE5] dark:border-[#2A2825] gap-2">
                     <View class="flex-row items-center justify-between">
-                      <Text class="text-[11.5px] font-semibold text-[#4A4741] dark:text-[#C5C0B6]">
+                      <Text class="text-[11.5px] font-semibold text-[#3A3A3C] dark:text-[#D1D1D6]">
                         相关笔记 ({ambientConnections().length})
                       </Text>
-                      <Text class="text-[10px] text-[#8A867E]">来自你的笔记</Text>
+                      <Text class="text-[10px] text-[#8E8E93]">来自你的笔记</Text>
                     </View>
                     <Each of={ambientConnections()}>
                       {(conn) => (
                         <View class="rounded-xl border border-[#EAE7DF] dark:border-[#2A2825] bg-[#FAF9F6] dark:bg-[#191816] p-3 gap-1.5">
                           <View class="flex-row items-center justify-between gap-2">
-                            <Text class="text-[11px] font-medium text-[#615D56] dark:text-[#A8A39A] line-clamp-1 flex-1">
+                            <Text class="text-[11px] font-medium text-[#615D56] dark:text-[#AEAEB2] line-clamp-1 flex-1">
                               {conn().sourceTitle}
                             </Text>
-                            <Text class="text-[10px] font-mono text-[#AF490C] dark:text-[#FFA45C]">
+                            <Text class="text-[10px] font-mono text-[#0066CC] dark:text-[#409CFF]">
                               {Math.round(conn().score)}%
                             </Text>
                           </View>
-                          <Text class="text-[12px] leading-[18.5px] text-[#181715] dark:text-[#ECEAE4] line-clamp-4">
+                          <Text class="text-[12px] leading-[18.5px] text-[#161618] dark:text-[#ECEAE4] line-clamp-4">
                             {conn().quoteOrig || conn().quoteZh}
                           </Text>
                           <View class="flex-row items-center justify-between gap-1 pt-0.5">
                             <View class="flex-row flex-wrap gap-1 flex-1">
                               <Each of={conn().matchedTerms.slice(0, 3)}>
                                 {(term) => (
-                                  <View class="rounded bg-[#EFECE5] dark:bg-[#262420] px-1.5 py-0.5">
-                                    <Text class="text-[9.5px] text-[#6E6B65] dark:text-[#9C978E]">
+                                  <View class="rounded bg-[#E8E8ED] dark:bg-[#2C2C2E] px-1.5 py-0.5">
+                                    <Text class="text-[9.5px] text-[#6E6E73] dark:text-[#9C978E]">
                                       {term()}
                                     </Text>
                                   </View>
@@ -2045,7 +2045,7 @@ export function ArticleReader() {
                               }}
                               role="button"
                               style={{ cursor: "pointer" }}
-                              class="p-1 rounded hover:bg-[#EFECE5] dark:hover:bg-[#262420]"
+                              class="p-1 rounded hover:bg-[#E8E8ED] dark:hover:bg-[#2C2C2E]"
                             >
                               <Ico icon={Copy} size={11} class="text-[#78746C]" />
                             </View>
@@ -2062,15 +2062,15 @@ export function ArticleReader() {
                     <View
                       onPress={() => noteComposerOpen.set(true)}
                       role="button"
-                      class="flex-row items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#D5D1C7] dark:border-[#33312C] py-2.5 active:bg-[#EFECE5] dark:active:bg-[#24231F]"
+                      class="flex-row items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#D5D1C7] dark:border-[#3A3A3C] py-2.5 active:bg-[#E8E8ED] dark:active:bg-[#24231F]"
                     >
-                      <Ico icon={Plus} size={13} class="text-[#6E6B65]" />
-                      <Text class="text-[12px] text-[#5C5952] dark:text-[#A8A39A]">记录新摘录</Text>
+                      <Ico icon={Plus} size={13} class="text-[#6E6E73]" />
+                      <Text class="text-[12px] text-[#6E6E73] dark:text-[#AEAEB2]">记录新摘录</Text>
                     </View>
                   }
                 >
-                  <View class="rounded-xl border border-[#E2DFD7] dark:border-[#2E2C28] bg-white dark:bg-[#1C1B18] p-3 gap-2">
-                    <View class="rounded-lg border border-[#E5E2DA] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#151412] px-2.5 py-1.5">
+                  <View class="rounded-xl border border-[#E5E5EA] dark:border-[#38383A] bg-white dark:bg-[#1C1C1E] p-3 gap-2">
+                    <View class="rounded-lg border border-[#E5E2DA] dark:border-[#38383A] bg-[#FFFFFF] dark:bg-[#141416] px-2.5 py-1.5">
                       <Input
                         value={quoteInput()}
                         multiline
@@ -2078,15 +2078,15 @@ export function ArticleReader() {
                         placeholder="粘贴你划选的金句或关键段落…"
                         onChange={(e) => quoteInput.set(e.value)}
                         style={{ height: 68 }}
-                        class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]"
+                        class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]"
                       />
                     </View>
-                    <View class="rounded-lg border border-[#E5E2DA] dark:border-[#2E2C28] bg-[#FFFFFF] dark:bg-[#151412] px-2.5 py-1.5">
+                    <View class="rounded-lg border border-[#E5E2DA] dark:border-[#38383A] bg-[#FFFFFF] dark:bg-[#141416] px-2.5 py-1.5">
                       <Input
                         value={noteInput()}
                         placeholder="写一句思考批注（可选）…"
                         onChange={(e) => noteInput.set(e.value)}
-                        class="text-[12px] text-[#1C1B18] dark:text-[#F0EDE6]"
+                        class="text-[12px] text-[#1C1C1E] dark:text-[#F0EDE6]"
                       />
                     </View>
                     <View class="flex-row justify-end gap-2">
@@ -2095,14 +2095,14 @@ export function ArticleReader() {
                         role="button"
                         class="rounded-md px-2.5 py-1"
                       >
-                        <Text class="text-[11px] text-[#8A867E]">取消</Text>
+                        <Text class="text-[11px] text-[#8E8E93]">取消</Text>
                       </View>
                       <View
                         onPress={() => void handleSaveArticleHighlight()}
                         role="button"
-                        class="rounded-md bg-[#181715] dark:bg-[#F5F4F2] px-3 py-1"
+                        class="rounded-md bg-[#161618] dark:bg-[#F2F2F7] px-3 py-1"
                       >
-                        <Text class="text-[11px] font-medium text-[#FFFFFF] dark:text-[#1C1B18]">
+                        <Text class="text-[11px] font-medium text-[#FFFFFF] dark:text-[#1C1C1E]">
                           存入笔记库
                         </Text>
                       </View>

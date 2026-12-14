@@ -106,7 +106,7 @@ export function WeReadDetails(p: {
                   style={{
                     width: `${book().finishReading ? 100 : Math.max(0, Math.min(100, book().readingProgress))}%`,
                   }}
-                  class="h-1 rounded-full bg-[#E96F1A]"
+                  class="h-1 rounded-full bg-[#007AFF]"
                 />
               </View>
               <If when={book().readUpdateTime > 0}>

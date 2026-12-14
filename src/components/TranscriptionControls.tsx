@@ -88,7 +88,7 @@ export function TranscriptionProgress(p:{task:()=>TaskStatus}){
     }catch(e){notify(String(e),"error");}
     finally{pending.set(false);}
   }
-  return <View class="px-3 py-2 gap-2 rounded-lg bg-[#FAF8F4] dark:bg-[#24221E]">
+  return <View class="px-3 py-2 gap-2 rounded-lg bg-[#F5F5F7] dark:bg-[#24221E]">
     <View class="flex-row items-center gap-1.5">
       <Text class={"flex-1 min-w-0 line-clamp-1 "+hint}>{p.task().message}</Text>
       <Text class={hint}>{pct()+"%"}</Text>
@@ -101,7 +101,7 @@ export function TranscriptionProgress(p:{task:()=>TaskStatus}){
       </If>
     </View>
     <View class="h-1 rounded-full bg-black/[0.07] dark:bg-white/[0.1] overflow-hidden">
-      <View class="h-full rounded-full bg-[#E96F1A]" style={{width:`${pct()}%`}}/>
+      <View class="h-full rounded-full bg-[#007AFF]" style={{width:`${pct()}%`}}/>
     </View>
   </View>;
 }

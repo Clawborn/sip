@@ -13,7 +13,7 @@ import { SipButton } from "./SipButton";
 
 const text="text-[13px] text-[#28251F] dark:text-[#F3F1EB]";
 const hint="text-[12px] leading-[19px] text-[#746F67] dark:text-[#B7B2AB]";
-const field="h-8 px-3 rounded-lg bg-[#F4F3F0] dark:bg-[#2B2925] text-[12px] text-[#25231F] dark:text-white";
+const field="h-8 px-3 rounded-lg bg-[#F4F3F0] dark:bg-[#2B2925] text-[12px] text-[#2C2C2E] dark:text-white";
 export const syncingWeRead = signal(false);
 const changing = signal(false);
 

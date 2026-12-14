@@ -5,12 +5,12 @@
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 
-// 小号链接加深，亮橙仅用于圆点、进度和描边。
+// Apple Native Minimalist accent (macOS system blue, restrained in light/dark)
 export const SIP_ACCENT = {
-  mark: "#E96F1A",
-  text: "text-[#AF490C] dark:text-[#FFA45C]",
-  icon: "text-[#D85D0B] dark:text-[#FFA45C]",
-  link: (scheme: "light" | "dark") => scheme === "dark" ? "#FFA45C" : "#AF490C",
+  mark: "#007AFF",
+  text: "text-[#0066CC] dark:text-[#409CFF]",
+  icon: "text-[#007AFF] dark:text-[#0A84FF]",
+  link: (scheme: "light" | "dark") => scheme === "dark" ? "#409CFF" : "#0066CC",
 } as const;
 
 export const SIP_LAYOUT = {

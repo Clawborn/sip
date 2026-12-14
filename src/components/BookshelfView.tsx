@@ -84,7 +84,7 @@ export function BookshelfView() {
             <SipButton testID="shelf-discovery-back" icon={ArrowLeft} label="返回书架"
               size="sm" variant="ghost" onPress={() => discovering.set(false)} />
             <View class="h-4 w-px bg-black/[0.10] dark:bg-white/[0.12]" />
-            <Text class="text-[14.5px] font-semibold text-[#181715] dark:text-[#F5F4F0]">发现好书</Text>
+            <Text class="text-[14.5px] font-semibold text-[#161618] dark:text-[#F2F2F7]">发现好书</Text>
           </View>
           <Scroll testID="shelf-discovery-scroll" class="flex-1" contentClass="px-6 pt-5 pb-16 items-center">
             <View class="w-full" style={{ maxWidth: 1060 }}>
@@ -293,7 +293,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
                 <Text
                   class={
                     shelfTab() === "local"
-                      ? "text-[11.5px] font-medium text-[#181715] dark:text-[#F5F4F0]"
+                      ? "text-[11.5px] font-medium text-[#161618] dark:text-[#F2F2F7]"
                       : "text-[11.5px] text-[#75716B] dark:text-[#96928B]"
                   }
                 >
@@ -314,7 +314,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
                 <Text
                   class={
                     shelfTab() === "weread"
-                      ? "text-[11.5px] font-medium text-[#181715] dark:text-[#F5F4F0]"
+                      ? "text-[11.5px] font-medium text-[#161618] dark:text-[#F2F2F7]"
                       : "text-[11.5px] text-[#75716B] dark:text-[#96928B]"
                   }
                 >
@@ -348,7 +348,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
                   autoFocus
                   onChange={(e) => { const v = e.value; query.set(v) }}
                   placeholder={shelfTab()==="local"?"搜书名、作者或格式…":"搜书名、作者或分类…"}
-                  class="h-7 rounded-lg bg-[#F5F4F1] dark:bg-[#1B1A18] border border-[#E6E4DF] dark:border-[#2E2C28] px-2.5 text-[12px] text-[#181715] dark:text-[#F5F4F0]"
+                  class="h-7 rounded-lg bg-[#F5F4F1] dark:bg-[#1B1A18] border border-[#E6E4DF] dark:border-[#38383A] px-2.5 text-[12px] text-[#161618] dark:text-[#F2F2F7]"
                 />
               </View>
               <View
@@ -398,7 +398,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
               class={
                 importMenuOpen()
                   ? "ml-1 items-center justify-center rounded-md bg-[#EAE7DF] dark:bg-[#262522]"
-                  : "ml-1 items-center justify-center rounded-md border border-[#E6E4DF] dark:border-[#2E2C28] hover:bg-[#F4F3F0] dark:hover:bg-[#1E1D1B] active:opacity-75"
+                  : "ml-1 items-center justify-center rounded-md border border-[#E6E4DF] dark:border-[#38383A] hover:bg-[#F4F3F0] dark:hover:bg-[#1E1D1B] active:opacity-75"
               }
             >
               <Ico icon={ChevronDown} size={13} class="text-[#55524C] dark:text-[#B5B1AA]" />
@@ -411,7 +411,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
       <If when={importMenuOpen()}>
         <Popup anchor={importMenuOpenAnchor} close={()=>importMenuOpen.set(false)}>
           <View
-            class="rounded-xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1B18] p-1.5 gap-0.5 shadow-xl"
+            class="rounded-xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] p-1.5 gap-0.5 shadow-xl"
             style={{ width: 264 }}
           >
             <View
@@ -426,7 +426,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
             >
               <Ico icon={FolderOpen} size={14} class="text-[#6B6761] dark:text-[#9E9A93]" />
               <View class="flex-1 gap-1">
-                <Text class="text-[12px] text-[#181715] dark:text-[#F5F4F0]">从文件夹批量导入本地书架…</Text>
+                <Text class="text-[12px] text-[#161618] dark:text-[#F2F2F7]">从文件夹批量导入本地书架…</Text>
                 <Text class="text-[11px] leading-[16px] text-[#75716B] dark:text-[#ABA69E]">
                   按书名匹配微信读书划线，不上传文件。
                 </Text>
@@ -442,7 +442,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
               class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 hover:bg-black/[0.045] dark:hover:bg-white/[0.07] active:opacity-75"
             >
               <Ico icon={FolderOpen} size={13.5} class="text-[#6B6761] dark:text-[#9E9A93]" />
-              <Text class="text-[12px] text-[#181715] dark:text-[#F5F4F0]">粘贴本地路径 / 仅引用</Text>
+              <Text class="text-[12px] text-[#161618] dark:text-[#F2F2F7]">粘贴本地路径 / 仅引用</Text>
             </View>
             <View
               onPress={() => {
@@ -454,7 +454,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
               class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 hover:bg-black/[0.045] dark:hover:bg-white/[0.07] active:opacity-75"
             >
               <Ico icon={BookMarked} size={13.5} class="text-[#6B6761] dark:text-[#9E9A93]" />
-              <Text class="text-[12px] text-[#181715] dark:text-[#F5F4F0]">从 Calibre 书库导入…</Text>
+              <Text class="text-[12px] text-[#161618] dark:text-[#F2F2F7]">从 Calibre 书库导入…</Text>
             </View>
             <View
               onPress={async () => {
@@ -480,7 +480,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
               class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 hover:bg-black/[0.045] dark:hover:bg-white/[0.07] active:opacity-75"
             >
               <Ico icon={FolderSync} size={13.5} class="text-[#6B6761] dark:text-[#9E9A93]" />
-              <Text class="text-[12px] text-[#181715] dark:text-[#F5F4F0]">检查自动导入文件夹</Text>
+              <Text class="text-[12px] text-[#161618] dark:text-[#F2F2F7]">检查自动导入文件夹</Text>
             </View>
             <View
               onPress={() => {
@@ -492,7 +492,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
               class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 hover:bg-black/[0.045] dark:hover:bg-white/[0.07] active:opacity-75"
             >
               <Ico icon={ArrowLeftRight} size={13.5} class="text-[#6B6761] dark:text-[#9E9A93]" />
-              <Text class="text-[12px] text-[#181715] dark:text-[#F5F4F0]">Kindle / KOReader 双向同步…</Text>
+              <Text class="text-[12px] text-[#161618] dark:text-[#F2F2F7]">Kindle / KOReader 双向同步…</Text>
             </View>
             <View
               testID="shelf-discover-menu"
@@ -502,7 +502,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
               class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 hover:bg-black/[0.045] dark:hover:bg-white/[0.07] active:opacity-75"
             >
               <Ico icon={Compass} size={13.5} class="text-[#6B6761] dark:text-[#9E9A93]" />
-              <Text class="text-[12px] text-[#181715] dark:text-[#F5F4F0]">发现免费经典图书</Text>
+              <Text class="text-[12px] text-[#161618] dark:text-[#F2F2F7]">发现免费经典图书</Text>
             </View>
             <View
               onPress={() => {
@@ -514,7 +514,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
               class="flex-row items-center gap-2 rounded-lg px-2.5 py-2 hover:bg-black/[0.045] dark:hover:bg-white/[0.07] active:opacity-75"
             >
               <Ico icon={BookMarked} size={13.5} class={SIP_ACCENT.icon} />
-              <Text class="text-[12px] text-[#181715] dark:text-[#F5F4F0]">微信读书书架与同步…</Text>
+              <Text class="text-[12px] text-[#161618] dark:text-[#F2F2F7]">微信读书书架与同步…</Text>
             </View>
           </View>
         </Popup>
@@ -522,14 +522,14 @@ function ShelfContent(props: { onDiscover: () => void }) {
 
       {/* Optional Path / Link-Mode Import Strip */}
       <If when={pathImportOpen()}>
-        <View class="px-6 py-3 bg-[#FAF8F4] dark:bg-[#161513] border-b border-[#EFECE7] dark:border-[#242220] flex-row items-center gap-3">
+        <View class="px-6 py-3 bg-[#F5F5F7] dark:bg-[#161513] border-b border-[#EFECE7] dark:border-[#242220] flex-row items-center gap-3">
           <View class="flex-1">
             <Input
               value={localPathInput()}
               onChange={(e) => { const v = e.value; localPathInput.set(v) }}
               onSubmit={() => void handleImportLocalPath()}
               placeholder="粘贴本地 EPUB / PDF / MOBI / AZW3 / FB2 / CBZ / MD / TXT / HTML 文件路径…"
-              class="h-8 rounded-lg bg-white dark:bg-[#1D1C1A] border border-[#E4E0D8] dark:border-[#302E2A] px-3 text-[12.5px] text-[#181715] dark:text-[#F5F4F0]"
+              class="h-8 rounded-lg bg-white dark:bg-[#1D1C1A] border border-[#E4E0D8] dark:border-[#302E2A] px-3 text-[12.5px] text-[#161618] dark:text-[#F2F2F7]"
             />
           </View>
           <View
@@ -545,7 +545,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
             <View
               class={
                 bookAppearance().importMode === "link"
-                  ? "w-3.5 h-3.5 rounded bg-[#E96F1A] items-center justify-center"
+                  ? "w-3.5 h-3.5 rounded bg-[#007AFF] items-center justify-center"
                   : "w-3.5 h-3.5 rounded border border-[#B5B1AA]"
               }
             >
@@ -598,12 +598,12 @@ function ShelfContent(props: { onDiscover: () => void }) {
       {/* Active Finder Drag Overlay (Zero Layout Shift) */}
       <If when={dragOver()}>
         <View
-          class="absolute inset-4 rounded-2xl border-2 border-[#E96F1A] dark:border-[#FFA45C] bg-[#FAF8F4]/95 dark:bg-[#181715]/95 items-center justify-center gap-3 z-40"
+          class="absolute inset-4 rounded-2xl border-2 border-[#007AFF] dark:border-[#409CFF] bg-[#F5F5F7]/95 dark:bg-[#161618]/95 items-center justify-center gap-3 z-40"
         >
           <View class="w-12 h-12 rounded-2xl bg-[#FFF3E6] dark:bg-[#322315] items-center justify-center">
             <Ico icon={Upload} size={22} class={SIP_ACCENT.icon} />
           </View>
-          <Text class="text-[16px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+          <Text class="text-[16px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
             松开即可导入到 Sip 本地书架
           </Text>
           <Text class="text-[12.5px] text-[#75716B] dark:text-[#96928B]">
@@ -620,9 +620,9 @@ function ShelfContent(props: { onDiscover: () => void }) {
         >
           <View
             onPress={() => {}}
-            class="w-full max-w-[420px] rounded-2xl border border-[#E6E4DF] dark:border-[#2E2C28] bg-white dark:bg-[#191817] p-5 gap-3.5 shadow-2xl"
+            class="w-full max-w-[420px] rounded-2xl border border-[#E6E4DF] dark:border-[#38383A] bg-white dark:bg-[#191817] p-5 gap-3.5 shadow-2xl"
           >
-            <Text class="text-[15px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+            <Text class="text-[15px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
               编辑书目信息
             </Text>
             <View class="gap-1.5">
@@ -630,7 +630,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
               <Input
                 value={editTitle()}
                 onChange={(e) => { const v = e.value; editTitle.set(v) }}
-                class="h-9 rounded-lg border border-[#E4E0D8] dark:border-[#302E2A] bg-[#FAF9F7] dark:bg-[#141312] px-3 text-[13px] text-[#181715] dark:text-[#F5F4F0]"
+                class="h-9 rounded-lg border border-[#E4E0D8] dark:border-[#302E2A] bg-[#F5F5F7] dark:bg-[#141312] px-3 text-[13px] text-[#161618] dark:text-[#F2F2F7]"
               />
             </View>
             <View class="gap-1.5">
@@ -638,7 +638,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
               <Input
                 value={editAuthor()}
                 onChange={(e) => { const v = e.value; editAuthor.set(v) }}
-                class="h-9 rounded-lg border border-[#E4E0D8] dark:border-[#302E2A] bg-[#FAF9F7] dark:bg-[#141312] px-3 text-[13px] text-[#181715] dark:text-[#F5F4F0]"
+                class="h-9 rounded-lg border border-[#E4E0D8] dark:border-[#302E2A] bg-[#F5F5F7] dark:bg-[#141312] px-3 text-[13px] text-[#161618] dark:text-[#F2F2F7]"
               />
             </View>
             <View class="flex-row justify-end gap-2 mt-1">
@@ -670,9 +670,9 @@ function ShelfContent(props: { onDiscover: () => void }) {
         >
           <View
             onPress={() => {}}
-            class="w-full max-w-[420px] rounded-2xl border border-[#E6E4DF] dark:border-[#2E2C28] bg-white dark:bg-[#191817] p-5 gap-3.5 shadow-2xl"
+            class="w-full max-w-[420px] rounded-2xl border border-[#E6E4DF] dark:border-[#38383A] bg-white dark:bg-[#191817] p-5 gap-3.5 shadow-2xl"
           >
-            <Text class="text-[15px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+            <Text class="text-[15px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
               从书架移除《{confirmDeleteBook()?.title}》？
             </Text>
             <Text class="text-[12.5px] leading-[19px] text-[#75716B] dark:text-[#96928B]">
@@ -688,7 +688,7 @@ function ShelfContent(props: { onDiscover: () => void }) {
                 <View
                   class={
                     deleteFileToo()
-                      ? "w-4 h-4 rounded bg-[#E96F1A] items-center justify-center"
+                      ? "w-4 h-4 rounded bg-[#007AFF] items-center justify-center"
                       : "w-4 h-4 rounded border border-[#B5B1AA]"
                   }
                 >

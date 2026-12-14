@@ -100,7 +100,7 @@ async function save() {
   }
 }
 
-const title = "text-[14px] font-semibold text-[#181715] dark:text-[#F5F4F0]";
+const title = "text-[14px] font-semibold text-[#161618] dark:text-[#F2F2F7]";
 const hint = "text-[12px] leading-[19px] text-[#706B65] dark:text-[#ADA9A2]";
 const row = "flex-row items-center gap-3 py-2.5 border-t border-black/[0.06] dark:border-white/[0.08]";
 
@@ -111,7 +111,7 @@ export function LocalFolderDialog() {
         backdropStyle={{backgroundColor:"rgba(18,17,15,0.32)"}} class="flex-1 items-center justify-center">
         <View testID="folder-dialog" style={{width:500,maxWidth:"92%",maxHeight:"90%"}}
           class="bg-white dark:bg-[#1D1B19] rounded-2xl shadow-2xl overflow-hidden p-5 gap-4">
-          <Text class="text-[16px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+          <Text class="text-[16px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
             {removing() ? `取消订阅「${name()}」？` : editing() ? "编辑本地文件夹" : "添加本地文件夹"}
           </Text>
           <If when={removing()}>
@@ -145,7 +145,7 @@ export function LocalFolderDialog() {
             <View class="gap-1.5">
               <Text class={hint}>在 Sip 中显示为</Text>
               <Input testID="folder-name" value={name()} placeholder="文件夹名称" onChange={e=>name.set(e.value)}
-                class="rounded-lg px-3 py-2 border border-black/[0.15] dark:border-white/[0.16] text-[13px] text-[#181715] dark:text-white"/>
+                class="rounded-lg px-3 py-2 border border-black/[0.15] dark:border-white/[0.16] text-[13px] text-[#161618] dark:text-white"/>
               <Text class={hint}>{path()}</Text>
             </View>
             <If when={!editing()}>

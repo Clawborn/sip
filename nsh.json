@@ -1,11 +1,11 @@
 {
-  "name": "Sip",
-  "id": "ai.qiaomu.sip",
+  "name": "Sip Studio",
+  "id": "com.rain.sip-studio",
   "icon": "assets/app-icon.png",
-  "version": "0.2.0",
-  "build": 7,
+  "version": "0.2.0-custom.1",
+  "build": 100,
   "window": {
-    "title": "Sip · 细品",
+    "title": "Sip Studio",
     "defaultSize": {
       "width": 1380,
       "height": 860
@@ -17,15 +17,6 @@
     "titleBar": {
       "style": "hidden",
       "height": 36
-    }
-  },
-  "updater": {
-    "github": "joeseesun/sip",
-    "publicKey": "fYkd6jSYWSSATKf9swnoylGkVEO5biDGcZ4E6SjXcR0=",
-    "packages": {
-      "roots": [
-        "1RGc1XfL+tH1GG5Wqf03uKZMzCtGL5Z7Dh23WtpbfRo="
-      ]
     }
   },
   "dependencies": {

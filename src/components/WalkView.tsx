@@ -32,7 +32,7 @@ const hints = {
   word: "阅读或听播客时，查词后就能加入生词本。",
 };
 const modes: Filter[] = ["all", ...kinds];
-const accent = "text-[14px] font-medium text-[#AF490C] dark:text-[#FFA45C]";
+const accent = "text-[14px] font-medium text-[#0066CC] dark:text-[#409CFF]";
 const heading = "text-[27px] leading-[40px] font-semibold text-[#211F1C] dark:text-[#F6F5F0]";
 const body = "text-[18px] leading-[32px] text-[#47443E] dark:text-[#D6D2CB]";
 const source = "text-[14px] leading-[22px] text-[#77716B] dark:text-[#ABA69F]";

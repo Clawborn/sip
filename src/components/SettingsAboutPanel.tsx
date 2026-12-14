@@ -107,9 +107,9 @@ function ReadingCache(){
         disabled={()=>!!busy()||!bytes()} onPress={()=>refresh(kind)}/>
     </View>
   }
-  return <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#262420] bg-white dark:bg-[#1A1917] p-5 gap-3">
+  return <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1917] p-5 gap-3">
     <View class="flex-row items-center justify-between">
-      <Text class="text-[14px] font-semibold text-[#1C1B18] dark:text-[#F5F2EB]">本地缓存</Text>
+      <Text class="text-[14px] font-semibold text-[#1C1C1E] dark:text-[#F5F5F7]">本地缓存</Text>
       <SipButton label="刷新" size="xs" variant="ghost" icon={RefreshCw} disabled={()=>!!busy()} onPress={()=>refresh()}/>
     </View>
     {row("images","图片","频道头像、书籍封面和文章配图，按来源更新。")}
@@ -199,40 +199,40 @@ export function SettingsGeneralSection() {
   return (
     <View class="gap-5">
       {/* Proxy & RSS Origin */}
-      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#262420] bg-white dark:bg-[#1A1917] p-5 gap-4">
+      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1917] p-5 gap-4">
         <View class="flex-row items-center gap-2">
           <Ico icon={Globe} size={15} class={SIP_ACCENT.icon} />
-          <Text class="text-[14px] font-semibold text-[#1C1B18] dark:text-[#F5F2EB]">
+          <Text class="text-[14px] font-semibold text-[#1C1C1E] dark:text-[#F5F5F7]">
             网络与导出
           </Text>
         </View>
         <View class="gap-1.5">
-          <Text class="text-[11.5px] font-medium text-[#6E6B65] dark:text-[#9C978E]">
+          <Text class="text-[11.5px] font-medium text-[#6E6E73] dark:text-[#9C978E]">
             代理（留空跟随系统）
           </Text>
-          <View class="rounded-xl border border-[#DDD9D0] dark:border-[#33312C] bg-[#FAF9F7] dark:bg-[#141311] px-3 py-2">
+          <View class="rounded-xl border border-[#DDD9D0] dark:border-[#3A3A3C] bg-[#F5F5F7] dark:bg-[#141311] px-3 py-2">
             <Input
               value={proxyInput()}
               placeholder="例如 http://127.0.0.1:7890"
               onChange={(e) => proxyInput.set(e.value)}
-              class="text-[13px] text-[#1C1B18] dark:text-[#F5F2EB]"
+              class="text-[13px] text-[#1C1C1E] dark:text-[#F5F5F7]"
             />
           </View>
         </View>
         <View class="gap-1.5">
-          <Text class="text-[11.5px] font-medium text-[#6E6B65] dark:text-[#9C978E]">乔木 RSS 服务地址</Text>
-          <View class="rounded-xl border border-[#DDD9D0] dark:border-[#33312C] bg-[#FAF9F7] dark:bg-[#141311] px-3 py-2">
+          <Text class="text-[11.5px] font-medium text-[#6E6E73] dark:text-[#9C978E]">乔木 RSS 服务地址</Text>
+          <View class="rounded-xl border border-[#DDD9D0] dark:border-[#3A3A3C] bg-[#F5F5F7] dark:bg-[#141311] px-3 py-2">
             <Input
               value={rssOriginInput()}
               placeholder="https://rss.qiaomu.ai"
               onChange={(e) => rssOriginInput.set(e.value)}
-              class="text-[13px] text-[#1C1B18] dark:text-[#F5F2EB]"
+              class="text-[13px] text-[#1C1C1E] dark:text-[#F5F5F7]"
             />
           </View>
         </View>
         <View class="gap-1.5">
           <View class="flex-row items-center justify-between">
-            <Text class="text-[11.5px] font-medium text-[#6E6B65] dark:text-[#9C978E]">
+            <Text class="text-[11.5px] font-medium text-[#6E6E73] dark:text-[#9C978E]">
               卡片导出目录
             </Text>
             <View
@@ -241,19 +241,19 @@ export function SettingsGeneralSection() {
               }
               role="button"
               style={{ cursor: "pointer" }}
-              class="rounded-md px-2 py-0.5 hover:bg-[#F2F1ED] dark:hover:bg-[#252420]"
+              class="rounded-md px-2 py-0.5 hover:bg-[#EFEFF4] dark:hover:bg-[#2C2C2E]"
             >
-              <Text class="text-[11px] font-medium text-[#AF490C] dark:text-[#FFA45C]">
+              <Text class="text-[11px] font-medium text-[#0066CC] dark:text-[#409CFF]">
                 在访达中打开
               </Text>
             </View>
           </View>
-          <View class="rounded-xl border border-[#DDD9D0] dark:border-[#33312C] bg-[#FAF9F7] dark:bg-[#141311] px-3 py-2">
+          <View class="rounded-xl border border-[#DDD9D0] dark:border-[#3A3A3C] bg-[#F5F5F7] dark:bg-[#141311] px-3 py-2">
             <Input
               value={cardDirInput()}
               placeholder="~/Downloads/Sip卡片"
               onChange={(e) => cardDirInput.set(e.value)}
-              class="text-[13px] text-[#1C1B18] dark:text-[#F5F2EB]"
+              class="text-[13px] text-[#1C1C1E] dark:text-[#F5F5F7]"
             />
           </View>
         </View>
@@ -266,9 +266,9 @@ export function SettingsGeneralSection() {
           <ArtToggle id="settings-logo" label="默认显示 Sip 标志" value={logo} change={v=>logo.set(v)}/>
           <ArtToggle id="settings-auto" label="关闭预览时自动保存最后一张" value={auto} change={v=>auto.set(v)}/>
           <Text class="text-[12px] text-[#534F48] dark:text-[#D7D3CA]">海报保存目录 · 留空使用下载目录</Text>
-          <View class="rounded-xl border border-[#DDD9D0] dark:border-[#33312C] px-3 py-2">
+          <View class="rounded-xl border border-[#DDD9D0] dark:border-[#3A3A3C] px-3 py-2">
             <Input value={folder()} placeholder="~/Downloads" onChange={e=>folder.set(e.value)}
-              class="text-[13px] text-[#1C1B18] dark:text-[#F5F2EB]" />
+              class="text-[13px] text-[#1C1C1E] dark:text-[#F5F5F7]" />
           </View>
         </View>
         <View class="flex-row items-center justify-between">
@@ -294,7 +294,7 @@ export function SettingsGeneralSection() {
         </View>
 
         <If when={netResults().length > 0}>
-          <View class="rounded-xl border border-[#ECEAE3] dark:border-[#262420] bg-[#FAF9F7] dark:bg-[#141311] p-3.5 gap-2">
+          <View class="rounded-xl border border-[#E5E5EA] dark:border-[#2C2C2E] bg-[#F5F5F7] dark:bg-[#141311] p-3.5 gap-2">
             <Each of={netResults()}>
               {(c) => (
                 <View class="flex-row items-center justify-between gap-2">
@@ -306,7 +306,7 @@ export function SettingsGeneralSection() {
                           : "w-2 h-2 rounded-full bg-red-500"
                       }
                     />
-                    <Text class="text-[12px] text-[#1C1B18] dark:text-[#F5F2EB]">
+                    <Text class="text-[12px] text-[#1C1C1E] dark:text-[#F5F5F7]">
                       {labelForCheck(c().id)}
                     </Text>
                   </View>
@@ -321,10 +321,10 @@ export function SettingsGeneralSection() {
       </View>
 
       {/* Keyboard Shortcuts Reference (compact 2-column grid) */}
-      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#262420] bg-white dark:bg-[#1A1917] p-5 gap-3">
+      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1917] p-5 gap-3">
         <View class="flex-row items-center gap-2">
           <Ico icon={Keyboard} size={14} class={SIP_ACCENT.icon} />
-          <Text class="text-[14px] font-semibold text-[#181715] dark:text-[#F5F2EB]">
+          <Text class="text-[14px] font-semibold text-[#161618] dark:text-[#F5F5F7]">
             快捷键
           </Text>
         </View>
@@ -332,12 +332,12 @@ export function SettingsGeneralSection() {
           <Each of={[...SHORTCUTS]}>
             {(row) => (
               <View
-                class="flex-row items-center justify-between py-1.5 border-b border-[#F2EFE8] dark:border-[#22201C]"
+                class="flex-row items-center justify-between py-1.5 border-b border-[#EFEFF4] dark:border-[#22201C]"
                 style={{ width: "47%" }}
               >
-                <Text class="text-[12px] text-[#4A4741] dark:text-[#C5C0B6]">{row()[1]}</Text>
-                <View class="rounded-md bg-[#F2EFE8] dark:bg-[#25231F] px-2 py-0.5">
-                  <Text class="text-[11px] font-mono text-[#1C1B18] dark:text-[#F5F2EB]">
+                <Text class="text-[12px] text-[#3A3A3C] dark:text-[#D1D1D6]">{row()[1]}</Text>
+                <View class="rounded-md bg-[#EFEFF4] dark:bg-[#2C2C2E] px-2 py-0.5">
+                  <Text class="text-[11px] font-mono text-[#1C1C1E] dark:text-[#F5F5F7]">
                     {row()[0]}
                   </Text>
                 </View>
@@ -348,10 +348,10 @@ export function SettingsGeneralSection() {
       </View>
 
       <ReadingCache/>
-      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#262420] bg-white dark:bg-[#1A1917] p-5 gap-2.5">
+      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1917] p-5 gap-2.5">
         <View class="flex-row items-center gap-2">
           <Ico icon={FolderOpen} size={15} class={SIP_ACCENT.icon} />
-          <Text class="text-[14px] font-semibold text-[#1C1B18] dark:text-[#F5F2EB]">
+          <Text class="text-[14px] font-semibold text-[#1C1C1E] dark:text-[#F5F5F7]">
             本机数据存储位置
           </Text>
         </View>
@@ -486,22 +486,22 @@ export function SettingsAboutSection() {
   return (
     <View class="gap-5">
       {/* Brand + Incremental Auto-Updater Hero Card */}
-      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#262420] bg-white dark:bg-[#1A1917] p-6 gap-4">
+      <View class="rounded-2xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1917] p-6 gap-4">
         <View class="flex-row items-center gap-4">
           <SipBrewLogo size={54} />
           <View class="flex-1 gap-1">
             <View class="flex-row items-center gap-2">
-              <Text class="text-[20px] font-semibold text-[#1C1B18] dark:text-[#F5F2EB]">
+              <Text class="text-[20px] font-semibold text-[#1C1C1E] dark:text-[#F5F5F7]">
                 Sip · 细品
               </Text>
-              <View class="rounded-full bg-[#F5F4F2] dark:bg-[#2A221A] px-2.5 py-0.5">
-                <Text class="text-[11px] font-mono text-[#AF490C] dark:text-[#FFA45C]">
+              <View class="rounded-full bg-[#F2F2F7] dark:bg-[#1C2A3A] px-2.5 py-0.5">
+                <Text class="text-[11px] font-mono text-[#0066CC] dark:text-[#409CFF]">
                   v{pkg?.version || shell.version || "0.2.0"}
                   {pkg ? ` · 增量包 #${pkg.build}` : ` · NSH ${shell.nshVersion}`}
                 </Text>
               </View>
             </View>
-            <Text class="text-[12.5px] text-[#6E6B65] dark:text-[#9C978E]">
+            <Text class="text-[12.5px] text-[#6E6E73] dark:text-[#9C978E]">
               RSS 精读、视频播客、电子书与 AI 伴读合一。
             </Text>
           </View>
@@ -555,7 +555,7 @@ export function SettingsAboutSection() {
         <If when={updateState().kind === "pkg" || updateState().kind === "app"}>
           <View class="rounded-xl bg-[#FAF6F0] dark:bg-[#221D18] border border-[#E5D6C0] dark:border-[#3D3124] px-4 py-3 flex-row items-center justify-between gap-3">
             <View class="flex-1 gap-0.5">
-              <Text class="text-[13px] font-semibold text-[#1C1B18] dark:text-[#F5F2EB]">
+              <Text class="text-[13px] font-semibold text-[#1C1C1E] dark:text-[#F5F5F7]">
                 发现新版本 v{(updateState() as { version: string }).version}
                 {updateState().kind === "pkg" ? "（轻量增量热更新）" : ""}
               </Text>
@@ -589,16 +589,16 @@ export function SettingsAboutSection() {
 
         {/* Collapsible Changelog */}
         <If when={changelogOpen()}>
-          <View class="rounded-xl bg-[#FAF9F7] dark:bg-[#141311] border border-[#ECEAE3] dark:border-[#262420] p-4 gap-2.5">
+          <View class="rounded-xl bg-[#F5F5F7] dark:bg-[#141311] border border-[#E5E5EA] dark:border-[#2C2C2E] p-4 gap-2.5">
             <Each of={CHANGELOG_ITEMS}>
               {(item) => (
                 <View class="gap-1.5">
-                  <Text class="text-[12px] font-semibold text-[#1C1B18] dark:text-[#F5F2EB]">
+                  <Text class="text-[12px] font-semibold text-[#1C1C1E] dark:text-[#F5F5F7]">
                     {item().ver} · {item().date}
                   </Text>
                   <Each of={item().notes}>
                     {(n) => (
-                      <Text class="text-[12px] text-[#5C5952] dark:text-[#B5B0A6]">• {n()}</Text>
+                      <Text class="text-[12px] text-[#6E6E73] dark:text-[#AEAEB2]">• {n()}</Text>
                     )}
                   </Each>
                 </View>
@@ -610,35 +610,35 @@ export function SettingsAboutSection() {
 
       {/* SubCast-Style Dual QR Cards: WeChat Official Account + Buy Me a Coffee Reward */}
       <View class="flex-row gap-4">
-        <View class="flex-1 rounded-2xl border border-[#E7E5DF] dark:border-[#262420] bg-white dark:bg-[#1A1917] p-5 flex-row items-center gap-4">
-          <View class="rounded-xl overflow-hidden border border-[#ECEAE3] bg-white p-1.5">
+        <View class="flex-1 rounded-2xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1917] p-5 flex-row items-center gap-4">
+          <View class="rounded-xl overflow-hidden border border-[#E5E5EA] bg-white p-1.5">
             <Image src={wechatQr} style={{ width: 98, height: 98 }} class="object-cover rounded-lg" />
           </View>
           <View class="flex-1 gap-1.5">
             <View class="flex-row items-center gap-1.5">
               <Ico icon={MessageCircle} size={14} class="text-emerald-600" />
-              <Text class="text-[14px] font-semibold text-[#1C1B18] dark:text-[#F5F2EB]">
+              <Text class="text-[14px] font-semibold text-[#1C1C1E] dark:text-[#F5F5F7]">
                 关注公众号
               </Text>
             </View>
-            <Text class="text-[12px] text-[#6E6B65] dark:text-[#9C978E] leading-relaxed">
+            <Text class="text-[12px] text-[#6E6E73] dark:text-[#9C978E] leading-relaxed">
               搜索「向阳乔木推荐看」，获取 AI 工具实测与 Sip 更新。
             </Text>
           </View>
         </View>
 
-        <View class="flex-1 rounded-2xl border border-[#E7E5DF] dark:border-[#262420] bg-white dark:bg-[#1A1917] p-5 flex-row items-center gap-4">
-          <View class="rounded-xl overflow-hidden border border-[#ECEAE3] bg-white p-1.5">
+        <View class="flex-1 rounded-2xl border border-[#E7E5DF] dark:border-[#2C2C2E] bg-white dark:bg-[#1A1917] p-5 flex-row items-center gap-4">
+          <View class="rounded-xl overflow-hidden border border-[#E5E5EA] bg-white p-1.5">
             <Image src={rewardQr} style={{ width: 98, height: 98 }} class="object-cover rounded-lg" />
           </View>
           <View class="flex-1 gap-1.5">
             <View class="flex-row items-center gap-1.5">
               <Ico icon={Heart} size={14} class={SIP_ACCENT.icon} />
-              <Text class="text-[14px] font-semibold text-[#1C1B18] dark:text-[#F5F2EB]">
+              <Text class="text-[14px] font-semibold text-[#1C1C1E] dark:text-[#F5F5F7]">
                 请我喝杯咖啡
               </Text>
             </View>
-            <Text class="text-[12px] text-[#6E6B65] dark:text-[#9C978E] leading-relaxed">
+            <Text class="text-[12px] text-[#6E6E73] dark:text-[#9C978E] leading-relaxed">
               如果 Sip 帮到了你，欢迎扫码赞赏支持持续更新。
             </Text>
           </View>
@@ -651,14 +651,14 @@ export function SettingsAboutSection() {
           <Each of={[...AUTHOR_LINKS]}>
             {(lnk) => (
               <View onPress={() => void openUrl(lnk().url)} role="button">
-                <Text class="text-[12px] text-[#6E6B65] dark:text-[#9C978E] hover:text-[#AF490C] dark:text-[#FFA45C]">
+                <Text class="text-[12px] text-[#6E6E73] dark:text-[#9C978E] hover:text-[#0066CC] dark:text-[#409CFF]">
                   {lnk().label}
                 </Text>
               </View>
             )}
           </Each>
         </View>
-        <Text class="text-[11px] text-[#8A867E]">© 2026 向阳乔木 · Sip 细品</Text>
+        <Text class="text-[11px] text-[#8E8E93]">© 2026 向阳乔木 · Sip 细品</Text>
       </View>
     </View>
   );

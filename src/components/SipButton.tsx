@@ -43,19 +43,19 @@ function variantClasses(v: SipButtonVariant, inactive: boolean): {
   switch (v) {
     case "primary":
       return {
-        box: `border border-transparent bg-[#181715] dark:bg-[#F5F4F0] ${inactive ? "" : "hover:bg-[#2F2D2A] dark:hover:bg-[#E4E2DC]"} ${interactive}`,
-        text: "font-medium text-white dark:text-[#181715]",
-        ico: "text-white dark:text-[#181715]",
+        box: `border border-transparent bg-[#1D1D1F] dark:bg-[#F5F5F7] ${inactive ? "" : "hover:bg-[#333336] dark:hover:bg-[#E5E5EA]"} ${interactive}`,
+        text: "font-medium text-white dark:text-[#1D1D1F]",
+        ico: "text-white dark:text-[#1D1D1F]",
         spinnerColor: "#FFFFFF",
         spinnerTrack: "rgba(255,255,255,0.28)",
       };
     case "accent":
       return {
-        box: `border border-[#E96F1A]/28 bg-[#E96F1A]/10 dark:bg-[#FFA45C]/15 ${inactive ? "" : "hover:bg-[#E96F1A]/16"} ${interactive}`,
-        text: "font-medium text-[#AF490C] dark:text-[#FFA45C]",
+        box: `border border-[#007AFF]/20 bg-[#007AFF]/10 dark:bg-[#0A84FF]/15 ${inactive ? "" : "hover:bg-[#007AFF]/16"} ${interactive}`,
+        text: "font-medium text-[#0066CC] dark:text-[#409CFF]",
         ico: SIP_ACCENT.icon,
         spinnerColor: SIP_ACCENT.mark,
-        spinnerTrack: "rgba(233,111,26,0.2)",
+        spinnerTrack: "rgba(0,122,255,0.2)",
       };
     case "success":
       return {
@@ -67,20 +67,20 @@ function variantClasses(v: SipButtonVariant, inactive: boolean): {
       };
     case "ghost":
       return {
-        box: `border border-transparent ${inactive ? "" : "hover:bg-[#F2F1ED] dark:hover:bg-[#232220]"} ${interactive}`,
-        text: "font-medium text-[#4A4741] dark:text-[#C5C0B6]",
-        ico: "text-[#6B6761] dark:text-[#9C978E]",
-        spinnerColor: "#6B6761",
-        spinnerTrack: "rgba(107,103,97,0.2)",
+        box: `border border-transparent ${inactive ? "" : "hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"} ${interactive}`,
+        text: "font-medium text-[#424245] dark:text-[#D1D1D6]",
+        ico: "text-[#6E6E73] dark:text-[#98989D]",
+        spinnerColor: "#6E6E73",
+        spinnerTrack: "rgba(110,110,115,0.2)",
       };
     case "secondary":
     default:
       return {
-        box: `border border-[#DCD8CE] dark:border-[#33312C] bg-white dark:bg-[#1C1B18] ${inactive ? "" : "hover:bg-[#F5F4F0] dark:hover:bg-[#252420] hover:border-[#CBC6BA]"} ${interactive}`,
-        text: "font-medium text-[#3F3C37] dark:text-[#D5D1C9]",
-        ico: "text-[#5C5952] dark:text-[#B5B0A6]",
-        spinnerColor: "#5C5952",
-        spinnerTrack: "rgba(92,89,82,0.22)",
+        box: `border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#242426] ${inactive ? "" : "hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E]"} ${interactive}`,
+        text: "font-medium text-[#1D1D1F] dark:text-[#E5E5EA]",
+        ico: "text-[#6E6E73] dark:text-[#98989D]",
+        spinnerColor: "#6E6E73",
+        spinnerTrack: "rgba(110,110,115,0.22)",
       };
   }
 }

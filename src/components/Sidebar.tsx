@@ -274,7 +274,7 @@ export function Sidebar() {
           <Text
             class={
               props.active()
-                ? "line-clamp-1 text-[13px] leading-[20px] font-medium text-[#181715] dark:text-[#F5F4F0] flex-1 min-w-0"
+                ? "line-clamp-1 text-[13px] leading-[20px] font-medium text-[#161618] dark:text-[#F2F2F7] flex-1 min-w-0"
                 : "line-clamp-1 text-[13px] leading-[20px] font-medium text-[#55524C] dark:text-[#B5B1AA] flex-1 min-w-0"
             }
           >
@@ -286,14 +286,14 @@ export function Sidebar() {
             style={{ flexShrink: 0 }}
             class={
               props.accentBadge
-                ? "rounded-full bg-[#E96F1A]/10 dark:bg-[#FFA45C]/20 px-1.5 py-0.5"
+                ? "rounded-full bg-[#007AFF]/10 dark:bg-[#409CFF]/20 px-1.5 py-0.5"
                 : "px-0.5"
             }
           >
             <Text
               class={
                 props.accentBadge
-                  ? "text-[10px] font-semibold text-[#AF490C] dark:text-[#FFA45C]"
+                  ? "text-[10px] font-semibold text-[#0066CC] dark:text-[#409CFF]"
                   : "text-[11px] text-[#94908A] dark:text-[#78746E]"
               }
             >
@@ -319,7 +319,7 @@ export function Sidebar() {
         style={{ width: 36, height: 36, cursor: "pointer" }}
         class={
           props.active()
-            ? "rounded-xl bg-white dark:bg-[#232220] border border-[#E6E4DF] dark:border-[#302E2B] items-center justify-center shadow-sm"
+            ? "rounded-xl bg-white dark:bg-[#2C2C2E] border border-[#E6E4DF] dark:border-[#302E2B] items-center justify-center shadow-sm"
             : "rounded-xl border border-transparent hover:bg-[#EAE7E1] dark:hover:bg-[#1E1D1B] active:opacity-75 items-center justify-center"
         }
       >
@@ -438,7 +438,7 @@ export function Sidebar() {
             </View>
           </View>
 
-          <View class="w-full items-center py-2.5 border-t border-[#EAE8E3] dark:border-[#232220]">
+          <View class="w-full items-center py-2.5 border-t border-[#EAE8E3] dark:border-[#2C2C2E]">
             <RailIconBtn
               icon={Settings}
               active={() => activeChannel().mode === "settings"}
@@ -544,7 +544,7 @@ export function Sidebar() {
               }}
               class={
                 bookFileDragOver()
-                  ? "rounded-lg border border-[#E96F1A] bg-[#FFF3E6] dark:bg-[#322315]"
+                  ? "rounded-lg border border-[#007AFF] bg-[#FFF3E6] dark:bg-[#322315]"
                   : "rounded-lg border border-transparent"
               }
             >
@@ -625,7 +625,7 @@ export function Sidebar() {
           {/* 订阅 */}
           <View class="gap-0.5">
             <View class="flex-row items-center justify-between px-2.5 pb-1">
-              <Text class="text-[10px] font-semibold tracking-wider text-[#8A867E]">订阅</Text>
+              <Text class="text-[10px] font-semibold tracking-wider text-[#8E8E93]">订阅</Text>
               <View class="flex-row items-center gap-0.5">
                 <View
                   testID="sidebar-new-folder-btn"
@@ -633,7 +633,7 @@ export function Sidebar() {
                   onPress={() => groupDialogOpen.set(true)}
                   role="button"
                   style={{ cursor: "pointer" }}
-                  class="w-5 h-5 items-center justify-center rounded hover:bg-[#EAE7DF] dark:hover:bg-[#25231F]"
+                  class="w-5 h-5 items-center justify-center rounded hover:bg-[#EAE7DF] dark:hover:bg-[#2C2C2E]"
                 >
                   <Ico icon={FolderPlus} size={12} class="text-[#78746C] dark:text-[#9C978E]" />
                 </View>
@@ -642,7 +642,7 @@ export function Sidebar() {
                   onPress={() => openDiscoverPage()}
                   role="button"
                   style={{ cursor: "pointer" }}
-                  class="w-5 h-5 items-center justify-center rounded hover:bg-[#EAE7DF] dark:hover:bg-[#25231F]"
+                  class="w-5 h-5 items-center justify-center rounded hover:bg-[#EAE7DF] dark:hover:bg-[#2C2C2E]"
                 >
                   <Ico icon={Plus} size={12} class="text-[#78746C] dark:text-[#9C978E]" />
                 </View>
@@ -660,13 +660,13 @@ export function Sidebar() {
                 <Ico
                   icon={qiaomuTreeOpen() ? ChevronDown : ChevronRight}
                   size={12}
-                  class="text-[#8A867E]"
+                  class="text-[#8E8E93]"
                 />
-                <Text class="text-[13px] leading-[20px] text-[#4A4741] dark:text-[#B5B0A6]">
+                <Text class="text-[13px] leading-[20px] text-[#3A3A3C] dark:text-[#AEAEB2]">
                   乔木精选
                 </Text>
               </View>
-              <Text class="text-[11px] text-[#8A867E]">{qiaomuSources().length || ""}</Text>
+              <Text class="text-[11px] text-[#8E8E93]">{qiaomuSources().length || ""}</Text>
             </View>
             <If when={qiaomuTreeOpen()}>
               <View class="gap-0.5">
@@ -712,7 +712,7 @@ export function Sidebar() {
                               <Ico
                                 icon={isExpanded() ? ChevronDown : ChevronRight}
                                 size={11}
-                                class="text-[#8A867E]"
+                                class="text-[#8E8E93]"
                               />
                             </View>
                           </If>
@@ -759,13 +759,13 @@ export function Sidebar() {
                 <Ico
                   icon={personalTreeOpen() ? ChevronDown : ChevronRight}
                   size={12}
-                  class="text-[#8A867E]"
+                  class="text-[#8E8E93]"
                 />
-                <Text class="text-[13px] leading-[20px] text-[#4A4741] dark:text-[#B5B0A6]">
+                <Text class="text-[13px] leading-[20px] text-[#3A3A3C] dark:text-[#AEAEB2]">
                   我的 RSS
                 </Text>
               </View>
-              <Text class="text-[11px] text-[#8A867E]">{personalFeeds().length || ""}</Text>
+              <Text class="text-[11px] text-[#8E8E93]">{personalFeeds().length || ""}</Text>
             </View>
             <If when={personalTreeOpen()}>
               <View class="gap-0.5">
@@ -808,7 +808,7 @@ export function Sidebar() {
                               style={{ minHeight: 34, paddingLeft: 18, cursor: "pointer" }}
                               class={
                                 isFolderActive()
-                                    ? "flex-row items-center justify-between gap-1.5 rounded-lg bg-white dark:bg-[#232220] border border-[#E6E4DF] dark:border-[#302E2B] pr-2.5 py-1.5"
+                                    ? "flex-row items-center justify-between gap-1.5 rounded-lg bg-white dark:bg-[#2C2C2E] border border-[#E6E4DF] dark:border-[#302E2B] pr-2.5 py-1.5"
                                     : "flex-row items-center justify-between gap-1.5 rounded-lg border border-transparent pr-2.5 py-1.5 hover:bg-[#ECEAE5]/75 dark:hover:bg-[#1C1B19]"
                               }
                             >
@@ -822,7 +822,7 @@ export function Sidebar() {
                                   <Ico
                                     icon={isFolderExpanded(folder()) ? ChevronDown : ChevronRight}
                                     size={11}
-                                    class="text-[#8A867E]"
+                                    class="text-[#8E8E93]"
                                   />
                                 </View>
                                 <View
@@ -842,7 +842,7 @@ export function Sidebar() {
                                     class={
                                       isFolderActive()
                                         ? SIP_ACCENT.text
-                                        : "text-[#8A867E]"
+                                        : "text-[#8E8E93]"
                                     }
                                   />
                                   <Text class="line-clamp-1 text-[13px] leading-[20px] font-medium text-[#3F3D39] dark:text-[#D5D1C8] flex-1 min-w-0">
@@ -858,14 +858,14 @@ export function Sidebar() {
                             </View>
                           }
                         >
-                          <View class="ml-4 mr-1.5 my-0.5 flex-row items-center gap-1 rounded-lg border border-[#E96F1A] bg-white dark:bg-[#1B1A18] px-2 py-1">
+                          <View class="ml-4 mr-1.5 my-0.5 flex-row items-center gap-1 rounded-lg border border-[#007AFF] bg-white dark:bg-[#1B1A18] px-2 py-1">
                             <Input
                               value={renameFolderInput()}
                               autoFocus
                               onChange={(e) => renameFolderInput.set(e.value)}
                               onSubmit={() => void commitRenameFolder()}
                               onBlur={() => void commitRenameFolder()}
-                              class="flex-1 text-[12px] text-[#181715] dark:text-[#F5F4F0]"
+                              class="flex-1 text-[12px] text-[#161618] dark:text-[#F2F2F7]"
                             />
                           </View>
                         </If>
@@ -946,9 +946,9 @@ export function Sidebar() {
                       onPress={() => openDiscoverPage()}
                       role="button"
                       style={{ cursor: "pointer" }}
-                      class="ml-5 mr-2 my-1 rounded-md border border-dashed border-[#DAD6CC] dark:border-[#2E2C28] px-2.5 py-1.5 hover:bg-[#ECE8E0]/60 dark:hover:bg-[#1E1D1A]"
+                      class="ml-5 mr-2 my-1 rounded-md border border-dashed border-[#DAD6CC] dark:border-[#38383A] px-2.5 py-1.5 hover:bg-[#ECE8E0]/60 dark:hover:bg-[#1E1D1A]"
                     >
-                      <Text class="text-[11px] text-[#8A867E]">+ 添加 RSS 或导入 OPML</Text>
+                      <Text class="text-[11px] text-[#8E8E93]">+ 添加 RSS 或导入 OPML</Text>
                     </View>
                   }
                 >
@@ -990,13 +990,13 @@ export function Sidebar() {
                 <Ico
                   icon={mediaTreeOpen() ? ChevronDown : ChevronRight}
                   size={12}
-                  class="text-[#8A867E]"
+                  class="text-[#8E8E93]"
                 />
-                <Text class="text-[13px] leading-[20px] text-[#4A4741] dark:text-[#B5B0A6]">
+                <Text class="text-[13px] leading-[20px] text-[#3A3A3C] dark:text-[#AEAEB2]">
                   频道与播客
                 </Text>
               </View>
-              <Text class="text-[11px] text-[#8A867E]">{subscribedShows().length || ""}</Text>
+              <Text class="text-[11px] text-[#8E8E93]">{subscribedShows().length || ""}</Text>
             </View>
             <If when={mediaTreeOpen()}>
               <View class="gap-0.5">
@@ -1061,16 +1061,16 @@ export function Sidebar() {
           {(task) => (
             <View class="mx-2.5 mb-1.5 px-2.5 py-1.5 rounded-lg bg-[#EAE7DF]/70 dark:bg-[#201E1B] gap-1">
               <View class="flex-row items-center justify-between gap-2">
-                <Text class="line-clamp-1 text-[11px] text-[#4A4741] dark:text-[#B5B0A6] flex-1">
+                <Text class="line-clamp-1 text-[11px] text-[#3A3A3C] dark:text-[#AEAEB2] flex-1">
                   {task().message}
                 </Text>
-                <Text class="text-[10px] font-mono text-[#AF490C] dark:text-[#FFA45C]">
+                <Text class="text-[10px] font-mono text-[#0066CC] dark:text-[#409CFF]">
                   {Math.round(task().progress * 100)}%
                 </Text>
               </View>
               <View class="h-1 rounded-full bg-[#E5E3DE] dark:bg-[#2C2B28] overflow-hidden">
                 <View
-                  class="h-full rounded-full bg-[#E96F1A] dark:bg-[#FFA45C]"
+                  class="h-full rounded-full bg-[#007AFF] dark:bg-[#409CFF]"
                   style={{ width: `${Math.max(4, Math.round(task().progress * 100))}%` }}
                 />
               </View>

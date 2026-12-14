@@ -163,7 +163,7 @@ export function LocalShelfPanel(p: {
                 <Text
                   class={
                     activeFilter() === key
-                      ? "text-[11.5px] font-medium text-[#181715] dark:text-[#F5F4F0]"
+                      ? "text-[11.5px] font-medium text-[#161618] dark:text-[#F2F2F7]"
                       : "text-[11.5px] text-[#75716B] dark:text-[#96928B]"
                   }
                 >
@@ -211,7 +211,7 @@ export function LocalShelfPanel(p: {
               onPress={() => p.viewMode.update((m) => (m === "grid" ? "list" : "grid"))}
               role="button"
               style={{ cursor: "pointer", height: SIP_LAYOUT.TOOLBAR_BTN_H, width: SIP_LAYOUT.TOOLBAR_BTN_H }}
-              class="ml-1 rounded-md border border-[#E6E4DF] dark:border-[#2C2A27] bg-[#FAF9F7] dark:bg-[#191817] items-center justify-center hover:bg-[#EFECE7] dark:hover:bg-[#242321] active:opacity-75"
+              class="ml-1 rounded-md border border-[#E6E4DF] dark:border-[#2C2A27] bg-[#F5F5F7] dark:bg-[#191817] items-center justify-center hover:bg-[#EFECE7] dark:hover:bg-[#242321] active:opacity-75"
             >
               <Ico
                 icon={p.viewMode() === "grid" ? LayoutList : Columns2}

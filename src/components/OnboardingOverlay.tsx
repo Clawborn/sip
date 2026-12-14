@@ -28,7 +28,7 @@ export function OnboardingOverlay() {
         animation="fade" backdropStyle={{ backgroundColor: "rgba(22,19,16,0.36)" }}
         class="flex-1 items-center justify-center p-6">
         <View testID="onboarding-overlay" style={{ width: 486, maxWidth: "100%" }}
-          class="rounded-2xl bg-white dark:bg-[#1C1B18] shadow-xl p-6 gap-5">
+          class="rounded-2xl bg-white dark:bg-[#1C1C1E] shadow-xl p-6 gap-5">
           <View class="flex-row items-center gap-2.5">
             <SipBrewLogo size={28}/>
             <Text class="text-[17px] font-semibold text-[#211E19] dark:text-[#F5F3ED]">使用指南</Text>

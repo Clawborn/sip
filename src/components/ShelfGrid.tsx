@@ -135,7 +135,7 @@ export function ShelfGrid<T extends ShelfBook>(p: {
                     <View
                       class={
                         selected()
-                          ? "rounded-lg border-2 border-[#E96F1A] p-0.5"
+                          ? "rounded-lg border-2 border-[#007AFF] p-0.5"
                           : "rounded-lg border-2 border-transparent p-0.5 hover:border-[#DAD6CF] dark:hover:border-[#4A4845]"
                       }
                     >
@@ -167,7 +167,7 @@ export function ShelfGrid<T extends ShelfBook>(p: {
                     <Text
                       class={
                         selected()
-                          ? "text-[11px] text-[#AF490C] dark:text-[#FFA45C]"
+                          ? "text-[11px] text-[#0066CC] dark:text-[#409CFF]"
                           : "text-[11px] text-[#68655F] dark:text-[#B6B1A9]"
                       }
                     >

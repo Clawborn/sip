@@ -4,9 +4,8 @@
  * [POS]: Centralized icon layer ensuring crisp, consistent vector iconography across Sip
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
-import { Image, View } from "nsh";
+import { View } from "nsh";
 import { Icon } from "nsh-icon";
-import sipLogoAsset from "../../assets/sip-logo.png";
 import {
   Activity,
   Archive,
@@ -197,11 +196,19 @@ export {
 
 export function SipLogo(props: { size?: number }) {
   const sz = props.size ?? 26;
+  const iconSz = Math.max(12, Math.round(sz * 0.54));
   return (
-    <Image
-      src={sipLogoAsset}
+    <View
+      class="items-center justify-center rounded-lg bg-[#1D1D1F] dark:bg-[#F5F5F7]"
       style={{ width: sz, height: sz }}
-    />
+    >
+      <Icon
+        icon={Feather}
+        size={iconSz}
+        strokeWidth={1.9}
+        class="text-white dark:text-[#1D1D1F]"
+      />
+    </View>
   );
 }
 
@@ -216,7 +223,7 @@ export function Ico(props: {
       icon={props.icon}
       size={props.size ?? 15}
       strokeWidth={props.strokeWidth ?? 1.75}
-      class={props.class ?? "text-[#1C1B18] dark:text-[#F0EDE6]"}
+      class={props.class ?? "text-[#1D1D1F] dark:text-[#F5F5F7]"}
     />
   );
 }

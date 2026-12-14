@@ -828,8 +828,8 @@ export function BookReaderWorkspace() {
                 style={{ cursor: "pointer" }}
                 class="flex-row items-center gap-1 rounded-lg px-2 py-1.5 hover:bg-black/5 dark:hover:bg-white/10 active:opacity-75"
               >
-                <Ico icon={ArrowLeft} size={14} class="text-[#55524C] dark:text-[#C5C0B6]" />
-                <Text class="text-[12.5px] font-medium text-[#55524C] dark:text-[#C5C0B6]">电子书架</Text>
+                <Ico icon={ArrowLeft} size={14} class="text-[#55524C] dark:text-[#D1D1D6]" />
+                <Text class="text-[12.5px] font-medium text-[#55524C] dark:text-[#D1D1D6]">电子书架</Text>
               </View>
               <View
                 onPress={() => sidebarVisible.update((v) => !v)}
@@ -873,7 +873,7 @@ export function BookReaderWorkspace() {
                     style={{ cursor: "pointer" }}
                     class="px-1.5 py-0.5 hover:bg-black/5 rounded"
                   >
-                    <Text class="text-[13px] font-semibold text-[#55524C] dark:text-[#C5C0B6]">−</Text>
+                    <Text class="text-[13px] font-semibold text-[#55524C] dark:text-[#D1D1D6]">−</Text>
                   </View>
                   <View
                     onPress={() => {
@@ -884,7 +884,7 @@ export function BookReaderWorkspace() {
                     style={{ cursor: "pointer" }}
                     class="px-1.5 py-0.5"
                   >
-                    <Text class="text-[11px] font-medium text-[#55524C] dark:text-[#C5C0B6]">
+                    <Text class="text-[11px] font-medium text-[#55524C] dark:text-[#D1D1D6]">
                       {Math.round(pdfZoom() * 100)}%
                     </Text>
                   </View>
@@ -898,7 +898,7 @@ export function BookReaderWorkspace() {
                     style={{ cursor: "pointer" }}
                     class="px-1.5 py-0.5 hover:bg-black/5 rounded"
                   >
-                    <Text class="text-[13px] font-semibold text-[#55524C] dark:text-[#C5C0B6]">+</Text>
+                    <Text class="text-[13px] font-semibold text-[#55524C] dark:text-[#D1D1D6]">+</Text>
                   </View>
                 </View>
               </If>
@@ -930,7 +930,7 @@ export function BookReaderWorkspace() {
                 style={{ cursor: "pointer" }}
                 class="h-7 w-7 rounded-lg items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 active:opacity-75"
               >
-                <Ico icon={Search} size={14} class="text-[#55524C] dark:text-[#C5C0B6]" />
+                <Ico icon={Search} size={14} class="text-[#55524C] dark:text-[#D1D1D6]" />
               </View>
 
               {/* EPUB3 SMIL / Local Audiobook Read-Along */}
@@ -952,7 +952,7 @@ export function BookReaderWorkspace() {
                 style={{ cursor: "pointer" }}
                 class={
                   readAlongOpen() || smilAvailable() || bookAudioState()?.attached
-                    ? "h-7 px-2 rounded-lg bg-[#E96F1A]/10 flex-row items-center gap-1 hover:bg-[#E96F1A]/16 active:opacity-75"
+                    ? "h-7 px-2 rounded-lg bg-[#007AFF]/10 flex-row items-center gap-1 hover:bg-[#007AFF]/16 active:opacity-75"
                     : "h-7 w-7 rounded-lg items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 active:opacity-75"
                 }
               >
@@ -962,11 +962,11 @@ export function BookReaderWorkspace() {
                   class={
                     readAlongOpen() || smilPlaying() || bookAudioState()?.attached
                       ? SIP_ACCENT.text
-                      : "text-[#55524C] dark:text-[#C5C0B6]"
+                      : "text-[#55524C] dark:text-[#D1D1D6]"
                   }
                 />
                 <If when={smilAvailable() || bookAudioState()?.attached}>
-                  <Text class="text-[11px] font-semibold text-[#AF490C] dark:text-[#FFA45C]">
+                  <Text class="text-[11px] font-semibold text-[#0066CC] dark:text-[#409CFF]">
                     {smilAvailable() ? "SMIL" : "有声"}
                   </Text>
                 </If>
@@ -986,17 +986,17 @@ export function BookReaderWorkspace() {
                 style={{ cursor: "pointer" }}
                 class={
                   ttsOpen()
-                    ? "h-7 px-2 rounded-lg bg-[#E96F1A]/12 flex-row items-center gap-1"
+                    ? "h-7 px-2 rounded-lg bg-[#007AFF]/12 flex-row items-center gap-1"
                     : "h-7 w-7 rounded-lg items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 active:opacity-75"
                 }
               >
                 <Ico
                   icon={Volume2}
                   size={14}
-                  class={ttsOpen() ? SIP_ACCENT.text : "text-[#55524C] dark:text-[#C5C0B6]"}
+                  class={ttsOpen() ? SIP_ACCENT.text : "text-[#55524C] dark:text-[#D1D1D6]"}
                 />
                 <If when={ttsOpen()}>
-                  <Text class="text-[11px] font-semibold text-[#AF490C] dark:text-[#FFA45C]">朗读中</Text>
+                  <Text class="text-[11px] font-semibold text-[#0066CC] dark:text-[#409CFF]">朗读中</Text>
                 </If>
               </View>
 
@@ -1011,15 +1011,15 @@ export function BookReaderWorkspace() {
                 style={{ cursor: "pointer" }}
                 class={
                   aaPopoverOpen()
-                    ? "h-7 px-2 rounded-lg bg-[#181715] dark:bg-[#F5F4F0] items-center justify-center"
+                    ? "h-7 px-2 rounded-lg bg-[#161618] dark:bg-[#F2F2F7] items-center justify-center"
                     : "h-7 px-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 items-center justify-center active:opacity-75"
                 }
               >
                 <Text
                   class={
                     aaPopoverOpen()
-                      ? "text-[12.5px] font-semibold text-white dark:text-[#181715]"
-                      : "text-[12.5px] font-semibold text-[#55524C] dark:text-[#C5C0B6]"
+                      ? "text-[12.5px] font-semibold text-white dark:text-[#161618]"
+                      : "text-[12.5px] font-semibold text-[#55524C] dark:text-[#D1D1D6]"
                   }
                 >
                   Aa
@@ -1036,7 +1036,7 @@ export function BookReaderWorkspace() {
                 <Ico
                   icon={inspectorVisible() ? PanelRightClose : PanelRightOpen}
                   size={14}
-                  class="text-[#55524C] dark:text-[#C5C0B6]"
+                  class="text-[#55524C] dark:text-[#D1D1D6]"
                 />
               </View>
 
@@ -1051,7 +1051,7 @@ export function BookReaderWorkspace() {
                 style={{ cursor: "pointer" }}
                 class="h-7 w-7 rounded-lg items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 active:opacity-75"
               >
-                <Ico icon={Ellipsis} size={14} class="text-[#55524C] dark:text-[#C5C0B6]" />
+                <Ico icon={Ellipsis} size={14} class="text-[#55524C] dark:text-[#D1D1D6]" />
               </View>
             </View>
           </View>
@@ -1096,7 +1096,7 @@ export function BookReaderWorkspace() {
                 class="flex-row items-center gap-1.5 rounded-lg border border-[#E4E0D8] dark:border-[#302E2A] bg-white dark:bg-[#22201D] px-2.5 h-8 hover:bg-[#F3F1EC]"
               >
                 <Ico icon={Headphones} size={12.5} class={SIP_ACCENT.icon} />
-                <Text class="text-[12px] font-medium text-[#181715] dark:text-[#F5F4F0]">
+                <Text class="text-[12px] font-medium text-[#161618] dark:text-[#F2F2F7]">
                   {ttsEngine() === "edge"
                     ? "Edge · 晓晓"
                     : ttsEngine() === "macos"
@@ -1118,7 +1118,7 @@ export function BookReaderWorkspace() {
                 onPress={toggleTtsPlayPause}
                 role="button"
                 style={{ cursor: "pointer" }}
-                class="h-8 px-3 rounded-lg bg-[#181715] dark:bg-[#F5F4F0] flex-row items-center gap-1.5 active:opacity-80"
+                class="h-8 px-3 rounded-lg bg-[#161618] dark:bg-[#F2F2F7] flex-row items-center gap-1.5 active:opacity-80"
               >
                 <If
                   when={ttsState() === "loading"}
@@ -1126,13 +1126,13 @@ export function BookReaderWorkspace() {
                     <Ico
                       icon={ttsState() === "playing" ? Pause : Play}
                       size={13}
-                      class="text-white dark:text-[#181715]"
+                      class="text-white dark:text-[#161618]"
                     />
                   }
                 >
                   <SipSpinner size={12} color="#FAF5EC" />
                 </If>
-                <Text class="text-[12px] font-medium text-white dark:text-[#181715]">
+                <Text class="text-[12px] font-medium text-white dark:text-[#161618]">
                   {ttsState() === "playing" ? "暂停" : ttsState() === "loading" ? "合成中" : "继续"}
                 </Text>
               </View>
@@ -1281,7 +1281,7 @@ export function BookReaderWorkspace() {
                               selection.set(null);
                               postToCanvas({type:"clearSelection"});
                             }}>
-                            <Text class="text-[11.5px] text-[#AF490C] dark:text-[#FFA45C]">查词</Text>
+                            <Text class="text-[11.5px] text-[#0066CC] dark:text-[#409CFF]">查词</Text>
                           </View>
                         </If>
                         <If when={translateTool.enabled()}>
@@ -1314,7 +1314,7 @@ export function BookReaderWorkspace() {
                           class="flex-row items-center gap-1 rounded-lg px-2 py-1 hover:bg-[#F3F1EC] dark:hover:bg-[#262522]"
                         >
                           <Ico icon={Feather} size={12} class={SIP_ACCENT.icon} />
-                          <Text class="text-[11.5px] font-medium text-[#AF490C] dark:text-[#FFA45C]">问 AI</Text>
+                          <Text class="text-[11.5px] font-medium text-[#0066CC] dark:text-[#409CFF]">问 AI</Text>
                         </View>
                         <If when={posterTool.enabled()}>
                         <View testID="book-poster"
@@ -1370,7 +1370,7 @@ export function BookReaderWorkspace() {
                               onChange={(e) => { const v = e.value; noteDraft.set(v) }}
                               onSubmit={() => void saveSelectionHighlight(noteColor(), noteDraft())}
                               placeholder="写下你的批注想法，回车保存…"
-                              class="h-8 rounded-lg border border-[#E4E0D8] dark:border-[#32302B] bg-[#FAF9F7] dark:bg-[#131211] px-2.5 text-[12px] text-[#181715] dark:text-[#F5F4F0]"
+                              class="h-8 rounded-lg border border-[#E4E0D8] dark:border-[#32302B] bg-[#F5F5F7] dark:bg-[#131211] px-2.5 text-[12px] text-[#161618] dark:text-[#F2F2F7]"
                             />
                           </View>
                           <SipButton
@@ -1388,7 +1388,7 @@ export function BookReaderWorkspace() {
                     <View class="p-4 gap-3">
                       <View class="flex-row items-center justify-between gap-2">
                         <View class="flex-row items-baseline gap-2 flex-1 min-w-0">
-                          <Text class="line-clamp-1 text-[15px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                          <Text class="line-clamp-1 text-[15px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                             {sel().text.slice(0, 28)}
                           </Text>
                         </View>
@@ -1433,7 +1433,7 @@ export function BookReaderWorkspace() {
                         {(res) => (
                           <View class="gap-2">
                             <If when={res().mode === "translate"}>
-                              <Text class="text-[13px] leading-[21px] text-[#181715] dark:text-[#F5F4F0]">
+                              <Text class="text-[13px] leading-[21px] text-[#161618] dark:text-[#F2F2F7]">
                                 {res().translation}
                               </Text>
                             </If>
@@ -1494,7 +1494,7 @@ export function BookReaderWorkspace() {
             >
               <Scroll contentStyle={{ padding: 16, gap: 14 }}>
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[13.5px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                  <Text class="text-[13.5px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                     阅读排版与主题
                   </Text>
                   <View onPress={() => aaPopoverOpen.set(false)} role="button" style={{ cursor: "pointer" }}>
@@ -1537,7 +1537,7 @@ export function BookReaderWorkspace() {
                       class="flex-row items-center gap-1"
                     >
                       <Ico icon={Upload} size={11} class={SIP_ACCENT.icon} />
-                      <Text class="text-[11px] font-medium text-[#AF490C] dark:text-[#FFA45C]">导入字体文件</Text>
+                      <Text class="text-[11px] font-medium text-[#0066CC] dark:text-[#409CFF]">导入字体文件</Text>
                     </View>
                   </View>
                   <View class="flex-row flex-wrap gap-1.5">
@@ -1548,14 +1548,14 @@ export function BookReaderWorkspace() {
                         style={{ cursor: "pointer" }}
                         class={
                           bookAppearance().fontFamily === f.id
-                            ? "rounded-lg bg-[#181715] dark:bg-[#F5F4F0] px-2.5 py-1.5"
+                            ? "rounded-lg bg-[#161618] dark:bg-[#F2F2F7] px-2.5 py-1.5"
                             : "rounded-lg border border-[#E4E0D8] dark:border-[#302E2A] px-2.5 py-1.5 hover:bg-[#F3F1EC]"
                         }
                       >
                         <Text
                           class={
                             bookAppearance().fontFamily === f.id
-                              ? "text-[11.5px] font-medium text-white dark:text-[#181715]"
+                              ? "text-[11.5px] font-medium text-white dark:text-[#161618]"
                               : "text-[11.5px] text-[#35332E] dark:text-[#D4D0C8]"
                           }
                         >
@@ -1571,7 +1571,7 @@ export function BookReaderWorkspace() {
                           style={{ cursor: "pointer" }}
                           class={
                             bookAppearance().fontFamily === cf().name
-                              ? "rounded-lg bg-[#181715] px-2.5 py-1.5"
+                              ? "rounded-lg bg-[#161618] px-2.5 py-1.5"
                               : "rounded-lg border border-[#E4E0D8] px-2.5 py-1.5"
                           }
                         >
@@ -1689,7 +1689,7 @@ export function BookReaderWorkspace() {
             <View
               class="w-[220px] rounded-xl border border-[#E4E0D8] dark:border-[#302E2A] bg-white dark:bg-[#191817] p-3.5 gap-2 shadow-xl"
             >
-              <Text class="text-[12px] font-semibold text-[#181715] dark:text-[#F5F4F0]">阅读计时器</Text>
+              <Text class="text-[12px] font-semibold text-[#161618] dark:text-[#F2F2F7]">阅读计时器</Text>
               <Text class="text-[12px] text-[#75716B]">本次已读：{formatTimer(sessionSeconds())}</Text>
               <Text class="text-[12px] text-[#75716B]">
                 本书累计：{Math.round(((book()?.readingSeconds ?? 0) + sessionSeconds()) / 60)} 分钟
@@ -1726,7 +1726,7 @@ export function BookReaderWorkspace() {
                 style={{ cursor: "pointer" }}
                 class="rounded-lg px-3 py-2 hover:bg-[#F3F1EC] dark:hover:bg-[#252421]"
               >
-                <Text class="text-[12.5px] text-[#181715] dark:text-[#F5F4F0]">
+                <Text class="text-[12.5px] text-[#161618] dark:text-[#F2F2F7]">
                   {focusMode() ? "退出专注隐匿 HUD" : "专注阅读模式（点中央唤出 HUD）"}
                 </Text>
               </View>
@@ -1743,7 +1743,7 @@ export function BookReaderWorkspace() {
                 style={{ cursor: "pointer" }}
                 class="rounded-lg px-3 py-2 hover:bg-[#F3F1EC] dark:hover:bg-[#252421]"
               >
-                <Text class="text-[12.5px] text-[#181715] dark:text-[#F5F4F0]">导出本书 Markdown 笔记</Text>
+                <Text class="text-[12.5px] text-[#161618] dark:text-[#F2F2F7]">导出本书 Markdown 笔记</Text>
               </View>
               <View
                 onPress={() => {
@@ -1755,7 +1755,7 @@ export function BookReaderWorkspace() {
                 style={{ cursor: "pointer" }}
                 class="rounded-lg px-3 py-2 hover:bg-[#F3F1EC] dark:hover:bg-[#252421]"
               >
-                <Text class="text-[12.5px] text-[#181715] dark:text-[#F5F4F0]">
+                <Text class="text-[12.5px] text-[#161618] dark:text-[#F2F2F7]">
                   查找封面和作者…
                 </Text>
               </View>
@@ -1768,7 +1768,7 @@ export function BookReaderWorkspace() {
                 style={{ cursor: "pointer" }}
                 class="rounded-lg px-3 py-2 hover:bg-[#F3F1EC] dark:hover:bg-[#252421]"
               >
-                <Text class="text-[12.5px] text-[#181715] dark:text-[#F5F4F0]">
+                <Text class="text-[12.5px] text-[#161618] dark:text-[#F2F2F7]">
                   视听同步 / 关联本地有声书…
                 </Text>
               </View>
@@ -1782,7 +1782,7 @@ export function BookReaderWorkspace() {
                 style={{ cursor: "pointer" }}
                 class="rounded-lg px-3 py-2 hover:bg-[#F3F1EC] dark:hover:bg-[#252421]"
               >
-                <Text class="text-[12.5px] text-[#181715] dark:text-[#F5F4F0]">
+                <Text class="text-[12.5px] text-[#161618] dark:text-[#F2F2F7]">
                   Kindle / KOReader 传书与同步…
                 </Text>
               </View>
@@ -1797,7 +1797,7 @@ export function BookReaderWorkspace() {
                 style={{ cursor: "pointer" }}
                 class="rounded-lg px-3 py-2 hover:bg-[#F3F1EC] dark:hover:bg-[#252421]"
               >
-                <Text class="text-[12.5px] text-[#181715] dark:text-[#F5F4F0]">标记为已读</Text>
+                <Text class="text-[12.5px] text-[#161618] dark:text-[#F2F2F7]">标记为已读</Text>
               </View>
             </View>
             </Popup>
@@ -1811,7 +1811,7 @@ export function BookReaderWorkspace() {
             >
               <Scroll contentStyle={{ padding: 14, gap: 10 }}>
                 <View class="flex-row items-center justify-between">
-                  <Text class="text-[13px] font-semibold text-[#181715] dark:text-[#F5F4F0]">
+                  <Text class="text-[13px] font-semibold text-[#161618] dark:text-[#F2F2F7]">
                     朗读音色（试听不改变当前选择）
                   </Text>
                   <View onPress={() => ttsVoicePopoverOpen.set(false)} role="button" style={{ cursor: "pointer" }}>
@@ -1846,7 +1846,7 @@ export function BookReaderWorkspace() {
                         <Text
                           class={
                             active()
-                              ? "text-[12px] font-semibold text-[#AF490C] dark:text-[#FFA45C]"
+                              ? "text-[12px] font-semibold text-[#0066CC] dark:text-[#409CFF]"
                               : "text-[12px] text-[#35332E] dark:text-[#D4D0C8]"
                           }
                         >
@@ -1883,7 +1883,7 @@ export function BookReaderWorkspace() {
                             style={{ cursor: "pointer" }}
                             class="flex-1 min-w-0"
                           >
-                            <Text class={active() ? "text-[12px] font-semibold text-[#AF490C] dark:text-[#FFA45C]" : "text-[12px] text-[#35332E] dark:text-[#D4D0C8]"}>
+                            <Text class={active() ? "text-[12px] font-semibold text-[#0066CC] dark:text-[#409CFF]" : "text-[12px] text-[#35332E] dark:text-[#D4D0C8]"}>
                               {active() ? "✓ " : ""}
                               {mv().name} ({mv().lang})
                             </Text>
@@ -1921,7 +1921,7 @@ export function BookReaderWorkspace() {
                   style={{ cursor: "pointer" }}
                   class={
                     ttsRate() === r
-                      ? "rounded-lg bg-[#181715] px-2.5 py-1"
+                      ? "rounded-lg bg-[#161618] px-2.5 py-1"
                       : "rounded-lg hover:bg-[#F3F1EC] px-2.5 py-1"
                   }
                 >
@@ -1951,8 +1951,8 @@ export function BookReaderWorkspace() {
               style={{ cursor: "pointer" }}
               class="flex-row items-center gap-1 rounded-lg px-2.5 py-1 hover:bg-black/5 dark:hover:bg-white/10 active:opacity-75"
             >
-              <Ico icon={ChevronLeft} size={14} class="text-[#55524C] dark:text-[#C5C0B6]" />
-              <Text class="text-[12px] text-[#55524C] dark:text-[#C5C0B6]">上一页</Text>
+              <Ico icon={ChevronLeft} size={14} class="text-[#55524C] dark:text-[#D1D1D6]" />
+              <Text class="text-[12px] text-[#55524C] dark:text-[#D1D1D6]">上一页</Text>
             </View>
 
             <View class="flex-row items-center gap-3">
@@ -1961,9 +1961,9 @@ export function BookReaderWorkspace() {
                   onPress={returnToOrigin}
                   role="button"
                   style={{ cursor: "pointer" }}
-                  class="rounded-md bg-[#E96F1A]/10 px-2 py-0.5 hover:bg-[#E96F1A]/20"
+                  class="rounded-md bg-[#007AFF]/10 px-2 py-0.5 hover:bg-[#007AFF]/20"
                 >
-                  <Text class="text-[11.5px] font-medium text-[#AF490C] dark:text-[#FFA45C]">
+                  <Text class="text-[11.5px] font-medium text-[#0066CC] dark:text-[#409CFF]">
                     ↩ 返回原阅读点（{returnPoint()?.label}）
                   </Text>
                 </View>
@@ -1981,8 +1981,8 @@ export function BookReaderWorkspace() {
               style={{ cursor: "pointer" }}
               class="flex-row items-center gap-1 rounded-lg px-2.5 py-1 hover:bg-black/5 dark:hover:bg-white/10 active:opacity-75"
             >
-              <Text class="text-[12px] text-[#55524C] dark:text-[#C5C0B6]">下一页</Text>
-              <Ico icon={ChevronRight} size={14} class="text-[#55524C] dark:text-[#C5C0B6]" />
+              <Text class="text-[12px] text-[#55524C] dark:text-[#D1D1D6]">下一页</Text>
+              <Ico icon={ChevronRight} size={14} class="text-[#55524C] dark:text-[#D1D1D6]" />
             </View>
           </View>
         </If>

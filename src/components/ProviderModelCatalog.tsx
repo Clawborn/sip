@@ -162,7 +162,7 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
     <View class="gap-2.5">
       {/* Header: Saved Models + Pull Remote Catalog Action */}
       <View class="flex-row items-center justify-between gap-2">
-        <Text class="text-[11px] font-medium text-[#6E6B65] dark:text-[#9C978E]">
+        <Text class="text-[11px] font-medium text-[#6E6E73] dark:text-[#9C978E]">
           常用模型（点击选用，自动同步至问答切换器）
         </Text>
         <View class="flex-row items-center gap-1.5" style={{ flexShrink: 0 }}>
@@ -171,12 +171,12 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
               onPress={toggleDrawer}
               role="button"
               style={{ cursor: "pointer" }}
-              class="flex-row items-center gap-1 rounded-md border border-[#E2DFD7] dark:border-[#2E2C28] bg-white dark:bg-[#1C1B18] hover:bg-[#F4F3EF] dark:hover:bg-[#242320] px-2 py-1 active:opacity-75"
+              class="flex-row items-center gap-1 rounded-md border border-[#E5E5EA] dark:border-[#38383A] bg-white dark:bg-[#1C1C1E] hover:bg-[#F4F3EF] dark:hover:bg-[#242320] px-2 py-1 active:opacity-75"
             >
-              <Text class="text-[11px] text-[#5C5952] dark:text-[#B5B0A6]">
+              <Text class="text-[11px] text-[#6E6E73] dark:text-[#AEAEB2]">
                 {isDrawerOpen() ? "收起搜索" : `搜索模型 (${currentCatalog().length})`}
               </Text>
-              <Ico icon={ChevronDown} size={11} class="text-[#8A867E]" />
+              <Ico icon={ChevronDown} size={11} class="text-[#8E8E93]" />
             </View>
           </If>
           <SipButton
@@ -202,8 +202,8 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
               <View
                 class={
                   active()
-                    ? "flex-row items-center gap-1 rounded-md bg-[#E96F1A]/12 border border-[#E96F1A]/40 pl-2 pr-1 py-0.5"
-                    : "flex-row items-center gap-1 rounded-md border border-[#E2DFD7] dark:border-[#2E2C28] bg-white dark:bg-[#1C1B18] hover:bg-[#F4F3EF] dark:hover:bg-[#242320] pl-2 pr-1 py-0.5"
+                    ? "flex-row items-center gap-1 rounded-md bg-[#007AFF]/12 border border-[#007AFF]/40 pl-2 pr-1 py-0.5"
+                    : "flex-row items-center gap-1 rounded-md border border-[#E5E5EA] dark:border-[#38383A] bg-white dark:bg-[#1C1C1E] hover:bg-[#F4F3EF] dark:hover:bg-[#242320] pl-2 pr-1 py-0.5"
                 }
               >
                 <View
@@ -215,8 +215,8 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
                   <Text
                     class={
                       active()
-                        ? "text-[11px] font-mono font-medium text-[#AF490C] dark:text-[#FFA45C]"
-                        : "text-[11px] font-mono text-[#4A4741] dark:text-[#C5C0B6]"
+                        ? "text-[11px] font-mono font-medium text-[#0066CC] dark:text-[#409CFF]"
+                        : "text-[11px] font-mono text-[#3A3A3C] dark:text-[#D1D1D6]"
                     }
                   >
                     {m()}
@@ -228,7 +228,7 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
                   style={{ cursor: "pointer" }}
                   class="rounded p-0.5 hover:bg-[#E7E5DF] dark:hover:bg-[#322F2A] active:opacity-75"
                 >
-                  <Ico icon={X} size={10} class="text-[#8A867E]" />
+                  <Ico icon={X} size={10} class="text-[#8E8E93]" />
                 </View>
               </View>
             );
@@ -239,10 +239,10 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
             onPress={() => void toggleSavedModel(props.selectedModel())}
             role="button"
             style={{ cursor: "pointer" }}
-            class="flex-row items-center gap-1 rounded-md border border-dashed border-[#E96F1A]/45 bg-[#E96F1A]/5 hover:bg-[#E96F1A]/10 px-2 py-0.5 active:opacity-75"
+            class="flex-row items-center gap-1 rounded-md border border-dashed border-[#007AFF]/45 bg-[#007AFF]/5 hover:bg-[#007AFF]/10 px-2 py-0.5 active:opacity-75"
           >
             <Ico icon={Plus} size={10} class={SIP_ACCENT.icon} />
-            <Text class="text-[11px] text-[#AF490C] dark:text-[#FFA45C]">
+            <Text class="text-[11px] text-[#0066CC] dark:text-[#409CFF]">
               添加到常用
             </Text>
           </View>
@@ -263,16 +263,16 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
 
       {/* Remote Catalog Search & Quick-Add Box */}
       <If when={isDrawerOpen() && currentCatalog().length > 0}>
-        <View class="rounded-xl border border-[#E2DFD7] dark:border-[#2E2C28] bg-white dark:bg-[#1A1917] p-3 gap-2.5">
+        <View class="rounded-xl border border-[#E5E5EA] dark:border-[#38383A] bg-white dark:bg-[#1A1917] p-3 gap-2.5">
           {/* Search Input Row */}
-          <View class="flex-row items-center gap-2 rounded-lg border border-[#DDD9D0] dark:border-[#33312C] bg-[#FAF9F7] dark:bg-[#141311] px-2.5 py-1.5">
-            <Ico icon={Search} size={13} class="text-[#8A867E]" />
+          <View class="flex-row items-center gap-2 rounded-lg border border-[#DDD9D0] dark:border-[#3A3A3C] bg-[#F5F5F7] dark:bg-[#141311] px-2.5 py-1.5">
+            <Ico icon={Search} size={13} class="text-[#8E8E93]" />
             <View class="flex-1 min-w-0">
               <Input
                 value={searchQuery()}
                 placeholder={`在 ${currentCatalog().length} 个模型中搜索，如 claude / gemini / gpt / deepseek / free…`}
                 onChange={(e) => searchQuery.set(e.value)}
-                class="text-[12px] text-[#1C1B18] dark:text-[#F5F2EB]"
+                class="text-[12px] text-[#1C1C1E] dark:text-[#F5F5F7]"
               />
             </View>
             <If when={searchQuery().length > 0}>
@@ -282,10 +282,10 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
                 style={{ cursor: "pointer" }}
                 class="rounded p-0.5 hover:bg-[#E7E5DF] dark:hover:bg-[#2C2A26] active:opacity-75"
               >
-                <Ico icon={X} size={12} class="text-[#8A867E]" />
+                <Ico icon={X} size={12} class="text-[#8E8E93]" />
               </View>
             </If>
-            <Text class="text-[10.5px] text-[#8A867E]" style={{ flexShrink: 0 }}>
+            <Text class="text-[10.5px] text-[#8E8E93]" style={{ flexShrink: 0 }}>
               {filteredAll().length} / {currentCatalog().length}
             </Text>
           </View>
@@ -303,15 +303,15 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
                       style={{ cursor: "pointer" }}
                       class={
                         selected()
-                          ? "rounded-full bg-[#181715] dark:bg-[#F5F4F2] px-2.5 py-0.5 active:opacity-75"
+                          ? "rounded-full bg-[#161618] dark:bg-[#F2F2F7] px-2.5 py-0.5 active:opacity-75"
                           : "rounded-full bg-[#F5F3EE] dark:bg-[#242320] hover:bg-[#EAE7E0] dark:hover:bg-[#2D2B27] px-2.5 py-0.5 active:opacity-75"
                       }
                     >
                       <Text
                         class={
                           selected()
-                            ? "text-[10.5px] font-medium text-white dark:text-[#1C1B18]"
-                            : "text-[10.5px] text-[#5C5952] dark:text-[#B5B0A6]"
+                            ? "text-[10.5px] font-medium text-white dark:text-[#1C1C1E]"
+                            : "text-[10.5px] text-[#6E6E73] dark:text-[#AEAEB2]"
                         }
                       >
                         {flt().label}
@@ -328,7 +328,7 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
             when={visibleResults().length > 0}
             else={
               <View class="py-5 items-center">
-                <Text class="text-[12px] text-[#8A867E]">
+                <Text class="text-[12px] text-[#8E8E93]">
                   没有匹配「{searchQuery() || activeFilter()}」的模型，换个关键词试试
                 </Text>
               </View>
@@ -347,17 +347,17 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
                       class={
                         isCurrent()
                           ? "flex-row items-center justify-between gap-2.5 rounded-lg bg-[#FAF5F0] dark:bg-[#241F1B] border border-[#E7D8CC] dark:border-[#3A2E25] px-2.5 py-2"
-                          : "flex-row items-center justify-between gap-2.5 rounded-lg border border-transparent hover:bg-[#FAF9F7] dark:hover:bg-[#22201D] px-2.5 py-2"
+                          : "flex-row items-center justify-between gap-2.5 rounded-lg border border-transparent hover:bg-[#F5F5F7] dark:hover:bg-[#22201D] px-2.5 py-2"
                       }
                     >
                       <View class="flex-1 min-w-0 gap-0.5">
                         <View class="flex-row items-center gap-1.5 flex-wrap">
-                          <Text class="line-clamp-1 text-[12px] font-mono font-medium text-[#1C1B18] dark:text-[#F5F2EB]">
+                          <Text class="line-clamp-1 text-[12px] font-mono font-medium text-[#1C1C1E] dark:text-[#F5F5F7]">
                             {item().id}
                           </Text>
                           <If when={ctxText().length > 0}>
                             <View class="rounded bg-[#F2F0EB] dark:bg-[#2A2824] px-1.5 py-0.5">
-                              <Text class="text-[9.5px] font-mono text-[#6E6B65] dark:text-[#A8A39A]">
+                              <Text class="text-[9.5px] font-mono text-[#6E6E73] dark:text-[#AEAEB2]">
                                 {ctxText()}
                               </Text>
                             </View>
@@ -371,7 +371,7 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
                           </If>
                         </View>
                         <If when={showTitle()}>
-                          <Text class="line-clamp-1 text-[11px] text-[#8A867E]">
+                          <Text class="line-clamp-1 text-[11px] text-[#8E8E93]">
                             {item().name}
                           </Text>
                         </If>
@@ -384,15 +384,15 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
                           style={{ cursor: "pointer" }}
                           class={
                             isCurrent()
-                              ? "rounded-md bg-[#E96F1A]/12 border border-[#E96F1A]/35 px-2 py-1"
-                              : "rounded-md border border-[#E2DFD7] dark:border-[#2E2C28] bg-white dark:bg-[#1C1B18] hover:bg-[#F2EFE8] dark:hover:bg-[#282622] px-2 py-1 active:opacity-75"
+                              ? "rounded-md bg-[#007AFF]/12 border border-[#007AFF]/35 px-2 py-1"
+                              : "rounded-md border border-[#E5E5EA] dark:border-[#38383A] bg-white dark:bg-[#1C1C1E] hover:bg-[#EFEFF4] dark:hover:bg-[#282622] px-2 py-1 active:opacity-75"
                           }
                         >
                           <Text
                             class={
                               isCurrent()
-                                ? "text-[11px] font-medium text-[#AF490C] dark:text-[#FFA45C]"
-                                : "text-[11px] text-[#4A4741] dark:text-[#C5C0B6]"
+                                ? "text-[11px] font-medium text-[#0066CC] dark:text-[#409CFF]"
+                                : "text-[11px] text-[#3A3A3C] dark:text-[#D1D1D6]"
                             }
                           >
                             {isCurrent() ? "当前模型" : "选用"}
@@ -405,7 +405,7 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
                           class={
                             added()
                               ? "flex-row items-center gap-1 rounded-md bg-emerald-50 dark:bg-emerald-950/55 border border-emerald-200 dark:border-emerald-900 px-2 py-1 active:opacity-75"
-                              : "flex-row items-center gap-1 rounded-md bg-[#181715] dark:bg-[#F5F4F2] hover:opacity-90 px-2 py-1 active:opacity-75"
+                              : "flex-row items-center gap-1 rounded-md bg-[#161618] dark:bg-[#F2F2F7] hover:opacity-90 px-2 py-1 active:opacity-75"
                           }
                         >
                           <Ico
@@ -414,14 +414,14 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
                             class={
                               added()
                                 ? "text-emerald-700 dark:text-emerald-300"
-                                : "text-white dark:text-[#1C1B18]"
+                                : "text-white dark:text-[#1C1C1E]"
                             }
                           />
                           <Text
                             class={
                               added()
                                 ? "text-[11px] font-medium text-emerald-700 dark:text-emerald-300"
-                                : "text-[11px] font-medium text-white dark:text-[#1C1B18]"
+                                : "text-[11px] font-medium text-white dark:text-[#1C1C1E]"
                             }
                           >
                             {added() ? "已添加" : "添加"}
@@ -434,7 +434,7 @@ export function ProviderModelCatalog(props: ProviderModelCatalogProps) {
               </Each>
               <If when={hiddenCount() > 0}>
                 <View class="py-2 items-center">
-                  <Text class="text-[11px] text-[#8A867E]">
+                  <Text class="text-[11px] text-[#8E8E93]">
                     还有 {hiddenCount()} 个匹配模型未展开，输入更精确关键词即可秒查
                   </Text>
                 </View>

@@ -343,7 +343,7 @@ export function SipShell(props: PosterOptions = {}) {
                   bottom: walking() ? 98 : 20,
                   maxWidth: "70%",
                   pointerEvents: toast().action ? "auto" : "none",
-                  backgroundColor: toast().tone === "error" ? "#991B1B" : "#181715",
+                  backgroundColor: toast().tone === "error" ? "#991B1B" : "#161618",
                   borderColor:
                     toast().tone === "error"
                       ? "rgba(248, 113, 113, 0.35)"

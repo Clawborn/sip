@@ -315,7 +315,7 @@ export function CommandModal() {
       >
           {/* Search Input Row */}
           <View class="flex-row items-center gap-2.5 px-4 py-3 border-b border-[#E7E5DF] dark:border-[#2A2825]">
-            <Ico icon={Search} size={16} class="text-[#8A867E]" />
+            <Ico icon={Search} size={16} class="text-[#8E8E93]" />
             <Input
               value={query()}
               autoFocus
@@ -325,14 +325,14 @@ export function CommandModal() {
                 const first = filtered()[0];
                 if (first) runCommand(first);
               }}
-              class="flex-1 text-[14px] text-[#1C1B18] dark:text-[#F0EDE6]"
+              class="flex-1 text-[14px] text-[#1C1C1E] dark:text-[#F0EDE6]"
             />
             <View
               onPress={() => commandOpen.set(false)}
               role="button"
               class="p-1 rounded"
             >
-              <Ico icon={X} size={14} class="text-[#8A867E]" />
+              <Ico icon={X} size={14} class="text-[#8E8E93]" />
             </View>
           </View>
 
@@ -342,7 +342,7 @@ export function CommandModal() {
               when={filtered().length > 0}
               else={
                 <View class="py-10 items-center">
-                  <Text class="text-[13px] text-[#8A867E]">没有匹配的命令或频道</Text>
+                  <Text class="text-[13px] text-[#8E8E93]">没有匹配的命令或频道</Text>
                 </View>
               }
             >
@@ -351,19 +351,19 @@ export function CommandModal() {
                   <View
                     onPress={() => runCommand(cmd())}
                     role="button"
-                    class="flex-row items-center justify-between rounded-lg px-3 py-2 active:bg-[#EFECE5] dark:active:bg-[#262420]"
+                    class="flex-row items-center justify-between rounded-lg px-3 py-2 active:bg-[#E8E8ED] dark:active:bg-[#2C2C2E]"
                   >
                     <View class="flex-row items-center gap-2.5 flex-1 overflow-hidden">
-                      <Ico icon={cmd().icon} size={14} class="text-[#6E6B65] dark:text-[#9C978E]" />
-                      <Text class="line-clamp-1 text-[13px] text-[#1C1B18] dark:text-[#F0EDE6] flex-1">
+                      <Ico icon={cmd().icon} size={14} class="text-[#6E6E73] dark:text-[#9C978E]" />
+                      <Text class="line-clamp-1 text-[13px] text-[#1C1C1E] dark:text-[#F0EDE6] flex-1">
                         {cmd().label}
                       </Text>
                     </View>
                     <View class="flex-row items-center gap-2">
-                      <Text class="text-[11px] text-[#8A867E]">{cmd().group}</Text>
+                      <Text class="text-[11px] text-[#8E8E93]">{cmd().group}</Text>
                       <If when={Boolean(cmd().shortcut)}>
-                        <View class="rounded border border-[#DFDDD6] dark:border-[#33312C] bg-[#F5F3EE] dark:bg-[#24231F] px-1.5 py-0.5">
-                          <Text class="text-[10px] font-mono text-[#5C5952] dark:text-[#A8A39A]">
+                        <View class="rounded border border-[#DFDDD6] dark:border-[#3A3A3C] bg-[#F5F3EE] dark:bg-[#24231F] px-1.5 py-0.5">
+                          <Text class="text-[10px] font-mono text-[#6E6E73] dark:text-[#AEAEB2]">
                             {cmd().shortcut}
                           </Text>
                         </View>
@@ -378,12 +378,12 @@ export function CommandModal() {
           {/* Footer Shortcut Legend */}
           <View class="flex-row items-center justify-between px-4 py-2 border-t border-[#E7E5DF] dark:border-[#2A2825] bg-[#F7F6F3] dark:bg-[#141311]">
             <View class="flex-row items-center gap-1.5">
-              <Ico icon={CommandIcon} size={11} class="text-[#8A867E]" />
-              <Text class="text-[11px] text-[#8A867E]">
+              <Ico icon={CommandIcon} size={11} class="text-[#8E8E93]" />
+              <Text class="text-[11px] text-[#8E8E93]">
                 J / K 切换 · E 归档 · S 收藏 · [ ] 专注模式 · / 搜索
               </Text>
             </View>
-            <Text class="text-[11px] text-[#8A867E]">ESC 关闭</Text>
+            <Text class="text-[11px] text-[#8E8E93]">ESC 关闭</Text>
           </View>
       </View>
     </Dialog>

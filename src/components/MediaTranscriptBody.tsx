@@ -180,8 +180,8 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
                   target()===idx() ? "rounded-xl bg-[#FFF1C7] dark:bg-[#494029] px-3 py-2 gap-2" : isPlayingLine()
                     ? "rounded-xl bg-[#FFF3E6] dark:bg-[#322315] px-3 py-2.5 border border-[#F7D5AF] dark:border-[#653916] gap-2"
                     : isFocused()
-                      ? "rounded-xl bg-[#FAF9F7] dark:bg-[#1E1D1B] border border-[#ECEAE5] dark:border-[#2C2A27] px-3 py-2.5 gap-2"
-                      : "rounded-xl border border-transparent px-3 py-2 hover:bg-[#FAF9F7] dark:hover:bg-[#1B1A18] gap-1"
+                      ? "rounded-xl bg-[#F5F5F7] dark:bg-[#1E1D1B] border border-[#ECEAE5] dark:border-[#2C2A27] px-3 py-2.5 gap-2"
+                      : "rounded-xl border border-transparent px-3 py-2 hover:bg-[#F5F5F7] dark:hover:bg-[#1B1A18] gap-1"
                 }
               >
                 <View class="flex-row gap-2.5 items-start">
@@ -190,7 +190,7 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
                       excerpt.set(null);selectedLineIdx.set(idx());props.onSeek(timeAt(seg().start));
                     }}>
                   <Text
-                    class="text-[11px] font-mono text-[#AF490C] dark:text-[#FFA45C] pt-1"
+                    class="text-[11px] font-mono text-[#0066CC] dark:text-[#409CFF] pt-1"
                     style={{ width: seg().start>=3600?56:40 }}
                   >
                     {timeStr()}
@@ -198,14 +198,14 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
                   </View>
                   <View class="flex-1 gap-1">
                     <If when={Boolean(seg().speaker)}>
-                      <Text class="text-[11px] font-semibold text-[#8A867E]">
+                      <Text class="text-[11px] font-semibold text-[#8E8E93]">
                         {seg().speaker}
                       </Text>
                     </If>
 
                     <If when={zhFirst() && subMode() !== "en" && Boolean(zhLine())}>
                       <Text
-                        class="text-[#1C1B18] dark:text-[#F5F2EB]"
+                        class="text-[#1C1C1E] dark:text-[#F5F5F7]"
                         style={{
                           fontSize: subFontSize(),
                           lineHeight: Math.round(
@@ -232,7 +232,7 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
                         class={
                           zhFirst() && Boolean(zhLine())
                             ? "text-[#7A766E] dark:text-[#969087]"
-                            : "text-[#1C1B18] dark:text-[#F5F2EB]"
+                            : "text-[#1C1C1E] dark:text-[#F5F5F7]"
                         }
                         style={{
                           fontSize:
@@ -257,7 +257,7 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
 
                     <If when={!zhFirst() && subMode() !== "en" && Boolean(zhLine())}>
                       <Text
-                        class="text-[#66625B] dark:text-[#B5B0A6]"
+                        class="text-[#66625B] dark:text-[#AEAEB2]"
                         style={{
                           fontSize: subFontSize(),
                           lineHeight: Math.round(
@@ -277,7 +277,7 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
                     <Text class="flex-1 min-w-0 text-[11px] line-clamp-1 text-[#706B65] dark:text-[#BEB8AF]">选中「{term()}」</Text>
                     <View role="button" testID={`subtitle-whole-${idx()}`} style={{cursor:"pointer"}}
                       class="px-2 py-1 rounded-md hover:bg-black/[0.04]" onPress={()=>excerpt.set(null)}>
-                      <Text class="text-[11px] text-[#AF490C] dark:text-[#FFA45C]">改用整句</Text>
+                      <Text class="text-[11px] text-[#0066CC] dark:text-[#409CFF]">改用整句</Text>
                     </View>
                   </View>
                 </If>
@@ -290,14 +290,14 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
                     <If when={wordCardsEnabled() && /[A-Za-z]/.test(quote())}>
                       <View role="button" testID={`subtitle-word-${idx()}`} onPress={lookup}
                         style={{cursor:"pointer"}} class="rounded-md bg-[#FFF3E6] dark:bg-[#392716] px-2 py-1">
-                        <Text class="text-[11px] font-medium text-[#AF490C] dark:text-[#FFA45C]">查词</Text>
+                        <Text class="text-[11px] font-medium text-[#0066CC] dark:text-[#409CFF]">查词</Text>
                       </View>
                     </If>
                     <If when={translateTool.enabled()}>
                       <View role="button" testID={`subtitle-translate-${idx()}`}
                         onPress={()=>void translateSelection(quote(), paired())} style={{cursor:"pointer"}}
-                        class="rounded-md bg-white dark:bg-[#171614] border border-[#E2DFD7] dark:border-[#2E2C28] px-2 py-0.5">
-                        <Text class="text-[11px] text-[#4A4741] dark:text-[#C5C0B6]">翻译</Text>
+                        class="rounded-md bg-white dark:bg-[#171614] border border-[#E5E5EA] dark:border-[#38383A] px-2 py-0.5">
+                        <Text class="text-[11px] text-[#3A3A3C] dark:text-[#D1D1D6]">翻译</Text>
                       </View>
                     </If>
                     <View
@@ -319,10 +319,10 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
                         })
                       }
                       role="button"
-                      class="flex-row items-center gap-1 rounded-md bg-white dark:bg-[#171614] border border-[#E2DFD7] dark:border-[#2E2C28] px-2 py-0.5"
+                      class="flex-row items-center gap-1 rounded-md bg-white dark:bg-[#171614] border border-[#E5E5EA] dark:border-[#38383A] px-2 py-0.5"
                     >
                       <Ico icon={Highlighter} size={11} class={SIP_ACCENT.icon} />
-                      <Text class="text-[11px] text-[#4A4741] dark:text-[#C5C0B6]">摘录</Text>
+                      <Text class="text-[11px] text-[#3A3A3C] dark:text-[#D1D1D6]">摘录</Text>
                     </View>
                     <If when={posterTool.enabled()}>
                     <View testID={`subtitle-poster-${idx()}`}
@@ -341,10 +341,10 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
                         })
                       }
                       role="button"
-                      class="flex-row items-center gap-1 rounded-md bg-white dark:bg-[#171614] border border-[#E2DFD7] dark:border-[#2E2C28] px-2 py-0.5"
+                      class="flex-row items-center gap-1 rounded-md bg-white dark:bg-[#171614] border border-[#E5E5EA] dark:border-[#38383A] px-2 py-0.5"
                     >
-                      <Ico icon={ImageIcon} size={11} class="text-[#6E6B65]" />
-                      <Text class="text-[11px] text-[#4A4741] dark:text-[#C5C0B6]">海报</Text>
+                      <Ico icon={ImageIcon} size={11} class="text-[#6E6E73]" />
+                      <Text class="text-[11px] text-[#3A3A3C] dark:text-[#D1D1D6]">海报</Text>
                     </View>
                     </If>
                     <If when={translateTool.enabled() && !term() && !translateTask() && !transcribeTask()}>
@@ -359,7 +359,7 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
                         }
                       }}
                       role="button"
-                      class="flex-row items-center gap-1 rounded-md bg-white dark:bg-[#171614] border border-[#E6E4DF] dark:border-[#2E2C28] px-2 py-0.5 hover:bg-[#FAF9F7] active:opacity-75"
+                      class="flex-row items-center gap-1 rounded-md bg-white dark:bg-[#171614] border border-[#E6E4DF] dark:border-[#38383A] px-2 py-0.5 hover:bg-[#F5F5F7] active:opacity-75"
                     >
                       <Ico icon={RefreshCw} size={11} class={SIP_ACCENT.icon} />
                       <Text class="text-[11px] text-[#4B4843] dark:text-[#C5C2BC]">
@@ -374,7 +374,7 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
                         notify("已复制字幕");
                       }}
                       role="button"
-                      class="flex-row items-center gap-1 rounded-md bg-white dark:bg-[#171614] border border-[#E6E4DF] dark:border-[#2E2C28] px-2 py-0.5 hover:bg-[#FAF9F7] active:opacity-75"
+                      class="flex-row items-center gap-1 rounded-md bg-white dark:bg-[#171614] border border-[#E6E4DF] dark:border-[#38383A] px-2 py-0.5 hover:bg-[#F5F5F7] active:opacity-75"
                     >
                       <Ico icon={Copy} size={11} class="text-[#75716B]" />
                       <Text class="text-[11px] text-[#4B4843] dark:text-[#C5C2BC]">复制</Text>
@@ -400,10 +400,10 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
           <View class={props.embedded ? "items-center justify-center py-10 px-6 gap-3.5" : "flex-1 items-center justify-center px-6 gap-4"}>
             <If when={!transcribeTask()}>
             <SipPixelFriend kind="transcript" compact />
-            <Text class="text-[14px] font-medium text-[#1F1B17] dark:text-[#F5F2EB]">
+            <Text class="text-[14px] font-medium text-[#1F1B17] dark:text-[#F5F5F7]">
               {props.autoFetchingSub() ? "正在自动查找官方与共享字幕…" : "这期节目还没有字幕"}
             </Text>
-            <Text class="text-[12px] text-[#8A867E] text-center max-w-[300px]">
+            <Text class="text-[12px] text-[#8E8E93] text-center max-w-[300px]">
               {current().engine==="local"&&!current().installed?"下载本机模型，或配置云端识别服务":current().unavailable?"云端未配置，使用"+current().label:"优先使用共享字幕，找不到时使用"+current().label}
             </Text>
             <SipButton
@@ -421,7 +421,7 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
               role="button"
               class="px-2 py-1"
             >
-              <Text class="text-[12px] text-[#AF490C] dark:text-[#FFA45C]">
+              <Text class="text-[12px] text-[#0066CC] dark:text-[#409CFF]">
                 切换识别引擎
               </Text>
             </View>
@@ -450,16 +450,16 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
             {(task) => (
               <View class="px-4 py-2 border-b border-[#EFECE7] dark:border-[#24221E] bg-[#FFF3E6]/70 dark:bg-[#241614] gap-1.5">
                 <View class="flex-row items-center justify-between gap-2">
-                  <Text class="text-[11.5px] font-medium text-[#AF490C] dark:text-[#FFA45C]">
+                  <Text class="text-[11.5px] font-medium text-[#0066CC] dark:text-[#409CFF]">
                     {`正在流式翻译：${task().message}`}
                   </Text>
-                  <Text class="text-[11px] font-mono text-[#AF490C] dark:text-[#FFA45C]">
+                  <Text class="text-[11px] font-mono text-[#0066CC] dark:text-[#409CFF]">
                     {`${Math.round(task().progress * 100)}%`}
                   </Text>
                 </View>
                 <View class="h-1 rounded-full bg-[#F7D5AF] dark:bg-[#593417] overflow-hidden">
                   <View
-                    class="h-full rounded-full bg-[#E96F1A] dark:bg-[#FFA45C]"
+                    class="h-full rounded-full bg-[#007AFF] dark:bg-[#409CFF]"
                     style={{ width: `${Math.max(6, Math.round(task().progress * 100))}%` }}
                   />
                 </View>
@@ -468,7 +468,7 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
           </If>
 
           <If when={!translateTask() && !transcribeTask()}>
-            <View class="flex-row flex-wrap items-center justify-between px-2 py-1 border-b border-[#EFECE7] dark:border-[#24221E] bg-[#FAF9F7] dark:bg-[#151412] gap-2">
+            <View class="flex-row flex-wrap items-center justify-between px-2 py-1 border-b border-[#EFECE7] dark:border-[#24221E] bg-[#F5F5F7] dark:bg-[#141416] gap-2">
               <Text class="text-[11.5px] font-medium text-[#75716B] dark:text-[#96928B] line-clamp-1">
                 {zhEngineLabel()}
               </Text>
@@ -499,10 +499,10 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
                           )
                         }
                         role="button"
-                        class="flex-row items-center gap-1 rounded-md bg-[#181715] dark:bg-[#F5F4F0] hover:bg-[#2E2C29] px-2.5 py-1 active:opacity-80"
+                        class="flex-row items-center gap-1 rounded-md bg-[#161618] dark:bg-[#F2F2F7] hover:bg-[#2E2C29] px-2.5 py-1 active:opacity-80"
                       >
-                        <Ico icon={Feather} size={11} class="text-white dark:text-[#181715]" />
-                        <Text class="text-[11px] font-medium text-white dark:text-[#181715]">
+                        <Ico icon={Feather} size={11} class="text-white dark:text-[#161618]" />
+                        <Text class="text-[11px] font-medium text-white dark:text-[#161618]">
                           AI 语境精翻
                         </Text>
                       </View>
@@ -520,10 +520,10 @@ export function MediaTranscriptBody(props: MediaTranscriptBodyProps) {
                         )
                       }
                       role="button"
-                      class="flex-row items-center gap-1 rounded-md bg-[#181715] dark:bg-[#F5F4F0] hover:bg-[#2E2C29] px-2.5 py-1 active:opacity-80"
+                      class="flex-row items-center gap-1 rounded-md bg-[#161618] dark:bg-[#F2F2F7] hover:bg-[#2E2C29] px-2.5 py-1 active:opacity-80"
                     >
-                      <Ico icon={Feather} size={11} class="text-white dark:text-[#181715]" />
-                      <Text class="text-[11px] font-medium text-white dark:text-[#181715]">
+                      <Ico icon={Feather} size={11} class="text-white dark:text-[#161618]" />
+                      <Text class="text-[11px] font-medium text-white dark:text-[#161618]">
                         升级 AI 精翻润色
                       </Text>
                     </View>

@@ -243,9 +243,9 @@ export function BookReadAlongBar(props: BookReadAlongBarProps) {
         <If when={props.smilAvailable()}>
           <View class="flex-row items-center justify-between gap-3">
             <View class="flex-row items-center gap-2">
-              <View class="rounded-lg bg-[#E96F1A]/12 px-2.5 h-8 flex-row items-center gap-1.5">
+              <View class="rounded-lg bg-[#007AFF]/12 px-2.5 h-8 flex-row items-center gap-1.5">
                 <Ico icon={Headphones} size={13} class={SIP_ACCENT.icon} />
-                <Text class="text-[12px] font-semibold text-[#AF490C] dark:text-[#FFA45C]">EPUB3 视听同步 · SMIL</Text>
+                <Text class="text-[12px] font-semibold text-[#0066CC] dark:text-[#409CFF]">EPUB3 视听同步 · SMIL</Text>
               </View>
 
               <View
@@ -266,14 +266,14 @@ export function BookReadAlongBar(props: BookReadAlongBarProps) {
                 }
                 role="button"
                 style={{ cursor: "pointer" }}
-                class="h-8 px-3 rounded-lg bg-[#181715] dark:bg-[#F5F4F0] flex-row items-center gap-1.5 active:opacity-80"
+                class="h-8 px-3 rounded-lg bg-[#161618] dark:bg-[#F2F2F7] flex-row items-center gap-1.5 active:opacity-80"
               >
                 <Ico
                   icon={props.smilPlaying() ? Pause : Play}
                   size={13}
-                  class="text-white dark:text-[#181715]"
+                  class="text-white dark:text-[#161618]"
                 />
-                <Text class="text-[12px] font-medium text-white dark:text-[#181715]">
+                <Text class="text-[12px] font-medium text-white dark:text-[#161618]">
                   {props.smilPlaying() ? "暂停" : "开始跟读"}
                 </Text>
               </View>
@@ -379,14 +379,14 @@ export function BookReadAlongBar(props: BookReadAlongBarProps) {
                   onPress={() => void toggleLocalAudio()}
                   role="button"
                   style={{ cursor: "pointer" }}
-                  class="h-8 px-3 rounded-lg bg-[#181715] dark:bg-[#F5F4F0] flex-row items-center gap-1.5 active:opacity-80"
+                  class="h-8 px-3 rounded-lg bg-[#161618] dark:bg-[#F2F2F7] flex-row items-center gap-1.5 active:opacity-80"
                 >
                   <Ico
                     icon={playing() ? Pause : Play}
                     size={13}
-                    class="text-white dark:text-[#181715]"
+                    class="text-white dark:text-[#161618]"
                   />
-                  <Text class="text-[12px] font-medium text-white dark:text-[#181715]">
+                  <Text class="text-[12px] font-medium text-white dark:text-[#161618]">
                     {playing() ? "暂停" : "有声伴读"}
                   </Text>
                 </View>
@@ -411,7 +411,7 @@ export function BookReadAlongBar(props: BookReadAlongBarProps) {
                   </Text>
                 </View>
 
-                <Text class="text-[11.5px] font-medium text-[#6E6A63] dark:text-[#A8A39A] pl-1">
+                <Text class="text-[11.5px] font-medium text-[#6E6A63] dark:text-[#AEAEB2] pl-1">
                   {formatAudioClock(position())} / {formatAudioClock(duration())}
                 </Text>
               </View>
@@ -430,7 +430,7 @@ export function BookReadAlongBar(props: BookReadAlongBarProps) {
                   <If when={followPages()}>
                     <Ico icon={Check} size={11} class={SIP_ACCENT.icon} />
                   </If>
-                  <Text class="text-[11px] text-[#55524C] dark:text-[#C5C0B6]">自动翻页</Text>
+                  <Text class="text-[11px] text-[#55524C] dark:text-[#D1D1D6]">自动翻页</Text>
                 </View>
 
                 <SipButton
